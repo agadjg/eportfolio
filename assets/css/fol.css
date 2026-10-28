@@ -236,6 +236,19 @@
   box-shadow: 0 0 0 3px var(--color-accent-tint), 0 0 0 5px var(--md-sys-color-primary);
 }
 
+/* Translation practice tables */
+.fol-translate h3 {
+  margin-bottom: var(--md-sys-spacing-3);
+}
+
+.fol-translate .table-wrap + h3 {
+  margin-top: 3rem;
+}
+
+.fol-translate .comparison-table {
+  background: var(--md-sys-color-surface);
+}
+
 /* Section 2: central relation */
 .fol-scene {
   display: grid;
