@@ -462,3 +462,62 @@
     display: none;
   }
 }
+/* Visually hidden but available to screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Comparison table: restrained academic styling */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: var(--md-sys-spacing-4) var(--md-sys-spacing-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.comparison-table thead th {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+  border-bottom: 2px solid var(--md-sys-color-outline);
+}
+
+.comparison-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* First column: visually distinct row headers */
+.comparison-table tbody th {
+  min-width: 11rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-primary-container);
+  border-left: 3px solid var(--md-sys-color-primary);
+}
+
+.table-source {
+  margin: var(--md-sys-spacing-4) 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--md-sys-color-on-surface-variant);
+}
