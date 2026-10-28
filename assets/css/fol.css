@@ -1,0 +1,543 @@
+/* First-order logic subpage: slide-style learning journey */
+
+.fol-light main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-spacing-8);
+}
+
+/* Hero */
+.fol-hero {
+  padding: var(--md-sys-spacing-8) 3rem 0;
+}
+
+.fol-hero h1 {
+  margin: 0 0 var(--md-sys-spacing-4);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.15;
+}
+
+.fol-hero p {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Slide sections */
+.fol-slide {
+  padding: 3rem;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: 0 1px 3px var(--md-sys-color-shadow);
+}
+
+.fol-eyebrow {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-primary);
+}
+
+.fol-slide h2 {
+  margin: 0 0 var(--md-sys-spacing-8);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.fol-light h3 {
+  margin: 0 0 var(--md-sys-spacing-1);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.fol-light p {
+  margin: var(--md-sys-spacing-1) 0;
+  font-size: 1rem;
+}
+
+/* Card grids */
+.fol-cards {
+  display: grid;
+  gap: var(--md-sys-spacing-5);
+}
+
+.fol-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fol-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.fol-card {
+  min-width: 0;
+  padding: var(--md-sys-spacing-5);
+  background: var(--color-accent-pale);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.fol-card h3 {
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-card--flat {
+  background: var(--md-sys-color-surface-container);
+}
+
+.fol-card--accent {
+  background: var(--color-accent-tint);
+  border-color: var(--md-sys-color-primary);
+}
+
+.fol-num {
+  margin: 0 !important;
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+}
+
+.fol-sub {
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-center {
+  text-align: center;
+}
+
+.fol-note {
+  margin-top: var(--md-sys-spacing-6) !important;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Code-style formula labels */
+.fol-light code {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 6px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--color-accent-strong);
+  font: 0.92rem/1.45 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.fol-card code {
+  background: var(--md-sys-color-surface-container);
+}
+
+.fol-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-2);
+  margin-top: var(--md-sys-spacing-3) !important;
+}
+
+.fol-code-lg {
+  font-size: 1.05rem !important;
+  padding: 0.4rem 0.8rem !important;
+}
+
+/* Illustrations */
+.fol-art {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-spacing-2);
+  min-height: 64px;
+  margin-bottom: var(--md-sys-spacing-4);
+}
+
+.fol-obj {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 0.35rem;
+  border: 1px solid var(--md-sys-color-primary);
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-primary);
+}
+
+.fol-obj .material-symbols-outlined {
+  font-size: 1.75rem;
+}
+
+.fol-obj small {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-obj--q {
+  border-style: dashed;
+  border-color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-outline);
+}
+
+.fol-obj--q b {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+.fol-obj--alert {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.fol-obj--lg {
+  min-width: 110px;
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+}
+
+.fol-obj--lg .material-symbols-outlined {
+  font-size: 2.5rem;
+}
+
+.fol-obj--lg small {
+  font-size: 0.9rem;
+}
+
+.fol-line {
+  flex: 0 0 28px;
+  border-top: 2px solid var(--md-sys-color-primary);
+}
+
+.fol-arrow {
+  color: var(--md-sys-color-primary);
+}
+
+.fol-art--row .material-symbols-outlined {
+  font-size: 2.2rem;
+  color: #B8C1CF;
+}
+
+.fol-art--row .is-on {
+  color: var(--md-sys-color-primary);
+}
+
+.fol-art--row .is-ring {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--color-accent-tint), 0 0 0 5px var(--md-sys-color-primary);
+}
+
+/* Section 2: central relation */
+.fol-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    "notes relation"
+    "notes code";
+  align-items: center;
+  gap: var(--md-sys-spacing-4) var(--md-sys-spacing-8);
+  margin-bottom: var(--md-sys-spacing-8);
+}
+
+.fol-notes {
+  grid-area: notes;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fol-notes li {
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+  border-left: 3px solid var(--md-sys-color-primary);
+  background: var(--color-accent-pale);
+  border-radius: 0 var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.fol-relation {
+  grid-area: relation;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-spacing-4);
+}
+
+.fol-scene .fol-center {
+  grid-area: code;
+}
+
+.fol-verb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-spacing-1);
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+}
+
+.fol-arity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-3);
+  margin: var(--md-sys-spacing-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fol-arity li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-spacing-2);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 999px;
+  background: var(--color-accent-pale);
+  max-width: 100%;
+}
+
+.fol-arity span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Section 3: connective symbols */
+.fol-symbols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-3);
+  margin: 0 0 var(--md-sys-spacing-6);
+  padding: 0;
+  list-style: none;
+}
+
+.fol-symbols li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-spacing-1);
+  padding: var(--md-sys-spacing-4) var(--md-sys-spacing-2);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--color-accent-pale);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-symbol {
+  font: 700 1.9rem/1 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--md-sys-color-primary);
+}
+
+h3 .fol-symbol {
+  font-size: 1.3rem;
+}
+
+.fol-example {
+  padding: var(--md-sys-spacing-5);
+  border: 1px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--color-accent-tint);
+}
+
+.fol-example .fol-art .fol-symbol {
+  font-size: 1.5rem;
+}
+
+/* Section 4: nested quantifier diagrams */
+.fol-nested {
+  margin-top: var(--md-sys-spacing-5);
+}
+
+.fol-nested figure {
+  margin: 0;
+  padding: var(--md-sys-spacing-4);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  text-align: center;
+}
+
+.fol-nested figcaption {
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-diagram {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto var(--md-sys-spacing-2);
+}
+
+.fol-svg-line line {
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2;
+}
+
+.fol-svg-ticket rect {
+  fill: var(--color-accent-pale);
+  stroke: #8A94A6;
+  stroke-width: 1.5;
+}
+
+.fol-svg-agent circle {
+  fill: var(--color-accent-tint);
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 2;
+}
+
+.fol-svg-text text {
+  fill: #1A1F2B;
+  font: 600 12px var(--font-body);
+  text-anchor: middle;
+}
+
+.fol-takeaway {
+  margin-top: var(--md-sys-spacing-6) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  text-align: center;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Section 5: reasoning sequence */
+.fol-sequence {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-8);
+  margin: 0 0 var(--md-sys-spacing-6);
+  padding: 0;
+  list-style: none;
+}
+
+.fol-sequence > li {
+  position: relative;
+}
+
+.fol-sequence > li + li::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--md-sys-spacing-8));
+  width: var(--md-sys-spacing-8);
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+}
+
+.fol-sequence ul {
+  margin: var(--md-sys-spacing-2) 0 0;
+  padding-left: 1.1rem;
+}
+
+/* Reflection and references */
+.fol-learning {
+  padding: var(--md-sys-spacing-6) var(--md-sys-spacing-8);
+  border-left: 4px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--color-accent-tint);
+}
+
+.fol-learning h2,
+.fol-refs h2 {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.fol-learning p {
+  font-size: 1.05rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-refs {
+  padding: 0 var(--md-sys-spacing-2);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.fol-refs .md-btn {
+  margin-top: var(--md-sys-spacing-4);
+}
+
+.fol-light .footer {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 900px) {
+  .fol-cards--4,
+  .fol-sequence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fol-sequence > li + li::before {
+    display: none;
+  }
+
+  .fol-symbols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fol-scene {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "relation"
+      "code"
+      "notes";
+  }
+}
+
+@media (max-width: 620px) {
+  .fol-slide {
+    padding: var(--md-sys-spacing-6);
+  }
+
+  .fol-learning {
+    padding: var(--md-sys-spacing-5);
+  }
+
+  .fol-cards--4,
+  .fol-cards--2,
+  .fol-sequence {
+    grid-template-columns: 1fr;
+  }
+
+  .fol-sequence {
+    gap: var(--md-sys-spacing-8);
+  }
+
+  /* vertical sequence with downward arrows */
+  .fol-sequence > li + li::before {
+    display: block;
+    content: "↓";
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: var(--md-sys-spacing-8);
+    line-height: var(--md-sys-spacing-8);
+    transform: none;
+  }
+
+  .fol-symbols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

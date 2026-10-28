@@ -1,17 +1,23 @@
 :root {
-  --md-sys-color-primary: #7c4dff;
+  --md-sys-color-primary: #6A3FE0;
   --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #2e215f;
-  --md-sys-color-on-primary-container: #ece2ff;
-  --md-sys-color-secondary: #c8c5d1;
-  --md-sys-color-surface: #000000;
-  --md-sys-color-surface-container: #141414;
-  --md-sys-color-surface-container-high: #1e1e1e;
-  --md-sys-color-outline: #9d99a5;
-  --md-sys-color-outline-variant: #45414d;
-  --md-sys-color-on-surface: #ffffff;
-  --md-sys-color-on-surface-variant: #d3d1da;
-  --md-sys-color-shadow: rgba(0, 0, 0, 0.36);
+  --md-sys-color-primary-container: #EDE7FF;
+  --md-sys-color-on-primary-container: #2E215F;
+  --md-sys-color-secondary: #5E5A6B;
+  --md-sys-color-surface: #F7F9FC;
+  --md-sys-color-surface-container: #FFFFFF;
+  --md-sys-color-surface-container-high: #F3F0FA;
+  --md-sys-color-outline: #8A94A6;
+  --md-sys-color-outline-variant: #DDE3EC;
+  --md-sys-color-on-surface: #1A1F2B;
+  --md-sys-color-on-surface-variant: #4A5263;
+  --md-sys-color-shadow: rgba(26, 31, 43, 0.06);
+
+  /* Shared accent tints */
+  --color-accent-pale: #F3F0FA;
+  --color-accent-tint: #EDE7FF;
+  --color-accent-strong: #5E35B1;
+  --color-amber: #B26A00;
 
   --md-sys-shape-corner-small: 12px;
   --md-sys-shape-corner-medium: 18px;
@@ -47,9 +53,9 @@ body {
   font-family: var(--font-body);
   color: var(--md-sys-color-on-surface);
   background:
-    radial-gradient(circle at top left, rgba(124, 77, 255, 0.22) 0%, transparent 32%),
-    radial-gradient(circle at 80% 15%, rgba(81, 55, 145, 0.25) 0%, transparent 28%),
+    radial-gradient(circle at top left, rgba(106, 63, 224, 0.06) 0%, transparent 32%),
     var(--md-sys-color-surface);
+  background-repeat: no-repeat;
   line-height: 1.6;
 }
 
@@ -99,7 +105,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: var(--md-sys-spacing-4);
-  background: rgba(20, 20, 20, 0.82);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 999px;
