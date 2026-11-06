@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparing Agent Architectures: From Symbolic, Reactive to Hybrid | My ePortfolio</title>
+  <meta name="description"
+    content="A comparison of symbolic, practical reasoning, reactive, situated, distributed and hybrid agent architectures, with a guide to selecting an architecture for a task.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/fol.css">
+</head>
+
+<body class="fol-light">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <div class="brand-wrap">
+          <span class="brand">Agnieszka de Jonge-Gryciuk | ePortfolio</span>
+          <span class="brand-subtitle">Product Leader | AI-Driven Products</span>
+        </div>
+        <a class="nav-link" href="intelligent-agents.html#u3-learnings">back</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="fol-hero">
+        <h1>Comparing Agent Architectures: From Symbolic, Reactive to Hybrid</h1>
+        <p>Agent architectures organise how <b>observations</b>, <b>internal state</b> and <b>decision
+            mechanisms</b> produce actions. This comparison brings together the lecture’s main approaches and the
+          specific designs explored in the readings. The categories overlap: BDI is a deliberative approach, while
+          boids illustrates distributed reactive behaviour.</p>
+      </section>
+
+      <!-- Comparison -->
+      <section class="fol-slide" aria-labelledby="arch-s1">
+        <p class="fol-eyebrow">Architecture comparison</p>
+        <h2 id="arch-s1">From Symbolic, Reactive to Hybrid</h2>
+        <p class="fol-note fol-note--top">The application examples below illustrate possible task fit; they are not
+          claims of deployments documented in the original papers.</p>
+        <div class="fol-translate fol-arch">
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <caption class="visually-hidden">Comparison of agent architectures</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Architecture</th>
+                  <th scope="col">Core design and mechanism</th>
+                  <th scope="col">Main strengths</th>
+                  <th scope="col">Limitations and trade-offs</th>
+                  <th scope="col">Illustrative task</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Symbolic/deductive <span class="fol-src">Lecturecast</span></th>
+                  <td data-label="Core design and mechanism">Represents the current situation as logical facts and uses
+                    inference rules to derive an action.</td>
+                  <td data-label="Main strengths">Explicit knowledge and traceable reasoning; useful where requirements
+                    can be formalised.</td>
+                  <td data-label="Limitations and trade-offs">Translating observations into accurate symbols is
+                    difficult. Reasoning can be expensive, and conclusions depend on the premises.</td>
+                  <td data-label="Illustrative task"><b>Document eligibility checks:</b> apply explicit requirements to
+                    verified application data and flag missing information.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Practical reasoning / BDI <span class="fol-src">Bratman, Israel and Pollack
+                      (1988)</span></th>
+                  <td data-label="Core design and mechanism">Represents beliefs, desires and intentions. Adopted
+                    commitments constrain deliberation and guide planning.</td>
+                  <td data-label="Main strengths">Maintains direction across multiple steps; avoids repeatedly
+                    reconsidering every option.</td>
+                  <td data-label="Limitations and trade-offs">Must balance commitment with reconsideration. Too much
+                    persistence misses changes; too much deliberation delays action.</td>
+                  <td data-label="Illustrative task"><b>Delivery coordination:</b> maintain delivery commitments while
+                    revising plans when routes or resources become unavailable.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reactive / subsumption <span class="fol-src">Brooks (1991)</span></th>
+                  <td data-label="Core design and mechanism">Connects layers of behaviour directly to perception and
+                    action. Suppression and inhibition regulate their interaction without a central symbolic world
+                    model.</td>
+                  <td data-label="Main strengths">Responsive control; capabilities can be developed incrementally.</td>
+                  <td data-label="Limitations and trade-offs">Layer interactions become harder to manage as complexity
+                    grows. Extended reasoning about future situations is not its main strength.</td>
+                  <td data-label="Illustrative task"><b>Mobile robot navigation:</b> combine obstacle avoidance,
+                    wandering and movement towards a destination.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Agent Network Architecture (ANA) <span class="fol-src">Maes (1991)</span></th>
+                  <td data-label="Core design and mechanism">Linked competence modules compete through spreading
+                    activation, influencing which behaviour is selected.</td>
+                  <td data-label="Main strengths">Context-sensitive action selection; combines competing behavioural
+                    demands.</td>
+                  <td data-label="Limitations and trade-offs">Network design and activation settings affect behaviour;
+                    competing demands require careful evaluation.</td>
+                  <td data-label="Illustrative task"><b>Warehouse robot behaviour selection:</b> choose between
+                    collecting an available item, continuing a task and returning to charge. Separate navigation
+                    controls would still be needed.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Situated automata <span class="fol-src">Kaelbling (1991)</span></th>
+                  <td data-label="Core design and mechanism">Compiles declarative specifications into a controller that
+                    maps observations and internal state to actions.</td>
+                  <td data-label="Main strengths">Moves reasoning into development; supports analysis of state meaning
+                    and response timing.</td>
+                  <td data-label="Limitations and trade-offs">Correctness depends on environmental assumptions. Changes
+                    outside those assumptions may require redesign or recompilation.</td>
+                  <td data-label="Illustrative task"><b>Embedded equipment monitoring:</b> track sensor conditions and
+                    issue bounded responses under explicitly modelled operating conditions.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Distributed reactive behaviour / boids <span class="fol-src">Reynolds (1987)</span>
+                  </th>
+                  <td data-label="Core design and mechanism">Individuals apply local collision-avoidance,
+                    velocity-matching and flock-centring behaviours. Group movement emerges from their interactions.
+                  </td>
+                  <td data-label="Main strengths">Produces coordinated movement without scripting every individual
+                    trajectory or appointing a central flock leader.</td>
+                  <td data-label="Limitations and trade-offs">Local rules do not ensure precise global outcomes.
+                    Computational cost depends on how neighbours are identified.</td>
+                  <td data-label="Illustrative task"><b>Flock animation or robot-group simulation:</b> investigate
+                    collective movement and obstacle responses. Physical deployment needs additional controls and
+                    testing.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Deliberative–reactive hybrid <span class="fol-src">Lecturecast</span></th>
+                  <td data-label="Core design and mechanism">Combines goal-directed planning with reactive responses; a
+                    control mechanism determines how they interact.</td>
+                  <td data-label="Main strengths">Supports continued progress towards goals while responding to
+                    immediate changes.</td>
+                  <td data-label="Limitations and trade-offs">Conflicting decisions, shared state and control priorities
+                    add integration complexity.</td>
+                  <td data-label="Illustrative task"><b>Building inspection robot:</b> follow an inspection plan,
+                    respond immediately to obstacles and replan when access is blocked.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lecture examples -->
+      <section class="fol-slide" aria-labelledby="arch-s2">
+        <p class="fol-eyebrow">Lecture examples</p>
+        <h2 id="arch-s2">Connecting the Lecture Examples</h2>
+        <div class="fol-cards fol-cards--4">
+          <div class="fol-card">
+            <div class="fol-art" aria-hidden="true">
+              <span class="fol-obj"><span class="material-symbols-outlined">mop</span></span>
+            </div>
+            <p class="fol-num">01.</p>
+            <h3>Vacuum agent</h3>
+            <p>Shows how observations and represented state support rule-based action selection.</p>
+          </div>
+          <div class="fol-card">
+            <div class="fol-art" aria-hidden="true">
+              <span class="fol-obj"><span class="material-symbols-outlined">view_in_ar</span></span>
+            </div>
+            <p class="fol-num">02.</p>
+            <h3>Blocks World</h3>
+            <p>Illustrates explicit states, goals and action sequences. It demonstrates planning, but does not by
+              itself establish a complete BDI architecture.</p>
+          </div>
+          <div class="fol-card">
+            <div class="fol-art" aria-hidden="true">
+              <span class="fol-obj"><span class="material-symbols-outlined">rocket_launch</span></span>
+            </div>
+            <p class="fol-num">03.</p>
+            <h3>Steels’ Mars Explorer</h3>
+            <p>Demonstrates prioritised behaviours and indirect coordination through environmental markers.</p>
+          </div>
+          <div class="fol-card">
+            <div class="fol-art" aria-hidden="true">
+              <span class="fol-obj"><span class="material-symbols-outlined">flutter_dash</span></span>
+            </div>
+            <p class="fol-num">04.</p>
+            <h3>Boids</h3>
+            <p>Demonstrates collective behaviour emerging from local interactions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selection guide -->
+      <section class="fol-slide" aria-labelledby="arch-s3">
+        <p class="fol-eyebrow">Selection guide</p>
+        <h2 id="arch-s3">Selecting an Architecture for a Task</h2>
+        <p class="fol-note fol-note--top">This guide identifies a starting point for evaluation, rather than a
+          guaranteed best architecture.</p>
+        <div class="fol-translate">
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <caption class="visually-hidden">Guide to selecting an agent architecture for a task</caption>
+              <thead>
+                <tr>
+                  <th scope="col">If the task requires…</th>
+                  <th scope="col">Consider…</th>
+                  <th scope="col">Check before choosing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Applying explicit requirements to structured information</th>
+                  <td data-label="Consider…"><b>Symbolic/deductive</b></td>
+                  <td data-label="Check before choosing">Are the facts reliable, and can the relevant rules be
+                    expressed adequately?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Maintaining commitments across dependent steps</th>
+                  <td data-label="Consider…"><b>BDI / practical reasoning</b></td>
+                  <td data-label="Check before choosing">When should intentions persist, change or be abandoned?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Responding promptly to local environmental changes</th>
+                  <td data-label="Consider…"><b>Reactive / subsumption</b></td>
+                  <td data-label="Check before choosing">Are local responses sufficient, or is additional planning
+                    required?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Choosing between competing behaviours as opportunities change</th>
+                  <td data-label="Consider…"><b>ANA / spreading activation</b></td>
+                  <td data-label="Check before choosing">Can priorities be tuned and tested across conflicting
+                    situations?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Predictable execution under specified environmental assumptions</th>
+                  <td data-label="Consider…"><b>Situated automata</b></td>
+                  <td data-label="Check before choosing">Are the assumptions realistic, and can timing requirements be
+                    demonstrated?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Collective movement driven by local interactions</th>
+                  <td data-label="Consider…"><b>Distributed reactive / boids-inspired</b></td>
+                  <td data-label="Check before choosing">Do local rules produce acceptable group behaviour at the
+                    required scale?</td>
+                </tr>
+                <tr>
+                  <th scope="row">Longer-term planning alongside immediate responses</th>
+                  <td data-label="Consider…"><b>Deliberative–reactive hybrid</b></td>
+                  <td data-label="Check before choosing">How are conflicts resolved, state shared and control
+                    transferred?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section class="fol-refs" aria-labelledby="arch-refs">
+        <h2 id="arch-refs">Sources</h2>
+        <p>Bratman, M.E., Israel, D.J. and Pollack, M.E. (1988) ‘Plans and resource-bounded practical reasoning’,
+          <i>Computational Intelligence</i>, 4(3), pp. 349–355. Available at:
+          <a href="https://doi.org/10.1111/j.1467-8640.1988.tb00284.x" target="_blank"
+            rel="noopener">https://doi.org/10.1111/j.1467-8640.1988.tb00284.x</a>
+        </p>
+        <p>Brooks, R.A. (1991) ‘Intelligence without representation’, <i>Artificial Intelligence</i>, 47(1–3),
+          pp. 139–159. Available at:
+          <a href="https://doi.org/10.1016/0004-3702(91)90053-M" target="_blank"
+            rel="noopener">https://doi.org/10.1016/0004-3702(91)90053-M</a>
+        </p>
+        <p>Kaelbling, L.P. (1991) ‘A situated-automata approach to the design of embedded agents’, <i>ACM SIGART
+            Bulletin</i>, 2(4), pp. 85–88.
+          <a href="https://doi.org/10.1145/122344.122361" target="_blank"
+            rel="noopener">https://doi.org/10.1145/122344.122361</a>
+        </p>
+        <p>Maes, P. (1991) ‘The Agent Network Architecture (ANA)’, <i>ACM SIGART Bulletin</i>, 2(4), pp. 115–120.
+          Available at:
+          <a href="https://doi.org/10.1145/122344.122367" target="_blank"
+            rel="noopener">https://doi.org/10.1145/122344.122367</a>
+        </p>
+        <p>Reynolds, C.W. (1987) ‘Flocks, herds, and schools: A distributed behavioral model’, <i>Computer
+            Graphics</i>, 21(4), pp. 25–34. Available at:
+          <a href="https://doi.org/10.1145/37402.37406" target="_blank"
+            rel="noopener">https://doi.org/10.1145/37402.37406</a>
+        </p>
+        <p>University of Essex Online (n.d.) ‘Unit 3: Agent Architectures’ [Lecturecast]. <i>Intelligent Agents
+            Module</i>, October 2026. Available at:
+          <a href="https://www.my-course.co.uk/mod/scorm/view.php?id=1433988" target="_blank"
+            rel="noopener">https://www.my-course.co.uk/mod/scorm/view.php?id=1433988</a>
+          (Accessed: 24. October 2026).
+        </p>
+        <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems</i>. 2nd edn. Chichester: John Wiley
+          &amp; Sons.</p>
+        <a class="md-btn" href="intelligent-agents.html#u3-learnings">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back to Unit 3</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span data-year></span> My ePortfolio</p>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+
+</html>

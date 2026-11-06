@@ -249,6 +249,24 @@
   background: var(--md-sys-color-surface);
 }
 
+/* Architecture comparison: source line under row heading */
+.fol-src {
+  display: block;
+  margin-top: var(--md-sys-spacing-1);
+  font-size: 0.85rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.fol-note--top {
+  margin: 0 0 var(--md-sys-spacing-5) !important;
+}
+
+.fol-refs a:not(.md-btn) {
+  overflow-wrap: anywhere;
+}
+
 /* Section 2: central relation */
 .fol-scene {
   display: grid;
