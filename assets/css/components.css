@@ -524,3 +524,94 @@
   font-style: italic;
   color: var(--md-sys-color-on-surface-variant);
 }
+
+/* ---------- Unit index (clickable chips + back links) ---------- */
+.unit-index {
+  margin-top: var(--md-sys-spacing-4);
+  padding: var(--md-sys-spacing-5) var(--md-sys-spacing-6);
+}
+
+.unit-index__title {
+  margin: 0 0 var(--md-sys-spacing-3);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-strong);
+}
+
+.unit-index__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.unit-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--md-sys-spacing-1) var(--md-sys-spacing-3);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--color-accent-strong);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.unit-chip:hover,
+a.unit-chip:focus-visible {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent-strong);
+}
+
+a.unit-chip:focus-visible,
+.back-to-index:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.unit-chip--coming {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: transparent;
+  color: #6B6F7B;
+  cursor: default;
+}
+
+.back-to-index {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: var(--md-sys-spacing-1);
+  margin: var(--md-sys-spacing-4) 0 0 auto;
+  font-size: 0.9rem;
+  color: var(--color-accent-strong);
+  text-decoration: none;
+}
+
+.back-to-index:hover span:last-child {
+  text-decoration: underline;
+}
+
+.back-to-index .material-symbols-outlined {
+  font-size: 18px;
+}
+
+#unit-index,
+article[id^="unit-"],
+#team-project,
+#key-project {
+  scroll-margin-top: var(--md-sys-spacing-6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
