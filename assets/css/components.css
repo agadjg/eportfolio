@@ -386,6 +386,12 @@
   color: #3A3F4B;
 }
 
+.btn-subpage {
+  background-color: #DDF3F0;
+  /* teal: internal subpages */
+  color: #00695C;
+}
+
 .btn-discussion-summary {
   background-color: #E3F2E4;
   /* light green */
@@ -398,6 +404,7 @@
 .md-btn.btn-case-study:hover,
 .md-btn.btn-short-analysis:hover,
 .md-btn.btn-external:hover,
+.md-btn.btn-subpage:hover,
 .md-btn.btn-discussion-summary:hover {
   filter: brightness(0.95);
 }
@@ -426,6 +433,10 @@
 
 .md-btn.btn-external:focus-visible {
   box-shadow: 0 0 0 4px rgba(224, 224, 224, 0.3);
+}
+
+.md-btn.btn-subpage:focus-visible {
+  box-shadow: 0 0 0 4px rgba(38, 166, 154, 0.18);
 }
 
 .md-btn.btn-discussion-summary:focus-visible {
