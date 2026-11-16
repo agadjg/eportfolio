@@ -572,3 +572,101 @@ h3 .fol-symbol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Unit 4: hybrid architecture diagrams */
+.hy-cards .fol-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.hy-cards ul {
+  margin: var(--md-sys-spacing-2) 0;
+  padding-left: 1.2rem;
+}
+
+.hy-cards li + li {
+  margin-top: var(--md-sys-spacing-1);
+}
+
+.hy-figure {
+  margin: var(--md-sys-spacing-4) 0;
+  padding: var(--md-sys-spacing-4);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.hy-diagram {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.hy-box rect {
+  fill: var(--color-accent-tint);
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 1.5;
+}
+
+.hy-box--hub rect {
+  fill: var(--md-sys-color-primary);
+}
+
+.hy-box--io rect {
+  fill: var(--color-accent-pale);
+  stroke: #8A94A6;
+}
+
+.hy-box text {
+  fill: var(--md-sys-color-on-surface);
+  font: 600 12px var(--font-body);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.hy-box--hub text {
+  fill: #FFFFFF;
+}
+
+.hy-edge {
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-width: 1.5;
+}
+
+.hy-arrowhead {
+  fill: var(--md-sys-color-primary);
+}
+
+.hy-label {
+  fill: var(--md-sys-color-on-surface-variant);
+  font: italic 10.5px var(--font-body);
+}
+
+.hy-group {
+  fill: var(--color-accent-strong);
+  font: 700 11px var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hy-flow {
+  font-size: 0.95rem !important;
+}
+
+.hy-flow b,
+.hy-points b {
+  color: var(--md-sys-color-on-surface);
+}
+
+.hy-example {
+  margin-top: var(--md-sys-spacing-3) !important;
+}
+
+@media (max-width: 900px) {
+  .fol-cards--2.hy-cards {
+    grid-template-columns: 1fr;
+  }
+}

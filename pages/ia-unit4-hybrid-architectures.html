@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid Architectures | My ePortfolio</title>
+  <meta name="description"
+    content="How hybrid agent architectures combine reactive responses with deliberative reasoning: horizontal and vertical layering, TouringMachines and InteRRaP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/fol.css">
+</head>
+
+<body class="fol-light">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <div class="brand-wrap">
+          <span class="brand">Agnieszka de Jonge-Gryciuk | ePortfolio</span>
+          <span class="brand-subtitle">Product Leader | AI-Driven Products</span>
+        </div>
+        <a class="nav-link" href="intelligent-agents.html#u4-learnings">back</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="fol-hero">
+        <h1>Hybrid Architectures</h1>
+        <p>Hybrid architectures combine <b>reactive responses</b> with <b>deliberative reasoning</b>. Horizontal and
+          vertical layering describe how control is organised and how components exchange information and control
+          actions. TouringMachines and InteRRaP illustrate these arrangements.</p>
+      </section>
+
+      <!-- Layering models -->
+      <section class="fol-slide" aria-labelledby="hy-s1">
+        <p class="fol-eyebrow">Layering models</p>
+        <h2 id="hy-s1">How control is organised</h2>
+        <div class="fol-cards fol-cards--2 hy-cards">
+
+          <!-- 1. Horizontal layering -->
+          <article class="fol-card">
+            <p class="fol-num">01.</p>
+            <h3>Horizontal layering</h3>
+            <p class="fol-sub"><i>Concurrent subsystems with central arbitration.</i></p>
+            <p>Each layer receives sensory input and independently proposes agents' actions, with a control framework
+              that resolves conflicts among proposed actions.</p>
+            <figure class="hy-figure">
+              <svg class="hy-diagram" viewBox="0 0 320 262" role="img" aria-labelledby="hy-d1-title">
+                <title id="hy-d1-title">Perceptual input goes to layers 1, 2 and 3 in parallel; each layer sends its
+                  proposal to the control framework, which produces the agent action.</title>
+                <defs>
+                  <marker id="hy-ah1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
+                    <path class="hy-arrowhead" d="M0,0 L10,5 L0,10 z" />
+                  </marker>
+                </defs>
+                <g class="hy-edges">
+                  <path class="hy-edge" d="M160,36 L54,80" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M160,36 L160,80" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M160,36 L266,80" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M54,120 L160,160" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M160,120 L160,160" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M266,120 L160,160" marker-end="url(#hy-ah1)" />
+                  <path class="hy-edge" d="M160,192 L160,226" marker-end="url(#hy-ah1)" />
+                </g>
+                <g class="hy-box hy-box--io"><rect x="90" y="4" width="140" height="32" rx="8" /><text x="160"
+                    y="20">Perceptual input</text></g>
+                <g class="hy-box"><rect x="8" y="80" width="92" height="40" rx="8" /><text x="54"
+                    y="100">Layer 1</text></g>
+                <g class="hy-box"><rect x="114" y="80" width="92" height="40" rx="8" /><text x="160"
+                    y="100">Layer 2</text></g>
+                <g class="hy-box"><rect x="220" y="80" width="92" height="40" rx="8" /><text x="266"
+                    y="100">Layer 3</text></g>
+                <g class="hy-box hy-box--hub"><rect x="90" y="160" width="140" height="32" rx="8" /><text x="160"
+                    y="176">Control framework</text></g>
+                <g class="hy-box hy-box--io"><rect x="90" y="226" width="140" height="32" rx="8" /><text x="160"
+                    y="242">Agent action</text></g>
+              </svg>
+            </figure>
+            <p class="hy-flow"><b>Flow:</b> Input → concurrent layers → arbitration → agent action.</p>
+            <div class="hy-points">
+              <p><b>Strength:</b> Different capabilities, i.e. reactive, planning, modelling operate concurrently.</p>
+              <p><b>Vulnerability:</b> Conflicting actions require a central control component or mediator, which can
+                complicate arbitration. This central mediator may also become a bottleneck or a single point of
+                failure for the agent system.</p>
+            </div>
+          </article>
+
+          <!-- 2. Vertical layering -->
+          <article class="fol-card">
+            <p class="fol-num">02.</p>
+            <h3>Vertical layering</h3>
+            <p class="fol-sub"><i>Control passes through a hierarchy.</i></p>
+            <p>Layers communicate through a structured sequence.</p>
+            <ul>
+              <li>In <b>one-pass</b> control, processing moves through the layers to action output.</li>
+              <li>In <b>two-pass</b> control, information moves upwards, and control returns downwards for execution.
+              </li>
+            </ul>
+            <p>Lower layers can intercept and override upper-layer commands directly.</p>
+            <figure class="hy-figure">
+              <svg class="hy-diagram" viewBox="0 0 320 204" role="img" aria-labelledby="hy-d2-title">
+                <title id="hy-d2-title">One-pass: input passes through layer 1, layer 2 and layer 3 to action.
+                  Two-pass: input reaches the lower layer, information moves upwards to the higher layer, control
+                  returns downwards to the lower layer, which produces the action.</title>
+                <defs>
+                  <marker id="hy-ah2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
+                    <path class="hy-arrowhead" d="M0,0 L10,5 L0,10 z" />
+                  </marker>
+                </defs>
+                <text class="hy-group" x="0" y="11">One-pass</text>
+                <g class="hy-edges">
+                  <path class="hy-edge" d="M52,35 L67,35" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M119,35 L134,35" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M186,35 L201,35" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M253,35 L268,35" marker-end="url(#hy-ah2)" />
+                </g>
+                <g class="hy-box hy-box--io"><rect x="0" y="20" width="52" height="30" rx="7" /><text x="26"
+                    y="35">Input</text></g>
+                <g class="hy-box"><rect x="67" y="20" width="52" height="30" rx="7" /><text x="93"
+                    y="35">Layer 1</text></g>
+                <g class="hy-box"><rect x="134" y="20" width="52" height="30" rx="7" /><text x="160"
+                    y="35">Layer 2</text></g>
+                <g class="hy-box"><rect x="201" y="20" width="52" height="30" rx="7" /><text x="227"
+                    y="35">Layer 3</text></g>
+                <g class="hy-box hy-box--io"><rect x="268" y="20" width="52" height="30" rx="7" /><text x="294"
+                    y="35">Action</text></g>
+
+                <text class="hy-group" x="0" y="80">Two-pass</text>
+                <g class="hy-edges">
+                  <path class="hy-edge" d="M140,168 L140,120" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M180,120 L180,168" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M70,184 L115,184" marker-end="url(#hy-ah2)" />
+                  <path class="hy-edge" d="M205,184 L250,184" marker-end="url(#hy-ah2)" />
+                </g>
+                <text class="hy-label" x="134" y="148" text-anchor="end">Information upwards</text>
+                <text class="hy-label" x="186" y="148">Control downwards</text>
+                <g class="hy-box"><rect x="115" y="90" width="90" height="30" rx="7" /><text x="160"
+                    y="105">Higher layer</text></g>
+                <g class="hy-box hy-box--io"><rect x="0" y="169" width="70" height="30" rx="7" /><text x="35"
+                    y="184">Input</text></g>
+                <g class="hy-box"><rect x="115" y="169" width="90" height="30" rx="7" /><text x="160"
+                    y="184">Lower layer</text></g>
+                <g class="hy-box hy-box--io"><rect x="250" y="169" width="70" height="30" rx="7" /><text x="285"
+                    y="184">Action</text></g>
+              </svg>
+            </figure>
+            <p class="hy-flow"><b>Flow:</b> Input → lower layers → higher layers → action, or back through lower
+              layers.</p>
+            <div class="hy-points">
+              <p><b>Strength:</b> Fewer inter-layer connections simplify coordination; no need for a central
+                mediator.</p>
+              <p><b>Vulnerability:</b> Delays or failures in upper deliberation layers can disrupt the control path to
+                fast reactive layers.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Named architectures -->
+      <section class="fol-slide" aria-labelledby="hy-s2">
+        <p class="fol-eyebrow">Named architectures</p>
+        <h2 id="hy-s2">Architectures that apply them</h2>
+        <div class="fol-cards fol-cards--2 hy-cards">
+
+          <!-- 3. TouringMachines -->
+          <article class="fol-card">
+            <p class="fol-num">03.</p>
+            <h3>TouringMachines</h3>
+            <p class="fol-sub"><i>A horizontal hybrid architecture.</i></p>
+            <p>Three layers operate concurrently:</p>
+            <ul>
+              <li><b>Reactive:</b> responds to immediate events, emergencies, collisions, survival rules.</li>
+              <li><b>Planning:</b> develops plans to achieve goals over time.</li>
+              <li><b>Modelling:</b> represents other environment entities and agents and identifies potential goal
+                conflicts.</li>
+            </ul>
+            <figure class="hy-figure">
+              <svg class="hy-diagram" viewBox="0 0 320 262" role="img" aria-labelledby="hy-d3-title">
+                <title id="hy-d3-title">Perception goes to the reactive, planning and modelling layers in parallel;
+                  control rules choose between their proposals to produce the selected action.</title>
+                <defs>
+                  <marker id="hy-ah3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
+                    <path class="hy-arrowhead" d="M0,0 L10,5 L0,10 z" />
+                  </marker>
+                </defs>
+                <g class="hy-edges">
+                  <path class="hy-edge" d="M160,36 L54,80" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M160,36 L160,80" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M160,36 L266,80" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M54,120 L160,160" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M160,120 L160,160" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M266,120 L160,160" marker-end="url(#hy-ah3)" />
+                  <path class="hy-edge" d="M160,192 L160,226" marker-end="url(#hy-ah3)" />
+                </g>
+                <g class="hy-box hy-box--io"><rect x="90" y="4" width="140" height="32" rx="8" /><text x="160"
+                    y="20">Perception</text></g>
+                <g class="hy-box"><rect x="8" y="80" width="92" height="40" rx="8" /><text x="54" y="100"><tspan
+                      x="54" dy="-7">Reactive</tspan><tspan x="54" dy="14">layer</tspan></text></g>
+                <g class="hy-box"><rect x="114" y="80" width="92" height="40" rx="8" /><text x="160" y="100"><tspan
+                      x="160" dy="-7">Planning</tspan><tspan x="160" dy="14">layer</tspan></text></g>
+                <g class="hy-box"><rect x="220" y="80" width="92" height="40" rx="8" /><text x="266" y="100"><tspan
+                      x="266" dy="-7">Modelling</tspan><tspan x="266" dy="14">layer</tspan></text></g>
+                <g class="hy-box hy-box--hub"><rect x="90" y="160" width="140" height="32" rx="8" /><text x="160"
+                    y="176">Control rules</text></g>
+                <g class="hy-box hy-box--io"><rect x="90" y="226" width="140" height="32" rx="8" /><text x="160"
+                    y="242">Selected action</text></g>
+              </svg>
+            </figure>
+            <p class="hy-flow"><b>Flow:</b> Perception → three concurrent layers → control rules → action.</p>
+            <div class="hy-points">
+              <p><b>Strength:</b> Combines timely responses, planning and anticipation of other agents’ behaviour.</p>
+              <p><b>Vulnerability:</b> Effectiveness depends on resolving conflicting proposals and maintaining useful
+                models.</p>
+            </div>
+            <p class="hy-example"><i><b>Illustrative example:</b> A delivery robot avoids an obstacle while following
+                its route and anticipating another robot crossing its path.</i></p>
+          </article>
+
+          <!-- 4. InteRRaP -->
+          <article class="fol-card">
+            <p class="fol-num">04.</p>
+            <h3>InteRRaP</h3>
+            <p class="fol-sub"><i>A vertical, two-pass hybrid architecture.</i></p>
+            <p>Three control layers provide increasing capabilities:</p>
+            <ul>
+              <li><b>Behaviour-based:</b> handles routine situations and executes behaviour.</li>
+              <li><b>Local planning:</b> develops plans for the individual agent.</li>
+              <li><b>Cooperative planning:</b> develops joint plans with other agents.</li>
+            </ul>
+            <p>Each layer uses knowledge appropriate to its role. When lower-level capabilities are insufficient,
+              higher-level reasoning is activated; plans are executed through lower layers.</p>
+            <figure class="hy-figure">
+              <svg class="hy-diagram" viewBox="0 0 320 294" role="img" aria-labelledby="hy-d4-title">
+                <title id="hy-d4-title">From the bottom: the environment sends perception to the world interface,
+                  which feeds the behaviour-based layer. If a local plan is needed, the local planning layer is
+                  activated; if joint planning is needed, the cooperative planning layer is activated. The joint plan
+                  returns to local planning, execution guidance returns to the behaviour-based layer, which executes
+                  through the world interface as action or communication in the environment.</title>
+                <defs>
+                  <marker id="hy-ah4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6"
+                    orient="auto-start-reverse">
+                    <path class="hy-arrowhead" d="M0,0 L10,5 L0,10 z" />
+                  </marker>
+                </defs>
+                <g class="hy-edges">
+                  <!-- upwards: activation -->
+                  <path class="hy-edge" d="M135,260 L135,226" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M135,196 L135,162" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M135,132 L135,98" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M135,68 L135,34" marker-end="url(#hy-ah4)" />
+                  <!-- downwards: execution -->
+                  <path class="hy-edge" d="M185,34 L185,68" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M185,98 L185,132" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M185,162 L185,196" marker-end="url(#hy-ah4)" />
+                  <path class="hy-edge" d="M185,226 L185,260" marker-end="url(#hy-ah4)" />
+                </g>
+                <text class="hy-label" x="129" y="55" text-anchor="end">Need joint planning</text>
+                <text class="hy-label" x="129" y="119" text-anchor="end">Need a local plan</text>
+                <text class="hy-label" x="129" y="247" text-anchor="end">Perception</text>
+                <text class="hy-label" x="191" y="55">Joint plan</text>
+                <text class="hy-label" x="191" y="119">Execution guidance</text>
+                <text class="hy-label" x="191" y="183">Execute</text>
+                <text class="hy-label" x="191" y="247">Action or communication</text>
+                <g class="hy-box hy-box--hub"><rect x="70" y="4" width="180" height="30" rx="8" /><text x="160"
+                    y="19">Cooperative planning layer</text></g>
+                <g class="hy-box"><rect x="70" y="68" width="180" height="30" rx="8" /><text x="160"
+                    y="83">Local planning layer</text></g>
+                <g class="hy-box"><rect x="70" y="132" width="180" height="30" rx="8" /><text x="160"
+                    y="147">Behaviour-based layer</text></g>
+                <g class="hy-box hy-box--io"><rect x="70" y="196" width="180" height="30" rx="8" /><text x="160"
+                    y="211">World interface</text></g>
+                <g class="hy-box hy-box--io"><rect x="70" y="260" width="180" height="30" rx="8" /><text x="160"
+                    y="275">Environment</text></g>
+              </svg>
+            </figure>
+            <p class="hy-flow"><b>Flow:</b> Behaviour ⇄ Local planning ⇄ Cooperative planning. Activation upwards;
+              execution guidance downwards.</p>
+            <div class="hy-points">
+              <p><b>Strength:</b> Uses planning and cooperation when routine responses are insufficient.</p>
+              <p><b>Vulnerability:</b> Dependencies between layers can introduce delays and require consistent
+                knowledge and clear coordination.</p>
+            </div>
+            <p class="hy-example"><i><b>Illustrative example:</b> A warehouse robot handles a minor obstruction
+                locally, replans around a blocked aisle, or coordinates with other robots when their routes
+                conflict.</i></p>
+          </article>
+        </div>
+        <p class="fol-note"><i>Based on Wooldridge (2009) and Seminar 4.</i></p>
+      </section>
+
+      <!-- References -->
+      <section class="fol-refs" aria-labelledby="hy-refs">
+        <h2 id="hy-refs">References</h2>
+        <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems</i>. 2nd edn. Chichester: John Wiley
+          &amp; Sons.</p>
+        <a class="md-btn" href="intelligent-agents.html#u4-learnings">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back to Unit 4</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span data-year></span> My ePortfolio</p>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+
+</html>

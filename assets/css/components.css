@@ -259,6 +259,15 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
+/* Space a bullet list from the paragraphs around it */
+.card-section p + ul {
+  margin-top: var(--md-sys-spacing-4);
+}
+
+.card-section ul + p {
+  margin-top: var(--md-sys-spacing-4);
+}
+
 .card-section li + li {
   margin-top: var(--md-sys-spacing-1);
 }
