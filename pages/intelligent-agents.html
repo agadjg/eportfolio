@@ -49,7 +49,7 @@
           <li><a class="unit-chip" href="#unit-2" title="Unit 2: First Order Logic">Unit 2</a></li>
           <li><a class="unit-chip" href="#unit-3" title="Unit 3: Agent Architectures">Unit 3</a></li>
           <li><a class="unit-chip" href="#unit-4" title="Unit 4">Unit 4</a></li>
-          <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 5</span></li>
+          <li><a class="unit-chip" href="#unit-5" title="Unit 5">Unit 5</a></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 6</span></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Team Work
               Project</span></li>
@@ -107,7 +107,7 @@
             <div class="card-footer">
               <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1433977" target="_blank"
                 rel="noopener">
-                <span>Initial Discussion Post</span>
+                <span>Discussion 1: Initial Post</span>
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>
             </div>
@@ -216,7 +216,7 @@
             <div class="card-footer">
               <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1433977" target="_blank"
                 rel="noopener">
-                <span>Continued Discussion</span>
+                <span>Continued Discussion 1</span>
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>
             </div>
@@ -324,7 +324,7 @@
             <div class="card-footer">
               <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1433977" target="_blank"
                 rel="noopener">
-                <span>Summary Post</span>
+                <span>Discussion 1: Summary Post</span>
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>
               <a class="md-btn btn-discussion-summary"
@@ -412,29 +412,21 @@
               longer-term planning.</p>
             <ul>
               <li><b>Deliberative architectures</b>, such as BDI, support goal-directed planning, but reasoning takes
-                time and
-                commitments may need revising.</li>
+                time and commitments may need revising.</li>
               <li><b>Reactive architectures</b> respond directly to events, but offer limited support for long-term
-                planning
-                and broader dependencies.</li>
+                planning and broader dependencies.</li>
               <li><b>Hybrid architectures</b> combine these capabilities. For example, a warehouse robot may avoid
-                obstacles
-                while maintaining a delivery plan and coordinating with other robots.</li>
+                obstacles while maintaining a delivery plan and coordinating with other robots.</li>
               <li><b>Layering</b> determines how control is coordinated. Horizontal architectures arbitrate between
-                concurrent
-                proposals; vertical architectures pass information and control between layers.</li>
+                concurrent proposals; vertical architectures pass information and control between layers.</li>
               <li><b>Integration creates trade-offs:</b> delays, inconsistent information and more complex testing.
-                Components
-                must coordinate actions while maintaining compatible views of the environment. For instance,
-                <b>Touring Machines</b> resolves proposals from concurrent layers, and <b>InteRRa</b> activates
-                higher-level planning
-                when lower-level capabilities are insufficient.
-              </li>
+                Components must coordinate actions while maintaining compatible views of the environment. For
+                instance, <b>TouringMachines</b> resolves proposals from concurrent layers, and <b>InteRRaP</b>
+                activates higher-level planning when lower-level capabilities are insufficient.</li>
               <li><b>Hybrid architectures can offer benefits, but this requires deliberate design.</b> It can offer
-                safety by
-                prioritising reactive safeguards or focusing on long-term objectives, with graceful degradation via
-                deliberately designed fallback behaviour. Neither safety nor graceful degradation follows automatically
-                from combining components.</li>
+                safety by prioritising reactive safeguards or focusing on long-term objectives, with graceful
+                degradation via deliberately designed fallback behaviour. Neither safety nor graceful degradation
+                follows automatically from combining components.</li>
             </ul>
             <p>Complexity alone does not justify a hybrid architecture. Also, a hybrid system does not automatically
               mean superiority or better performance over a simpler system. Its design must be justified by the task.
@@ -457,26 +449,110 @@
               environmental uncertainty, and how components share information and control actions. The examples of
               TouringMachines and InteRRaP highlighted why information flow, control between layers, and conflict
               resolution matter.</p>
-            <p>When designing an agent, it is critical to ask these questions:</p>
-            <ul><i>
-              <li>What does the task require: response time, planning, accuracy, coordination, uncertainty
-                handling?</li>
-              <li>How are actions selected: through direct rules, deliberation or a combination?</li>
-              <li>How do components interact, share information, assign control and resolve conflicting actions?</li>
-              <li>What happens when a component fails, and when should a human intervene?</li>
-              <li>Is information consistent and up-to-date across all components?</li></i>
+            <p>When designing the initial stage of an agent, I learned how critical it is to ask these questions:</p>
+            <ul>
+              <li><i>What does the task require: response time, planning, accuracy, coordination, uncertainty
+                  handling?</i></li>
+              <li><i>How are actions selected: through direct rules, deliberation or a combination?</i></li>
+              <li><i>How do components interact, share information, assign control and resolve conflicting
+                  actions?</i></li>
+              <li><i>What happens when a component fails, and when should a human intervene?</i></li>
+              <li><i>Is information consistent and up-to-date across all components?</i></li>
+              <li><i>How is success defined, and what are the boundaries and constraints?</i></li>
             </ul>
+            <p>These are starting questions guiding the initial design, but development and evaluation may reveal
+              assumptions that need revisiting. <b>Agent design is an iterative process</b>, which my team experienced
+              during the project (see below).</p>
           </section>
 
           <section class="card-section" id="u4-artefacts">
-            <h4>Team Work Update</h4>
-            <p>Content to be added.</p>
+            <h4>Research Assistant Project: Progress and Reflection </h4>
+            <p>For our team project <i>(work in progress, due in Unit 6)</i>, we selected an <b>academic research
+                agent – a single-agent hybrid approach</b> combining separate planning, adaptive search and retrieval,
+              screening, assessment, and deterministic execution.</p>
+            <p>Dividing research tasks among team members and holding weekly online meetings from Unit 1 onward helped
+              streamline our workflow, allow sufficient time for investigation during subsequent units, and created
+              space
+              for meaningful online and offline discussion. Tutors' feedback and guidance helped us sharpen our focus.
+            </p>
+            <p>Our central question was which tasks required LLM interpretation and which could follow fixed rules, and
+              how to balance adaptive flexibility with code-enforced control. The Python controller enforced execution
+              rules and limits, while the LLM interpreted research questions, assessed evidence, initially
+              requeried/replanned, synthesised findings, and assigned scores. However, this division did not provide the
+              reliability and stability we had hoped for. During this testing stage, we recognised that we had assigned
+              too many responsibilities to LLM capabilities. As a result of testing, for instance, we removed the
+              'search replan' feature and moved coverage counting, requery decisions, and structured report assembly
+              into Python, simplifying the flow and improving clarity and consistency. <b>During this iterative
+                process, we revised the boundary between LLM judgement and deterministic execution, concluding that
+                flexibility does not require giving an LLM more responsibility.</b> We created a simple fixed-search
+              baseline to test the value of the agent's flexibility.</p>
+            <p>Moreover, the initial stages of human review were especially challenging, requiring substantial manual
+              effort, topic expertise, and fine-tuning of evaluation criteria. Testing results revealed discrepancies
+              and, in a few cases, even contradictions between LLM and human judgements, highlighting the need for
+              human review and investigation of disagreements.</p>
+            <!-- When the Team Work Project card goes live, swap this span for:
+              <a class="md-btn btn-subpage" href="#team-project"> ... </a> -->
+            <div class="card-footer">
+              <span class="md-btn md-btn--coming" aria-disabled="true" title="Coming soon">
+                <span>Team Work Project</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+              </span>
+            </div>
           </section>
 
           <section class="card-section" id="u4-references">
             <h4>References</h4>
-            <p>Wooldridge, M.J. (2009) <i>An Introduction to Multi-Agent Systems.</i> 2nd edn. Chichester: John Wiley &
-              Sons
+            <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems</i>. 2nd edn. Chichester: John Wiley
+              &amp; Sons.</p>
+          </section>
+          <a class="back-to-index" href="#unit-index">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            <span>Back to index</span>
+          </a>
+        </article>
+
+        <article class="card card--full" id="unit-5">
+          <h3>Unit 5: Agent Communication</h3>
+          <ul class="card-objectives" id="u5-objectives">
+            <li>Discuss speech acts and speech act theory.</li>
+            <li>Explore ontologies and their use in agent communication.</li>
+            <li>Develop the ability to create and work with ontologies.</li>
+            <li>Explore agent communication languages and use them to create inter-agent communications.</li>
+          </ul>
+
+          <section class="card-section" id="u5-learnings">
+            <h4>My Learnings</h4>
+            <p>Content to be added.</p>
+            <div class="card-footer">
+              <a class="md-btn btn-subpage" href="ia-unit4-hybrid-architectures.html">
+                <span>ACL... </span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="card-section" id="u5-artefacts">
+            <h4>My Artefacts</h4>
+            <p>My initial discussion post examines... change link.</p>
+            <div class="card-footer">
+              <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1433977" target="_blank"
+                rel="noopener">
+                <span>Discussion 2: Initial Post</span>
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+          </section>
+
+          <section class="card-section" id="u5-reflection">
+            <h4>My Reflection</h4>
+            <p>Content to be added.</p>
+          </section>
+
+          <section class="card-section" id="u5-references">
+            <h4>References</h4>
+            <p>University of Essex Online (n.d.) ‘Unit 5: Title to be added’ [Lecturecast]. <i>Intelligent Agents
+                Module</i>, November 2026. Available at:
+              <a href="#" target="_blank" rel="noopener">link to be added</a>
+              (Accessed: date to be added).
             </p>
           </section>
           <a class="back-to-index" href="#unit-index">
@@ -486,32 +562,6 @@
         </article>
 
         <!--
-
-        <article class="card card--full" id="unit-5">
-          <h3>Unit 5: Title to be added</h3>
-          <ul class="card-objectives" id="u5-objectives">
-            <li>Objective to be added.</li>
-          </ul>
-
-          <section class="card-section" id="u5-learnings">
-            <h4>My Learnings</h4>
-            <p>Content to be added.</p>
-          </section>
-
-          <section class="card-section" id="u5-artefacts">
-            <h4>My Artefacts</h4>
-            <p>Content to be added.</p>
-          </section>
-
-          <section class="card-section" id="u5-reflection">
-            <h4>My Reflection</h4>
-            <p>Content to be added.</p>
-          </section>
-          <a class="back-to-index" href="#unit-index">
-            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
-            <span>Back to index</span>
-          </a>
-        </article>
 
         <article class="card card--full" id="unit-6">
           <h3>Unit 6: Title to be added</h3>
