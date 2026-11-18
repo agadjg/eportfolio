@@ -635,3 +635,13 @@ article[id^="unit-"],
     scroll-behavior: smooth;
   }
 }
+
+/* Week labels in the Team Work Project weekly updates */
+.card-section .week-label {
+  margin: var(--md-sys-spacing-5) 0 var(--md-sys-spacing-1);
+  color: var(--color-accent-strong);
+}
+
+.card-section h4 + .week-label {
+  margin-top: var(--md-sys-spacing-2);
+}

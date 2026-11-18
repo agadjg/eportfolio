@@ -50,9 +50,8 @@
           <li><a class="unit-chip" href="#unit-3" title="Unit 3: Agent Architectures">Unit 3</a></li>
           <li><a class="unit-chip" href="#unit-4" title="Unit 4">Unit 4</a></li>
           <li><a class="unit-chip" href="#unit-5" title="Unit 5">Unit 5</a></li>
-          <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 6</span></li>
-          <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Team Work
-              Project</span></li>
+          <li><a class="unit-chip" href="#unit-6" title="Unit 6">Unit 6</a></li>
+          <li><a class="unit-chip" href="#team-project" title="Team Work Project">Team Work Project</a></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 7</span></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 8</span></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 9</span></li>
@@ -462,42 +461,9 @@
             </ul>
             <p>These are starting questions guiding the initial design, but development and evaluation may reveal
               assumptions that need revisiting. <b>Agent design is an iterative process</b>, which my team experienced
-              during the project (see below).</p>
-          </section>
-
-          <section class="card-section" id="u4-artefacts">
-            <h4>Research Assistant Project: Progress and Reflection </h4>
-            <p>For our team project <i>(work in progress, due in Unit 6)</i>, we selected an <b>academic research
-                agent – a single-agent hybrid approach</b> combining separate planning, adaptive search and retrieval,
-              screening, assessment, and deterministic execution.</p>
-            <p>Dividing research tasks among team members and holding weekly online meetings from Unit 1 onward helped
-              streamline our workflow, allow sufficient time for investigation during subsequent units, and created
-              space
-              for meaningful online and offline discussion. Tutors' feedback and guidance helped us sharpen our focus.
+              during our
+              <a href="#team-project"><b>Team Work Project</b></a>.
             </p>
-            <p>Our central question was which tasks required LLM interpretation and which could follow fixed rules, and
-              how to balance adaptive flexibility with code-enforced control. The Python controller enforced execution
-              rules and limits, while the LLM interpreted research questions, assessed evidence, initially
-              requeried/replanned, synthesised findings, and assigned scores. However, this division did not provide the
-              reliability and stability we had hoped for. During this testing stage, we recognised that we had assigned
-              too many responsibilities to LLM capabilities. As a result of testing, for instance, we removed the
-              'search replan' feature and moved coverage counting, requery decisions, and structured report assembly
-              into Python, simplifying the flow and improving clarity and consistency. <b>During this iterative
-                process, we revised the boundary between LLM judgement and deterministic execution, concluding that
-                flexibility does not require giving an LLM more responsibility.</b> We created a simple fixed-search
-              baseline to test the value of the agent's flexibility.</p>
-            <p>Moreover, the initial stages of human review were especially challenging, requiring substantial manual
-              effort, topic expertise, and fine-tuning of evaluation criteria. Testing results revealed discrepancies
-              and, in a few cases, even contradictions between LLM and human judgements, highlighting the need for
-              human review and investigation of disagreements.</p>
-            <!-- When the Team Work Project card goes live, swap this span for:
-              <a class="md-btn btn-subpage" href="#team-project"> ... </a> -->
-            <div class="card-footer">
-              <span class="md-btn md-btn--coming" aria-disabled="true" title="Coming soon">
-                <span>Team Work Project</span>
-                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
-              </span>
-            </div>
           </section>
 
           <section class="card-section" id="u4-references">
@@ -540,6 +506,7 @@
                 <span>Discussion 2: Initial Post</span>
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>
+            </div>
           </section>
 
           <section class="card-section" id="u5-reflection">
@@ -561,8 +528,6 @@
           </a>
         </article>
 
-        <!--
-
         <article class="card card--full" id="unit-6">
           <h3>Unit 6: Title to be added</h3>
           <ul class="card-objectives" id="u6-objectives">
@@ -583,6 +548,15 @@
             <h4>My Reflection</h4>
             <p>Content to be added.</p>
           </section>
+
+          <section class="card-section" id="u6-references">
+            <h4>References</h4>
+            <p>University of Essex Online (n.d.) ‘Unit 6: Title to be added’ [Lecturecast]. <i>Intelligent Agents
+                Module</i>, November 2026. Available at:
+              <a href="#" target="_blank" rel="noopener">link to be added</a>
+              (Accessed: date to be added).
+            </p>
+          </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
             <span>Back to index</span>
@@ -590,36 +564,117 @@
         </article>
 
         <article class="card card--full" id="team-project">
-          <h3>Team Work Project</h3>
+          <h3>Team Work Project: Academic Research Assistant</h3>
           <ul class="card-objectives" id="team-project-objectives">
-            <li>Objective to be added.</li>
+            <li>Developing System Design Proposal for Academic Research Assistant</li>
           </ul>
 
-          <section class="card-section" id="team-project-learnings">
-            <h4>My Learnings</h4>
-            <p>Content to be added.</p>
+          <section class="card-section" id="team-project-updates">
+            <h4>Weekly Team Updates</h4>
+
+            <p class="week-label"><b>Week 1</b></p>
+            <p>The team has established collaboration tools (Google Drive), communication channels (WhatsApp) and the
+              development environment (GitHub). We also established a contract, agreed on roles, and shared it with the
+              tutor.</p>
+            <p>Considering our different time zones and personal schedules, we agreed to hold weekly online meetings
+              and work asynchronously to stay aligned. In the first meeting, we discussed the assignment requirements
+              and aligned our focus on creating an academic research agent.</p>
+
+            <p class="week-label"><b>Week 2</b></p>
+            <p>We discussed the tutor’s guidance shared during the seminar. We established an initial project scope to
+              guide our research phase. The work was divided among team members according to their areas of interest
+              and expertise, with each member investigating:</p>
+            <ul>
+              <i>
+                <li>System diagrams and recommendations</li>
+                <li>Retrieval, reasoning loop, and framework options</li>
+                <li>Evaluation and quality assessment, independent validation</li>
+                <li>Required tools and resources, including ethical and legal considerations</li>
+                <li>Execution state and Python controller</li>
+                <li>Report generation and evidence verification</li>
+                <li>Simple baseline comparison</li>
+              </i>
+            </ul>
+            <p>Individual work included findings, supporting references, recommendations, open questions, and
+              decisions to guide our architectural choices. We reviewed one another’s work and provided feedback before
+              the next meeting. At the meeting, we discussed our findings and agreed to share the initial design draft
+              with the tutor for feedback.</p>
+
+            <p class="week-label"><b>Week 3</b></p>
+            <p>We discussed our research findings and the proposed architecture, including the core workflow, supporting
+              technologies, and LLM-as-a-judge approach.</p>
+            <p>The tutor's feedback confirmed the architecture, project scope, and level of complexity, including
+              LLM-based reasoning, the Python controller, and the iterative planning, retrieval, and evaluation
+              process. The feedback helped us focus on evaluating the research agent and controlling its execution.
+              This includes defining relevance and evidence coverage, setting stopping conditions and iteration and
+              API-call limits, and deciding how to handle claims with insufficient supporting evidence. It also
+              highlighted the need to complement LLM-based evaluation with human review. Testing several research
+              questions and comparing the results with a simpler, non-iterative baseline would help assess whether
+              iterative planning improves quality enough to justify the additional time and cost.</p>
+            <p>We kicked off development of a simple system and began working on the initial research questions,
+              planning stage and system design. The build-test-evaluate process was highly iterative and
+              time-intensive, leading to useful findings and several refinements to the initial architecture and our
+              approaches to evaluation, decision-making, and human review. We also established a simple baseline to
+              test the adaptive design and conduct an initial comparison.</p>
+            <p>Based on the work completed, we created an initial report outline, discussed tasks and timelines, and
+              assigned each team member a section.</p>
+
+            <p class="week-label"><b>Week 4</b></p>
+            <p>This week, we reviewed the final agent architecture, pushed the final code to GitHub, and prepared for
+              the additional end-to-end run.</p>
+            <p>During our weekly call we discussed report sections, word allocation, and submission requirements. We
+              also reached out to the tutor for further clarification on “anticipated challenges” in the report,
+              which helped us clarify that section and focus on our learnings and on how our expectations evolved during
+              this project.</p>
+
+            <p class="week-label"><b>Week 5</b></p>
+            <p>This week, we merged the full reports and reviewed the final delivery in alignment with assignment
+              requirements before final submission, due in Unit 6.</p>
           </section>
 
           <section class="card-section" id="team-project-artefacts">
             <h4>My Artefacts</h4>
-            <p>Content to be added.</p>
             <div class="card-footer">
-              <a class="md-btn" href="#">
-                <span>View Team Project</span>
-                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              <a class="md-btn btn-discussion-summary" href="">
+                <span>Academic Research Agent: System Design Proposal (pdf)</span>
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
               </a>
             </div>
           </section>
 
-          <section class="card-section" id="team-project-reflection">
-            <h4>My Reflection</h4>
-            <p>Content to be added.</p>
+          <section class="card-section" id="team-project-progress">
+            <h4>Research Assistant Project: Reflection</h4>
+            <p>For our team project we selected an <b>academic research agent – a single-agent hybrid approach</b>
+              combining separate planning, adaptive search and retrieval,
+              screening, assessment, and deterministic execution.</p>
+            <p>Dividing research tasks among team members and holding weekly online meetings from Unit 1 onward helped
+              streamline our workflow, allow sufficient time for investigation during subsequent units, and created
+              space for meaningful online and offline discussion. Tutors' feedback and guidance helped us sharpen our
+              focus.
+            </p>
+            <p>Our central question was which tasks required LLM interpretation and which could follow fixed rules, and
+              how to balance adaptive flexibility with code-enforced control. The Python controller enforced execution
+              rules and limits, while the LLM interpreted research questions, assessed evidence, initially
+              requeried/replanned, synthesised findings, and assigned scores. However, this division did not provide the
+              reliability and stability we had hoped for. During this testing stage, we recognised that we had assigned
+              too many responsibilities to LLM capabilities. As a result of testing, for instance, we removed the
+              'search replan' feature and moved coverage counting, requery decisions, and structured report assembly
+              into Python, simplifying the flow and improving clarity and consistency. <b>During this iterative
+                process, we revised the boundary between LLM judgement and deterministic execution, concluding that
+                flexibility does not require giving an LLM more responsibility.</b> We created a simple fixed-search
+              baseline to test the value of the agent's flexibility.</p>
+            <p>Moreover, the initial stages of human review were especially challenging, requiring substantial manual
+              effort, topic expertise, and fine-tuning of evaluation criteria. Testing results revealed discrepancies
+              and, in a few cases, even contradictions between LLM and human judgements, highlighting the need for
+              human review and investigation of disagreements.</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
             <span>Back to index</span>
           </a>
         </article>
+
+        <!--
 
         <article class="card card--full" id="unit-7">
           <h3>Unit 7: Title to be added</h3>
