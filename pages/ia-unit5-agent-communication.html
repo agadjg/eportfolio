@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Agent Communication | My ePortfolio</title>
+  <meta name="description"
+    content="How agents express intent, interpret content and coordinate exchanges: speech acts, agent communication languages, ontologies, ontology alignment and conversation state.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/fol.css?v=5">
+</head>
+
+<body class="fol-light">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <div class="brand-wrap">
+          <span class="brand">Agnieszka de Jonge-Gryciuk | ePortfolio</span>
+          <span class="brand-subtitle">Product Leader | AI-Driven Products</span>
+        </div>
+        <a class="nav-link" href="intelligent-agents.html#u5-learnings">back</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="fol-hero">
+        <h1>Understanding Agent Communication</h1>
+        <p>Agent communication involves <b>expressing intent</b>, <b>interpreting content</b> and <b>coordinating
+            exchanges</b>. A shared message format alone does not warrant shared meaning or successful action.</p>
+      </section>
+
+      <section class="fol-slide" aria-labelledby="ac-s1">
+        <p class="fol-eyebrow">Agent communication</p>
+        <h2 id="ac-s1">From message to meaning</h2>
+
+        <div class="ac-layout">
+
+          <!-- Central exchange -->
+          <figure class="ac-exchange" aria-label="Illustrative dialogue between a booking agent and a hotel agent">
+            <div class="ac-row">
+              <div class="ac-agent ac-agent--a">
+                <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+                <p class="ac-agent-name">Agent A</p>
+                <p class="ac-agent-role">Booking agent</p>
+                <p class="ac-private">Private knowledge and ontology</p>
+              </div>
+
+              <div class="ac-channel">
+                <div class="ac-arrow">
+                  <span>Request (A → B)</span>
+                  <span class="ac-line" aria-hidden="true"></span>
+                </div>
+                <div class="ac-envelope">
+                  <p class="ac-envelope-title"><span class="material-symbols-outlined"
+                      aria-hidden="true">mail</span>Illustrative dialogue</p>
+                  <dl>
+                    <dt>Performative</dt>
+                    <dd><code>ask-if</code></dd>
+                    <dt>Content language</dt>
+                    <dd><code>KIF</code></dd>
+                    <dt>Ontology</dt>
+                    <dd><code>booking</code></dd>
+                    <dt>Content</dt>
+                    <dd><code>(refundable offer17)</code></dd>
+                  </dl>
+                </div>
+                <div class="ac-arrow ac-arrow--left">
+                  <span class="ac-line" aria-hidden="true"></span>
+                  <span>Reply (B → A)</span>
+                </div>
+              </div>
+
+              <div class="ac-agent ac-agent--b">
+                <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+                <p class="ac-agent-name">Agent B</p>
+                <p class="ac-agent-role">Hotel agent</p>
+                <p class="ac-private">Private knowledge and ontology</p>
+              </div>
+            </div>
+
+            <figcaption class="ac-caption">
+              <p><i>Agent A asks whether offer17 is refundable.</i></p>
+            </figcaption>
+          </figure>
+
+          <!-- 1. Intent -->
+          <article class="fol-card ac-c1">
+            <p class="fol-num">01.</p>
+            <h3>Intent</h3>
+            <p class="fol-sub"><i>What does the message do?</i></p>
+            <ul>
+              <li>A <b>speech act</b> combines communicative force with content.</li>
+              <li>A <b>performative</b> such as <i>perform, ask-if, tell, reply</i>, identifies the act.</li>
+              <li><b>Propositional content</b> expresses what is asked or stated.</li>
+            </ul>
+          </article>
+
+          <!-- 2. Expression -->
+          <article class="fol-card ac-c2">
+            <p class="fol-num">02.</p>
+            <h3>Expression</h3>
+            <p class="fol-sub"><i>How is it communicated?</i></p>
+            <ul>
+              <li>An <b>agent communication language (ACL)</b> structures communicative acts.</li>
+              <li><b>KQML</b> is an ACL.</li>
+              <li><b>KIF</b> is one possible content language, based on first-order logic.</li>
+            </ul>
+          </article>
+
+          <!-- 3. Semantics -->
+          <article class="fol-card ac-c3">
+            <p class="fol-num">03.</p>
+            <h3>Semantics</h3>
+            <p class="fol-sub"><i>What does it mean?</i></p>
+            <ul>
+              <li><b>Ontologies</b> define domain concepts, properties and relationships.</li>
+              <li><b>Preconditions and postconditions</b> help formalise communicative acts.
+                <p class="ac-example"><i><b>Before:</b> the sender wants an action and it believes the receiver can
+                    perform it. <b>Intended effect:</b> the receiver recognises the request.</i></p>
+              </li>
+              <li><b>Recognition</b> does not establish acceptance or completion.</li>
+            </ul>
+          </article>
+
+          <!-- 4. Alignment -->
+          <article class="fol-card ac-c4">
+            <p class="fol-num">04.</p>
+            <h3>Alignment</h3>
+            <p class="fol-sub"><i>Which mappings can be agreed on?</i></p>
+            <ul>
+              <li>Agents have <b>their own ontologies</b>.</li>
+              <li><b>Mappings</b> connect terms in different ontologies.</li>
+              <li>Agents <b>disclose selected mappings</b> and associated beliefs without revealing their full
+                ontologies.</li>
+              <li><b>Correspondence Inclusion Dialogue (CID)</b> lets agents propose, challenge, accept or reject
+                existing candidate correspondences.</li>
+              <li><b>Agreement</b> does not guarantee mapping correctness.</li>
+            </ul>
+          </article>
+
+          <!-- 5. Conversation state -->
+          <article class="fol-card ac-c5">
+            <p class="fol-num">05.</p>
+            <h3>Conversation state</h3>
+            <p class="fol-sub"><i>What has been exchanged and agreed?</i></p>
+            <ul>
+              <li>Track messages, decisions and when the dialogue ends.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section class="fol-refs" aria-labelledby="ac-refs">
+        <h2 id="ac-refs">References</h2>
+        <p>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and
+          incomplete knowledge’, in <i>Proceedings of the 2014 International Conference on Autonomous Agents and
+            Multi-Agent Systems (AAMAS 2014)</i>. Paris: IFAAMAS, pp. 517–524. Available at: https://doi.org/10.65109/HFJU2681</p>
+        <p>Searle, J.R. (1969) <i>Speech Acts: An Essay in the Philosophy of Language</i>. Cambridge: Cambridge
+          University Press. Available at: https://doi.org/10.1017/CBO9781139173438</p>
+        <p>University of Essex Online (n.d.) 'Unit 5: Agent Communication' [Lecturecast]. <i>Intelligent Agents
+            Module</i>, November 2026. Available at:https://www.my-course.co.uk/mod/scorm/view.php?id=143399 (Accessed: 17 November 2026).
+        </p>
+        <a class="md-btn" href="intelligent-agents.html#u5-learnings">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back to Unit 5</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span data-year></span> My ePortfolio</p>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+
+</html>
