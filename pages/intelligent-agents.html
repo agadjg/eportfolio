@@ -488,19 +488,22 @@
 
           <section class="card-section" id="u5-learnings">
             <h4>My Learnings</h4>
-            <p><b>Communication is action.</b> Searle (1969) helped me distinguish message content, communicative intent
-              and effects. Asserting, questioning, requesting and promising perform different acts. In agent
-              communication, <b>Agent Communication Language (ACL) </b>performatives, such as asking or informing, make
-              intent explicit, while ontologies define the meaning of domain terms and meaning.</p>
-            <p>Payne and Tamma (2014) showed how agents with different mappings and incomplete knowledge can use
-              <b>Correspondence Inclusion Dialogue (CID)</b> to propose, challenge, accept or reject existing candidate
-              correspondence.
+            <p><b>Communication is action.</b> Communication is action. Searle (1969) helped me separate a message's
+              content, its communicative intent and its effects. The same content, such as "the door is closed", can be
+              an assertion, a question or a request. In agent communication, <b>Agent Communication Language (ACL)
+                performatives</b> such as <i>ask-if, tell, perfom or reply</i> make that intent explicit (Finin <i>et
+                al.</i>, 1994),
+              while <i>ontologies</i> define what the domain terms in the content mean. Payne and Tamma (2014) showed
+              how agents with different mappings and incomplete knowledge can use <b>Correspondence Inclusion Dialogue
+                (CID)</b> to
+              assert, counter, accept, reject candidate correspondences.
             </p>
             </p>I learned that agent communication requires shared interaction rules and compatible meanings, but not
             necessarily identical ontologies. Agents can negotiate mappings while retaining private knowledge. However,
-            agreement does not guarantee correct interpretation, nor does understanding a request establish completion.
-            Communication design must therefore address meaning, dialogue rules, the basis of mapping beliefs and
-            confirmation of outcomes.</p>
+            agreement does not guarantee correct mapping, and understanding a request is not the same as completing it.
+            Communication design must therefore address meaning of terms, the rule of dialogue, each agents confidence
+            in mappings, and confirmation of outcomes.
+            </p>
             <div class="card-footer">
               <a class="md-btn btn-subpage" href="ia-unit5-agent-communication.html">
                 <span>Understanding Agent Communication</span>
@@ -532,18 +535,20 @@
             <p>When I began Unit 5, I struggled to connect speech acts, performatives, semantics, ontologies,
               preconditions, postconditions, ACLs, and CID. The terminology felt overwhelming.
               <a href="ia-unit5-agent-communication.html"><b>Mapping these concepts</b></a> and applying example from my
-              own experience helped me understand how they relate. I still need practice distinguishing a message's
-              meaning from the rules that govern an exchange.
+              bookign platofrm experience helped me understand how they relate. I now separate three things in an agent
+              exchange: the intent (the performative), the meaning of the content (the ontology), and the rules
+              governing the exchange (the interaction protocol). I still need practice applying this distinction to real
+              examples.
             </p>
-            <p> I also started gaining a clearer understanding of agents' "social ability"—a skill that initially
-              surprised
-              me in Unit 1. Interoperability requires more than sending individual messages and agents need to be able
-              to track
-              conversational context and interpret domain terms compatibly. When their ontologies differ, alignment
-              mechanisms such as CID can help them negotiate mappings without sharing all their knowledge. However, a
-              shared ACL format does not resolve these differences, and agreement alone does not guarantee that a
-              mapping is correct. My next step is to develop a short KQML message, identify its performative, content
-              language, and ontology, and explain what the receiver needs to understand it.</p>
+            <p> I also gained a clearer understanding of agents' "social ability", the intelligent agent capability
+              (alongside reactivity and pro-activeness) that surprised me in Unit 1. Unit 5 showed me that it involves
+              more than exchanging messages: agents need to make their intent explicit, interpret domain terms
+              compatibly and follow shared rules for the exchange. When their ontologies differ, alignment mechanisms
+              such as CID can help them negotiate mappings without sharing all their knowledge. However, a shared ACL
+              format does not resolve those differences, and agreement alone does not guarantee that a mapping is
+              correct. However, KQML lacks commissives, so an agent can receive a request without committing to carry it
+              out, which limits how far its social ability extends to coordination (University of Essex Online, n.d.).
+            </p>
           </section>
 
           <section class="card-section" id="u5-references">
@@ -615,13 +620,13 @@
               the next meeting. At the meeting, we discussed our findings and agreed to share the initial design draft
               with the tutor for feedback. Our investigation included:</p>
             <ul>
-                <li>System diagrams and recommendations</li>
-                <li>Retrieval, reasoning loop, and framework options</li>
-                <li>Evaluation and quality assessment, independent validation</li>
-                <li>Required tools and resources, including ethical and legal considerations</li>
-                <li>Execution state and Python controller</li>
-                <li>Report generation and evidence verification</li>
-                <li>Simple baseline comparison</li>
+              <li>System diagrams and recommendations</li>
+              <li>Retrieval, reasoning loop, and framework options</li>
+              <li>Evaluation and quality assessment, independent validation</li>
+              <li>Required tools and resources, including ethical and legal considerations</li>
+              <li>Execution state and Python controller</li>
+              <li>Report generation and evidence verification</li>
+              <li>Simple baseline comparison</li>
             </ul>
 
             <p><b>Research Reflection</b></p>
@@ -761,7 +766,8 @@
               contradictions between LLM and human judgements</p>
 
             <p>Overall, working through the agent design decisions was refreshing but also challenging, overwhelming
-              and, at times very frustrating. The process broadened my understanding and gave me lessons to carry into the next stage of the project.</p>
+              and, at times very frustrating. The process broadened my understanding and gave me lessons to carry into
+              the next stage of the project.</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
@@ -770,9 +776,12 @@
         </article>
 
         <article class="card card--full" id="unit-6">
-          <h3>Unit 6: Title to be added</h3>
+          <h3>Unit 6: Working Together</h3>
           <ul class="card-objectives" id="u6-objectives">
-            <li>Objective to be added.</li>
+            <li>Design and annotate a KQML/KIF dialogue between agents.</li>
+            <li>Understand the use and deployment of ontologies as a means of knowledge sharing.</li>
+            <li>Discuss the strengths and weaknesses of agent communication languages.</li>
+            <li>Evaluate the different approaches to agent communication.</li>
           </ul>
 
           <section class="card-section" id="u6-learnings">
@@ -780,9 +789,33 @@
             <p>Content to be added.</p>
           </section>
 
+          <section class="card-section" id="u5-artefacts">
+            <h4>My Artefacts</h4>
+            <p>Peer Feedback....</p>
+            <div class="card-footer">
+              <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1434004" target="_blank"
+                rel="noopener">
+                <span>Discussion 2: Peer Response</span>
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </section>
+
           <section class="card-section" id="u6-artefacts">
             <h4>My Artefacts</h4>
-            <p>Content to be added.</p>
+            <p>Building on the Unit 5 learning, this unit's practical activity helped me practise and clarify the roles
+              of <b>KQML expressing communicative intent, KIF in representing content, and the ontology in defining domain
+              term</b> such as <i>tv-50-inch</i>.</p>
+            <p>I selected the <i>ask-one</i> performative because the procurement agent, requires a one answer, while
+              the warehouse agent, responds using <i>tell</i>, asserting the information it holds. The design assumes
+              that both agents interpret <i>tv-50-inch</i> consistently, but as I learned the ontology alone cannot guarantee that they do. Its
+              consistent interpretation depends on both agents applying this definition correctly.
+            </p>
+            <p></p>
+            <a class="md-btn btn-discussion-summary" href="../assets/pdf/Agent Dialogue Example.pdf">
+              <span>Agent Dialogue Example (pdf)</span>
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            </a>
           </section>
 
           <section class="card-section" id="u6-reflection">
@@ -792,16 +825,17 @@
 
           <section class="card-section" id="u6-references">
             <h4>References</h4>
-            <p>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and
-              incomplete knowledge’, in <i>Proceedings of the 2014 International Conference on Autonomous Agents and
-                Multi-Agent Systems (AAMAS 2014)</i>. Paris: IFAAMAS, pp. 517–524. Available at:
-              https://doi.org/10.65109/HFJU2681</p>
+            <p>Finin, T. et al. (1994) 'KQML as an agent communication language', in <i>Proceedings of the Third
+                International Conference on Information and Knowledge Management (CIKM '94).</i> New York: ACM, pp.
+              456-463. Available at: https://doi.org/10.1145/191246.191322</p>
+            <p>Labrou, Y. and Finin, T. (1997) 'Semantics and conversations for an agent communication language', in
+              <i>Proceedings of the Fifteenth International Joint Conference on Artificial Intelligence</i>, pp.
+              584-590. Available at: https://ijcai.org/proceedings/1997/86 (Accessed: 20 November 2026).
+            </p>
             <p>Searle, J.R. (1969) <i>Speech Acts: An Essay in the Philosophy of Language</i>. Cambridge: Cambridge
               University Press. Available at: https://doi.org/10.1017/CBO9781139173438</p>
-            <p>University of Essex Online (n.d.) 'Unit 5: Agent Communication' [Lecturecast]. <i>Intelligent Agents
-                Module</i>, November 2026. Available at:https://www.my-course.co.uk/mod/scorm/view.php?id=143399
-              (Accessed: 17 November 2026).
-            </p>
+            <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems.</i> 2nd edn. Chichester: John Wiley &
+              Sons</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>

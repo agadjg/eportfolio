@@ -877,6 +877,236 @@ h3 .fol-symbol {
   text-align: center;
 }
 
+/* Unit 5: three-part colour system (Intent / Meaning / Rules) */
+.fol-light {
+  --ac-intent: #5B3FA8;
+  --ac-intent-tint: #F1ECFB;
+  --ac-meaning: #0B6B65;
+  --ac-meaning-tint: #E4F3F1;
+  --ac-rules: #9A4F0F;
+  --ac-rules-tint: #FBEFE2;
+}
+
+.ac-part--intent,
+.ac-legend-item--intent,
+.ac-band--intent { --ac-c: var(--ac-intent); --ac-t: var(--ac-intent-tint); }
+
+.ac-part--meaning,
+.ac-legend-item--meaning,
+.ac-band--meaning { --ac-c: var(--ac-meaning); --ac-t: var(--ac-meaning-tint); }
+
+.ac-part--rules,
+.ac-legend-item--rules,
+.ac-band--rules { --ac-c: var(--ac-rules); --ac-t: var(--ac-rules-tint); }
+
+/* Legend */
+.ac-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-3);
+  margin: calc(-1 * var(--md-sys-spacing-4)) 0 var(--md-sys-spacing-6);
+  padding: 0;
+  list-style: none;
+}
+
+.ac-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-sys-spacing-2);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-legend-item b {
+  display: block;
+  color: var(--ac-c);
+}
+
+.ac-legend-item .material-symbols-outlined {
+  color: var(--ac-c);
+  font-size: 1.3rem;
+}
+
+/* Envelope bands */
+.ac-band {
+  margin-bottom: var(--md-sys-spacing-3);
+  padding-left: var(--md-sys-spacing-3);
+  border-left: 2px solid var(--ac-c);
+}
+
+.ac-band:last-child {
+  margin-bottom: 0;
+}
+
+.ac-band-label {
+  margin: 0 0 var(--md-sys-spacing-1) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ac-c);
+}
+
+/* Cards: colour only in the small tag */
+.ac-layout [class*="ac-part--"] .fol-num {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ac-tag {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ac-t);
+  color: var(--ac-c);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Worked-example box inside a card */
+.ac-box {
+  margin-top: var(--md-sys-spacing-4);
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+  background: #FFFFFF;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.ac-box-title {
+  margin: 0 0 var(--md-sys-spacing-1) !important;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac-box-note {
+  font-size: 0.92rem !important;
+}
+
+.ac-takeaway {
+  margin-top: var(--md-sys-spacing-3) !important;
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+  background: var(--ac-t);
+  border-radius: 6px;
+  font-size: 0.92rem !important;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* "Door is shut" act list */
+.ac-layout .fol-card .ac-acts {
+  margin: var(--md-sys-spacing-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ac-acts li {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: var(--md-sys-spacing-2);
+  align-items: baseline;
+  padding: var(--md-sys-spacing-1) 0;
+  border-bottom: 1px dashed var(--md-sys-color-outline-variant);
+  font-size: 0.92rem;
+}
+
+.ac-acts li:last-child {
+  border-bottom: 0;
+}
+
+.ac-acts code {
+  justify-self: start;
+}
+
+/* Commitment ladder */
+.ac-layout .fol-card .ac-ladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-3);
+  margin: var(--md-sys-spacing-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ac-layout .fol-card .ac-ladder li + li {
+  margin-top: 0;
+}
+
+.ac-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--md-sys-spacing-3);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.ac-step b {
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ac-step--ok {
+  background: var(--ac-meaning-tint);
+  border-color: var(--ac-meaning);
+}
+
+.ac-step--ok .ac-step-num {
+  background: var(--ac-meaning);
+  color: #FFFFFF;
+}
+
+.ac-step--gap {
+  background: var(--ac-rules-tint);
+  border: 2px dashed var(--ac-rules);
+}
+
+.ac-step--gap .ac-step-num {
+  background: var(--ac-rules);
+  color: #FFFFFF;
+}
+
+.ac-step--gap b {
+  color: var(--ac-rules);
+}
+
+@media (max-width: 760px) {
+  .ac-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-layout .fol-card .ac-ladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ac-layout .fol-card .ac-ladder {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-acts li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
 /* Small gap between reference entries */
 .fol-refs p {
   margin-bottom: var(--md-sys-spacing-3);

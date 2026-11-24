@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/fol.css?v=5">
+  <link rel="stylesheet" href="../assets/css/fol.css?v=8">
 </head>
 
 <body class="fol-light">
@@ -42,7 +42,23 @@
 
       <section class="fol-slide" aria-labelledby="ac-s1">
         <p class="fol-eyebrow">Agent communication</p>
-        <h2 id="ac-s1">From message to meaning</h2>
+        <h2 id="ac-s1">Beyond the message format</h2>
+
+        <!-- Three-part key: every message carries intent, meaning and rules -->
+        <ul class="ac-legend" aria-label="Three parts of every agent message">
+          <li class="ac-legend-item ac-legend-item--intent">
+            <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+            <span><b>Intent</b> What the message <i>does</i> (the performative)</span>
+          </li>
+          <li class="ac-legend-item ac-legend-item--meaning">
+            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+            <span><b>Meaning</b> What the content <i>says</i> (language and ontology)</span>
+          </li>
+          <li class="ac-legend-item ac-legend-item--rules">
+            <span class="material-symbols-outlined" aria-hidden="true">rule</span>
+            <span><b>Rules</b> How the exchange <i>proceeds</i> (the interaction protocol)</span>
+          </li>
+        </ul>
 
         <div class="ac-layout">
 
@@ -64,16 +80,33 @@
                 <div class="ac-envelope">
                   <p class="ac-envelope-title"><span class="material-symbols-outlined"
                       aria-hidden="true">mail</span>Illustrative dialogue</p>
-                  <dl>
-                    <dt>Performative</dt>
-                    <dd><code>ask-if</code></dd>
-                    <dt>Content language</dt>
-                    <dd><code>KQML</code></dd>
-                    <dt>Ontology</dt>
-                    <dd><code>booking</code></dd>
-                    <dt>Content</dt>
-                    <dd><code>(refundable offer17)</code></dd>
-                  </dl>
+                  <div class="ac-band ac-band--intent">
+                    <p class="ac-band-label">Intent</p>
+                    <dl>
+                      <dt>Performative</dt>
+                      <dd><code>ask-if</code></dd>
+                    </dl>
+                  </div>
+                  <div class="ac-band ac-band--meaning">
+                    <p class="ac-band-label">Meaning</p>
+                    <dl>
+                      <dt>Content language</dt>
+                      <dd><code>KIF</code></dd>
+                      <dt>Ontology</dt>
+                      <dd><code>booking</code></dd>
+                      <dt>Content</dt>
+                      <dd><code>(refundable offer17)</code></dd>
+                    </dl>
+                  </div>
+                  <div class="ac-band ac-band--rules">
+                    <p class="ac-band-label">Rules</p>
+                    <dl>
+                      <dt>Reply with</dt>
+                      <dd><code>q1</code></dd>
+                      <dt>Expected reply</dt>
+                      <dd><code>tell</code> true / false, <code>in-reply-to q1</code></dd>
+                    </dl>
+                  </div>
                 </div>
                 <div class="ac-arrow ac-arrow--left">
                   <span class="ac-line" aria-hidden="true"></span>
@@ -95,8 +128,8 @@
           </figure>
 
           <!-- 1. Intent -->
-          <article class="fol-card ac-c1">
-            <p class="fol-num">01.</p>
+          <article class="fol-card ac-c1 ac-part--intent">
+            <p class="fol-num">01. <span class="ac-tag">Intent</span></p>
             <h3>Intent</h3>
             <p class="fol-sub"><i>What does the message do?</i></p>
             <ul>
@@ -104,23 +137,32 @@
               <li>A <b>performative</b> such as <i>perform, ask-if, tell, reply</i>, identifies the act.</li>
               <li><b>Propositional content</b> expresses what is asked or stated.</li>
             </ul>
+
+            <div class="ac-box">
+              <p class="ac-box-title">Same content, different intent</p>
+              <ul class="ac-acts">
+                <li><code>tell</code><span>"Offer17 is refundable."</span></li>
+                <li><code>ask-if</code><span>"Is offer17 refundable?"</span></li>
+                <li><code>achieve</code><span>"Make offer17 refundable."</span></li>
+              </ul>
+            </div>
           </article>
 
           <!-- 2. Expression -->
-          <article class="fol-card ac-c2">
-            <p class="fol-num">02.</p>
+          <article class="fol-card ac-c2 ac-part--meaning">
+            <p class="fol-num">02. <span class="ac-tag">Meaning</span></p>
             <h3>Expression</h3>
             <p class="fol-sub"><i>How is it communicated?</i></p>
             <ul>
               <li>An <b>agent communication language (ACL)</b> structures communicative acts.</li>
-              <li><b>KQML</b> is an ACL.</li>
+              <li><b>KQML</b> is an ACL and a message-handling protocol.</li>
               <li><b>KIF</b> is one possible content language, based on first-order logic.</li>
             </ul>
           </article>
 
           <!-- 3. Semantics -->
-          <article class="fol-card ac-c3">
-            <p class="fol-num">03.</p>
+          <article class="fol-card ac-c3 ac-part--meaning">
+            <p class="fol-num">03. <span class="ac-tag">Meaning</span></p>
             <h3>Semantics</h3>
             <p class="fol-sub"><i>What does it mean?</i></p>
             <ul>
@@ -134,8 +176,8 @@
           </article>
 
           <!-- 4. Alignment -->
-          <article class="fol-card ac-c4">
-            <p class="fol-num">04.</p>
+          <article class="fol-card ac-c4 ac-part--meaning">
+            <p class="fol-num">04. <span class="ac-tag">Meaning</span></p>
             <h3>Alignment</h3>
             <p class="fol-sub"><i>Which mappings can be agreed on?</i></p>
             <ul>
@@ -150,13 +192,26 @@
           </article>
 
           <!-- 5. Conversation state -->
-          <article class="fol-card ac-c5">
-            <p class="fol-num">05.</p>
+          <article class="fol-card ac-c5 ac-part--rules">
+            <p class="fol-num">05. <span class="ac-tag">Rules</span></p>
             <h3>Conversation state</h3>
             <p class="fol-sub"><i>What has been exchanged and agreed?</i></p>
             <ul>
-              <li>Track messages, decisions and when the dialogue ends.</li>
+              <li>Track messages (<code>reply-with</code> / <code>in-reply-to</code>), decisions and when the dialogue
+                ends.</li>
+              <li>The <b>interaction protocol</b> defines which reply is valid next.</li>
+              <li>A <b>commissive</b> (a promise to act) would record commitment. KQML has none, so "B has committed"
+                cannot be tracked.</li>
             </ul>
+
+            <div class="ac-box">
+              <p class="ac-box-title">Recognised is not committed</p>
+              <ul class="ac-acts">
+                <li><code>achieve</code><span>A: "Hold room 204 for 24 hours."</span></li>
+                <li><code>—</code><span>B understands, but KQML has no way to say "I will."</span></li>
+                <li><code>tell</code><span>B, later: "Room 204 is held." A learns only after the fact.</span></li>
+              </ul>
+            </div>
           </article>
         </div>
       </section>
@@ -164,13 +219,22 @@
       <!-- References -->
       <section class="fol-refs" aria-labelledby="ac-refs">
         <h2 id="ac-refs">References</h2>
+        <p>Finin, T. et al. (1994) 'KQML as an agent communication language', in <i>Proceedings of the Third
+            International Conference on Information and Knowledge Management (CIKM '94).</i> New York: ACM, pp.
+          456-463. Available at: https://doi.org/10.1145/191246.191322</p>
+        <p>Labrou, Y. and Finin, T. (1997) 'Semantics and conversations for an agent communication language', in
+          <i>Proceedings of the Fifteenth International Joint Conference on Artificial Intelligence</i>, pp.
+          584-590. Available at: https://ijcai.org/proceedings/1997/86 (Accessed: 20 November 2026).
+        </p>
         <p>Payne, T.R. and Tamma, V. (2014) ‘Negotiating over ontological correspondences with asymmetric and
           incomplete knowledge’, in <i>Proceedings of the 2014 International Conference on Autonomous Agents and
-            Multi-Agent Systems (AAMAS 2014)</i>. Paris: IFAAMAS, pp. 517–524. Available at: https://doi.org/10.65109/HFJU2681</p>
+            Multi-Agent Systems (AAMAS 2014)</i>. Paris: IFAAMAS, pp. 517–524. Available at:
+          https://doi.org/10.65109/HFJU2681</p>
         <p>Searle, J.R. (1969) <i>Speech Acts: An Essay in the Philosophy of Language</i>. Cambridge: Cambridge
           University Press. Available at: https://doi.org/10.1017/CBO9781139173438</p>
         <p>University of Essex Online (n.d.) 'Unit 5: Agent Communication' [Lecturecast]. <i>Intelligent Agents
-            Module</i>, November 2026. Available at:https://www.my-course.co.uk/mod/scorm/view.php?id=143399 (Accessed: 17 November 2026).
+            Module</i>, November 2026. Available at:https://www.my-course.co.uk/mod/scorm/view.php?id=143399 (Accessed:
+          17 November 2026).
         </p>
         <a class="md-btn" href="intelligent-agents.html#u5-learnings">
           <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
