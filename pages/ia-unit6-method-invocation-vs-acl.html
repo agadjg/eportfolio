@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Method Invocation vs ACLs | My ePortfolio</title>
+  <meta name="description"
+    content="One warehouse question asked two ways: a Python method call beside a KQML/KIF dialogue, showing the difference between invoking a method and asking an autonomous agent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/fol.css?v=13">
+</head>
+
+<body class="fol-light">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="top-nav" aria-label="Main navigation">
+        <div class="brand-wrap">
+          <span class="brand">Agnieszka de Jonge-Gryciuk | ePortfolio</span>
+          <span class="brand-subtitle">Product Leader | AI-Driven Products</span>
+        </div>
+        <a class="nav-link" href="intelligent-agents.html#u6-learnings">back</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="fol-hero">
+        <h1>Method Invocation vs Agent Communication</h1>
+        <p>A method call and an agent message may seem alike because both involve one party making a request and
+          another responding. However, the key difference is <b>who decides and controls the response</b>.</p>
+        <ul class="mi-hero-list">
+          <li>A <b>method call</b> invokes code directly. The code executes and returns a result or an error.</li>
+          <li>An <b>agent message</b> sends a request to an autonomous agent. The receiving agent may choose to
+            respond or decline based on its own goals, beliefs, and policies.</li>
+        </ul>
+        <p class="mi-quote">“Objects do it for free, while agents do it because they want to.” (Wooldridge, 2009,
+          p. 29)</p>
+        <p>The examples below draw on my KQML- and KIF-based agent dialogue. <b>Alice</b>, the procurement agent,
+          wants to know how many 50-inch TVs are in stock and how many HDMI ports each TV has. <b>Bob</b>, the
+          warehouse agent, has that information. A shared vocabulary helps Alice and Bob understand each other, but it
+          does not guarantee that Bob will respond.</p>
+      </section>
+
+      <!-- 1. Same question, two ways -->
+      <section class="fol-slide" aria-labelledby="mi-s1">
+        <p class="fol-eyebrow">One question, two ways</p>
+        <h2 id="mi-s1">Invoking a method vs asking an agent</h2>
+
+        <div class="fol-cards mi-pair">
+          <article class="fol-card mi-card ac-part--content">
+            <p class="ac-card-label"><span class="ac-tag">Method invocation</span></p>
+            <h3>Alice calls Bob's code</h3>
+            <p class="fol-sub"><i>Python</i></p>
+            <pre class="mi-code"><code><span class="mi-c"># Alice holds a reference to Bob's code</span>
+inventory = InventoryService()
+<span class="mi-c"># shared interface, known at compile time</span>
+
+qty  = inventory.get_available_stock("tv-50-inch")  <span class="mi-c"># -&gt; 42</span>
+hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="mi-c"># -&gt; 3</span></code></pre>
+            <ul>
+              <li>Alice must know Bob's <b>class and method names</b> in advance.</li>
+              <li>Each call <b>runs</b> as soon as it is made. Control passes to the method and returns with a
+                value.</li>
+              <li>The method has no goals of its own, so it <b>cannot decide not to answer</b>.</li>
+            </ul>
+          </article>
+
+          <article class="fol-card mi-card ac-part--intent">
+            <p class="ac-card-label"><span class="ac-tag">Agent communication</span></p>
+            <h3>Alice asks, Bob decides</h3>
+            <p class="fol-sub"><i>KQML message carrying KIF content</i></p>
+            <div class="mi-msgs">
+              <div>
+                <p class="mi-dir">Alice → Bob</p>
+                <pre class="mi-code"><code>(<span class="mi-k">ask-one</span>
+  :sender      agent-Alice
+  :receiver    agent-Bob
+  :reply-with  tv50-check-01
+  :language    KIF
+  :ontology    electronics-retail
+  :content     (and (available-stock tv-50-inch ?quantity)
+                    (hdmi-slots tv-50-inch ?hdmi-count)))</code></pre>
+              </div>
+              <div>
+                <p class="mi-dir">Bob → Alice</p>
+                <pre class="mi-code"><code>(<span class="mi-k">tell</span>
+  :sender      agent-Bob
+  :receiver    agent-Alice
+  :in-reply-to tv50-check-01
+  :language    KIF
+  :ontology    electronics-retail
+  :content     (and (available-stock tv-50-inch 42)
+                    (hdmi-slots tv-50-inch 3)))</code></pre>
+              </div>
+            </div>
+            <ul>
+              <li>Alice knows only the <b>protocol and the ontology</b>, not Bob's code.</li>
+              <li>The performative <code>ask-one</code> states her <b>intent</b>: she wants one answer.</li>
+              <li>Bob <b>chooses</b> to reply with <code>tell</code>, asserting what he believes is true.
+                <code>:in-reply-to</code> links his reply to her question.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="fol-takeaway">The data that comes back is the same. What differs is who controls the exchange.</p>
+      </section>
+
+      <!-- 2. When the answer is "no" -->
+      <section class="fol-slide" aria-labelledby="mi-s2">
+        <p class="fol-eyebrow">Failure and refusal</p>
+        <h2 id="mi-s2">When the answer is "no"</h2>
+
+        <div class="fol-cards mi-pair">
+          <article class="fol-card mi-card ac-part--content">
+            <p class="ac-card-label"><span class="ac-tag">Method invocation</span></p>
+            <h3>The method fails</h3>
+            <p class="fol-sub"><i>An exception, handled by the caller</i></p>
+            <pre class="mi-code"><code>try:
+    qty = inventory.get_available_stock("tv-55-inch")
+except ProductNotFound:
+    qty = 0   <span class="mi-c"># Alice's code decides what failure means</span></code></pre>
+            <ul>
+              <li>A method can only <b>return a value or raise an exception</b>.</li>
+              <li>An exception reports an error. It is <b>not a decision</b> by the method.</li>
+              <li>If a method does refuse (for example with a permission check), the refusal is a rule the
+                <b>programmer</b> wrote in advance. The method did not decide anything when it was called.</li>
+            </ul>
+          </article>
+
+          <article class="fol-card mi-card ac-part--intent">
+            <p class="ac-card-label"><span class="ac-tag">Agent communication</span></p>
+            <h3>Bob declines</h3>
+            <p class="fol-sub"><i>Replies that carry meaning</i></p>
+            <pre class="mi-code"><code>(<span class="mi-k">sorry</span>
+  :sender      agent-Bob
+  :receiver    agent-Alice
+  :in-reply-to tv50-check-02)</code></pre>
+            <ul class="ac-acts">
+              <li><code>sorry</code><span>Bob <b>understood</b> the question but <b>will not or cannot</b>
+                  answer, for example because his policy is to share stock figures only with approved
+                  buyers.</span></li>
+              <li><code>error</code><span>Bob <b>could not process</b> the message, for example because Alice used
+                  an ontology he does not support (<code>electronics-wholesale</code>).</span></li>
+              <li><code>—</code><span><b>No reply.</b> KQML gives silence no meaning, so Alice needs a timeout to
+                  tell a refusal apart from a lost message.</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Comparison -->
+      <section class="fol-slide" aria-labelledby="mi-s3">
+        <p class="fol-eyebrow">Side by side</p>
+        <h2 id="mi-s3">Method call vs KQML + KIF</h2>
+        <div class="mi-dims">
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">person</span>Who decides</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>The caller. The method runs when it is called.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd>The receiver. Bob decides whether and how to answer (autonomy).</dd>
+            </dl>
+          </article>
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">link</span>Coupling</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>Shared code interface, fixed at compile time.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd>Shared protocol and ontology only. Neither agent sees the other's code.</dd>
+            </dl>
+          </article>
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Timing</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>Usually synchronous. The caller waits for the return value.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd>Asynchronous. A reply is matched to its request through <code>:reply-with</code> and
+                <code>:in-reply-to</code>.</dd>
+            </dl>
+          </article>
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">block</span>Failure</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>An exception is raised to the caller.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd><code>sorry</code>: understood, but will not be answered. <code>error</code>: could not be
+                processed. Silence needs a timeout.</dd>
+            </dl>
+          </article>
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">chat</span>Meaning of the result</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>A return value.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd>An asserted belief. Bob tells Alice what he believes is true.</dd>
+            </dl>
+          </article>
+          <article class="fol-card mi-dim">
+            <h3><span class="material-symbols-outlined" aria-hidden="true">layers</span>Separation of concerns</h3>
+            <dl>
+              <dt class="mi-dt--method">Method call</dt>
+              <dd>Operation, data and meaning are combined in one method signature.</dd>
+              <dt class="mi-dt--agent">KQML + KIF</dt>
+              <dd>Performative, content language and ontology are separate layers.</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- References -->
+      <section class="fol-refs" aria-labelledby="mi-refs">
+        <h2 id="mi-refs">References</h2>
+        <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems.</i> 2nd edn. Chichester: John Wiley &amp;
+          Sons</p>
+        <a class="md-btn" href="intelligent-agents.html#u6-learnings">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back to Unit 6</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; <span data-year></span> My ePortfolio</p>
+    </footer>
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+
+</html>

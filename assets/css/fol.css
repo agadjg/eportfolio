@@ -877,10 +877,12 @@ h3 .fol-symbol {
   text-align: center;
 }
 
-/* Unit 5: three-part colour system (Intent / Meaning / Rules) */
+/* Unit 5: colour system. Message level: Intent / Content / Meaning. Conversation level: Rules */
 .fol-light {
   --ac-intent: #5B3FA8;
   --ac-intent-tint: #F1ECFB;
+  --ac-content: #1D5C96;
+  --ac-content-tint: #E6EFF8;
   --ac-meaning: #0B6B65;
   --ac-meaning-tint: #E4F3F1;
   --ac-rules: #9A4F0F;
@@ -891,6 +893,10 @@ h3 .fol-symbol {
 .ac-legend-item--intent,
 .ac-band--intent { --ac-c: var(--ac-intent); --ac-t: var(--ac-intent-tint); }
 
+.ac-part--content,
+.ac-legend-item--content,
+.ac-band--content { --ac-c: var(--ac-content); --ac-t: var(--ac-content-tint); }
+
 .ac-part--meaning,
 .ac-legend-item--meaning,
 .ac-band--meaning { --ac-c: var(--ac-meaning); --ac-t: var(--ac-meaning-tint); }
@@ -899,14 +905,106 @@ h3 .fol-symbol {
 .ac-legend-item--rules,
 .ac-band--rules { --ac-c: var(--ac-rules); --ac-t: var(--ac-rules-tint); }
 
-/* Legend */
+/* Legend: two levels side by side (message 3/4, conversation 1/4) */
+.ac-levels {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--md-sys-spacing-4);
+  margin: calc(-1 * var(--md-sys-spacing-4)) 0 var(--md-sys-spacing-6);
+}
+
+.ac-level {
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4) var(--md-sys-spacing-4);
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.ac-level--conversation {
+  border-style: dashed;
+}
+
+.ac-level-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem var(--md-sys-spacing-2);
+  margin: 0 0 var(--md-sys-spacing-3) !important;
+  padding-bottom: var(--md-sys-spacing-2);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac-level-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--md-sys-color-on-surface);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.ac-level-sub {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .ac-legend {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--md-sys-spacing-3);
-  margin: calc(-1 * var(--md-sys-spacing-4)) 0 var(--md-sys-spacing-6);
+  gap: var(--md-sys-spacing-4);
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.ac-level--conversation .ac-legend {
+  grid-template-columns: 1fr;
+}
+
+.ac-legend-kind {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ac-c);
+}
+
+.ac-legend-item b.ac-inline {
+  display: inline;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Level dividers inside the envelope */
+.ac-envelope-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-spacing-2);
+  margin: var(--md-sys-spacing-3) 0 var(--md-sys-spacing-2) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-envelope-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--md-sys-color-outline-variant);
+}
+
+.ac-envelope-divider--first {
+  margin-top: 0 !important;
 }
 
 .ac-legend-item {
@@ -948,11 +1046,10 @@ h3 .fol-symbol {
   color: var(--ac-c);
 }
 
-/* Cards: colour only in the small tag */
-.ac-layout [class*="ac-part--"] .fol-num {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* Cards: colour only in the small tag, which sits above the title */
+.ac-card-label {
+  margin: 0 0 var(--md-sys-spacing-2) !important;
+  line-height: 1;
 }
 
 .ac-tag {
@@ -978,6 +1075,10 @@ h3 .fol-symbol {
   margin: 0 0 var(--md-sys-spacing-1) !important;
   font-weight: 700;
   color: var(--md-sys-color-on-surface);
+}
+
+.ac-subhead {
+  margin-top: var(--md-sys-spacing-4) !important;
 }
 
 .ac-box-note {
@@ -1086,6 +1187,12 @@ h3 .fol-symbol {
   color: var(--ac-rules);
 }
 
+@media (max-width: 960px) {
+  .ac-levels {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .ac-legend {
     grid-template-columns: 1fr;
@@ -1110,4 +1217,169 @@ h3 .fol-symbol {
 /* Small gap between reference entries */
 .fol-refs p {
   margin-bottom: var(--md-sys-spacing-3);
+}
+
+/* Unit 6: method invocation vs ACL comparison */
+/* Hero: two-point contrast and quote */
+.mi-hero-list {
+  margin: var(--md-sys-spacing-3) 0;
+  padding-left: 1.4rem;
+  font-size: 1rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.mi-hero-list li + li {
+  margin-top: var(--md-sys-spacing-1);
+}
+
+.fol-hero .mi-quote {
+  margin: var(--md-sys-spacing-4) 0 !important;
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-5);
+  border-left: 4px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--color-accent-tint);
+  font-style: italic;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Example cards stack one after another, full width */
+.mi-pair {
+  grid-template-columns: 1fr;
+}
+
+.mi-card ul {
+  padding-left: 1.1rem;
+}
+
+.mi-card .ac-acts {
+  margin: var(--md-sys-spacing-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mi-card .ac-acts li {
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+}
+
+/* ask-one and tell side by side when there is room, stacked otherwise */
+.mi-msgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--md-sys-spacing-4);
+}
+
+.mi-dir {
+  margin: var(--md-sys-spacing-3) 0 0 !important;
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.mi-code {
+  margin: var(--md-sys-spacing-2) 0 var(--md-sys-spacing-3);
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+  background: #FFFFFF;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow-x: auto;
+}
+
+.fol-light .mi-code code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.85rem;
+  white-space: pre;
+  overflow-wrap: normal;
+  max-width: none;
+}
+
+.mi-code .mi-c {
+  color: var(--md-sys-color-on-surface-variant);
+  font-style: italic;
+}
+
+.mi-code .mi-k {
+  color: var(--ac-intent);
+  font-weight: 700;
+}
+
+/* Comparison: one card per dimension */
+.mi-dims {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-5);
+}
+
+.mi-dim h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-spacing-2);
+  margin-bottom: var(--md-sys-spacing-3) !important;
+}
+
+.mi-dim h3 .material-symbols-outlined {
+  color: var(--md-sys-color-primary);
+  font-size: 1.3rem;
+}
+
+.mi-dim dl {
+  margin: 0;
+}
+
+.mi-dim dt {
+  display: inline-block;
+  margin-top: var(--md-sys-spacing-3);
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mi-dim dt:first-child {
+  margin-top: 0;
+}
+
+.mi-dt--method {
+  background: var(--ac-content-tint);
+  color: var(--ac-content);
+}
+
+.mi-dt--agent {
+  background: var(--ac-intent-tint);
+  color: var(--ac-intent);
+}
+
+.mi-dim dd {
+  margin: var(--md-sys-spacing-1) 0 0;
+}
+
+@media (max-width: 900px) {
+  .mi-dims {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mi-dims {
+    grid-template-columns: 1fr;
+  }
+
+  /* Wrap long code lines on phones instead of scrolling sideways */
+  .fol-light .mi-code code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .mi-card .ac-acts li {
+    grid-template-columns: 1fr;
+  }
 }

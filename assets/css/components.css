@@ -235,6 +235,19 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
+/* Collaborative discussion: the question is the focus of the card */
+.discussion-question {
+  margin: 0 0 var(--md-sys-spacing-3);
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+  border-left: 4px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--color-accent-tint);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--md-sys-color-on-surface);
+}
+
 /* Content section inside a card (learnings, artefacts, reflection) */
 .card-section {
   margin-top: var(--md-sys-spacing-5);
@@ -625,6 +638,7 @@ a.unit-chip:focus-visible,
 
 #unit-index,
 article[id^="unit-"],
+article[id^="discussion-"],
 #team-project,
 #key-project {
   scroll-margin-top: var(--md-sys-spacing-6);

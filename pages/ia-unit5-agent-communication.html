@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/fol.css?v=8">
+  <link rel="stylesheet" href="../assets/css/fol.css?v=11">
 </head>
 
 <body class="fol-light">
@@ -36,29 +36,55 @@
     <main id="main">
       <section class="fol-hero">
         <h1>Understanding Agent Communication</h1>
-        <p>Agent communication involves <b>expressing intent</b>, <b>interpreting content</b> and <b>coordinating
-            exchanges</b>. A shared message format alone does not warrant shared meaning or successful action.</p>
+        <p>Agent communication involves <b>knowledge sharing</b> <i>(agent may posses different domain knowledge)</i>,
+          <b>tasks coordination</b> <i>(agents collaborate toward a common goal)</i> and <b>delegation</b> <i>(agents
+            assign tasks to others with relevant capabilities)</i>.</p>
+        <p>It works on two levels. At the <b>message level</b>, each message carries three layers: <b>intent, content
+            and meaning</b>. At the <b>conversation level</b>, interaction protocols set the rules for how individual
+          messages are organised into a conversation.
+        </p>
       </section>
 
       <section class="fol-slide" aria-labelledby="ac-s1">
-        <p class="fol-eyebrow">Agent communication</p>
-        <h2 id="ac-s1">Beyond the message format</h2>
+        <p class="fol-eyebrow">Two levels of communication</p>
+        <h2 id="ac-s1">From message to conversation</h2>
 
-        <!-- Three-part key: every message carries intent, meaning and rules -->
-        <ul class="ac-legend" aria-label="Three parts of every agent message">
-          <li class="ac-legend-item ac-legend-item--intent">
-            <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
-            <span><b>Intent</b> What the message <i>does</i> (the performative)</span>
-          </li>
-          <li class="ac-legend-item ac-legend-item--meaning">
-            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
-            <span><b>Meaning</b> What the content <i>says</i> (language and ontology)</span>
-          </li>
-          <li class="ac-legend-item ac-legend-item--rules">
-            <span class="material-symbols-outlined" aria-hidden="true">rule</span>
-            <span><b>Rules</b> How the exchange <i>proceeds</i> (the interaction protocol)</span>
-          </li>
-        </ul>
+        <!-- Two-level key: message level (intent, content, meaning) and conversation level (rules) -->
+        <div class="ac-levels">
+          <div class="ac-level ac-level--message">
+            <p class="ac-level-label"><span class="ac-level-num">1</span>Message level <span
+                class="ac-level-sub">Three layers of communication</span></p>
+            <ul class="ac-legend" aria-label="Three layers of every agent message">
+              <li class="ac-legend-item ac-legend-item--intent">
+                <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+                <span><b>Intent</b><span class="ac-legend-kind">Communicative act</span>Is it a question, a statement
+                  or a request? <b class="ac-inline">KQML</b> performatives express this.</span>
+              </li>
+              <li class="ac-legend-item ac-legend-item--content">
+                <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
+                <span><b>Content</b><span class="ac-legend-kind">Expression of knowledge</span>What the message
+                  <i>says</i>. <b class="ac-inline">KIF</b> is one language for writing it.</span>
+              </li>
+              <li class="ac-legend-item ac-legend-item--meaning">
+                <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+                <span><b>Meaning</b><span class="ac-legend-kind">Domain semantics</span>What the terms
+                  <i>refer to</i>. An <b class="ac-inline">ontology</b> gives both agents a shared vocabulary.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ac-level ac-level--conversation">
+            <p class="ac-level-label"><span class="ac-level-num">2</span>Conversation level <span
+                class="ac-level-sub">Interaction rules</span></p>
+            <ul class="ac-legend" aria-label="Rules across messages">
+              <li class="ac-legend-item ac-legend-item--rules">
+                <span class="material-symbols-outlined" aria-hidden="true">rule</span>
+                <span><b>Rules</b><span class="ac-legend-kind">Interaction protocol</span>How does the exchange
+                  <i>proceed</i>? The protocol governs the sequence of communicative acts across messages.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <div class="ac-layout">
 
@@ -80,6 +106,7 @@
                 <div class="ac-envelope">
                   <p class="ac-envelope-title"><span class="material-symbols-outlined"
                       aria-hidden="true">mail</span>Illustrative dialogue</p>
+                  <p class="ac-envelope-divider ac-envelope-divider--first">Message level</p>
                   <div class="ac-band ac-band--intent">
                     <p class="ac-band-label">Intent</p>
                     <dl>
@@ -87,17 +114,23 @@
                       <dd><code>ask-if</code></dd>
                     </dl>
                   </div>
-                  <div class="ac-band ac-band--meaning">
-                    <p class="ac-band-label">Meaning</p>
+                  <div class="ac-band ac-band--content">
+                    <p class="ac-band-label">Content</p>
                     <dl>
                       <dt>Content language</dt>
                       <dd><code>KIF</code></dd>
-                      <dt>Ontology</dt>
-                      <dd><code>booking</code></dd>
                       <dt>Content</dt>
                       <dd><code>(refundable offer17)</code></dd>
                     </dl>
                   </div>
+                  <div class="ac-band ac-band--meaning">
+                    <p class="ac-band-label">Meaning</p>
+                    <dl>
+                      <dt>Ontology</dt>
+                      <dd><code>booking</code></dd>
+                    </dl>
+                  </div>
+                  <p class="ac-envelope-divider">Conversation level</p>
                   <div class="ac-band ac-band--rules">
                     <p class="ac-band-label">Rules</p>
                     <dl>
@@ -129,13 +162,12 @@
 
           <!-- 1. Intent -->
           <article class="fol-card ac-c1 ac-part--intent">
-            <p class="fol-num">01. <span class="ac-tag">Intent</span></p>
-            <h3>Intent</h3>
+            <p class="ac-card-label"><span class="ac-tag">Intent</span></p>
+            <h3>Communicative act</h3>
             <p class="fol-sub"><i>What does the message do?</i></p>
             <ul>
-              <li>A <b>speech act</b> combines communicative force with content.</li>
-              <li>A <b>performative</b> such as <i>perform, ask-if, tell, reply</i>, identifies the act.</li>
-              <li><b>Propositional content</b> expresses what is asked or stated.</li>
+              <li><b>KQML</b> <i>(Knowledge Query and Manipulation Language)</i> is an agent communication language (ACL) built on <b>speech acts</b>. 
+              <li> Its <b>performatives</b>, such as <i>ask-if, tell, achieve, reply</i>, identify the act.</li>
             </ul>
 
             <div class="ac-box">
@@ -146,28 +178,10 @@
                 <li><code>achieve</code><span>"Make offer17 refundable."</span></li>
               </ul>
             </div>
-          </article>
 
-          <!-- 2. Expression -->
-          <article class="fol-card ac-c2 ac-part--meaning">
-            <p class="fol-num">02. <span class="ac-tag">Meaning</span></p>
-            <h3>Expression</h3>
-            <p class="fol-sub"><i>How is it communicated?</i></p>
+            <p class="ac-box-title ac-subhead">What the act commits to</p>
             <ul>
-              <li>An <b>agent communication language (ACL)</b> structures communicative acts.</li>
-              <li><b>KQML</b> is an ACL and a message-handling protocol.</li>
-              <li><b>KIF</b> is one possible content language, based on first-order logic.</li>
-            </ul>
-          </article>
-
-          <!-- 3. Semantics -->
-          <article class="fol-card ac-c3 ac-part--meaning">
-            <p class="fol-num">03. <span class="ac-tag">Meaning</span></p>
-            <h3>Semantics</h3>
-            <p class="fol-sub"><i>What does it mean?</i></p>
-            <ul>
-              <li><b>Ontologies</b> define domain concepts, properties and relationships.</li>
-              <li><b>Preconditions and postconditions</b> help formalise communicative acts.
+              <li><b>Preconditions and postconditions</b> formalise the semantics of each performative.
                 <p class="ac-example"><i><b>Before:</b> the sender wants an action and it believes the receiver can
                     perform it. <b>Intended effect:</b> the receiver recognises the request.</i></p>
               </li>
@@ -175,9 +189,47 @@
             </ul>
           </article>
 
+          <!-- 2. Content -->
+          <article class="fol-card ac-c2 ac-part--content">
+            <p class="ac-card-label"><span class="ac-tag">Content</span></p>
+            <h3>Expression of knowledge</h3>
+            <p class="fol-sub"><i>What does the message say?</i></p>
+            <ul>
+              <li>The <b>content</b> is the knowledge being shared: the proposition that is asked, told or requested.
+              </li>
+              <li><b>KIF</b> is one Lisp-style logic notation for writing it.</li>
+              <li>The content language is <b>independent of the ACL</b>: KQML can carry KIF or any other language,
+                which is why the message names it in a separate <code>language</code> field.</li>
+            </ul>
+
+            <div class="ac-box">
+              <p class="ac-box-title">One proposition, written in KIF</p>
+              <ul class="ac-acts">
+                <li><code>language</code><span><code>KIF</code></span></li>
+                <li><code>content</code><span><code>(refundable offer17)</code>: "offer17 has the property
+                    refundable"</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 3. Semantics -->
+          <article class="fol-card ac-c3 ac-part--meaning">
+            <p class="ac-card-label"><span class="ac-tag">Meaning</span></p>
+            <h3>Semantics</h3>
+            <p class="fol-sub"><i>What do the terms refer to?</i></p>
+            <ul>
+              <li><b>Ontologies</b> define domain concepts, properties and relationships.</li>
+              <li>The message's <code>ontology</code> field names the vocabulary the content uses, for example
+                <code>booking</code>.</li>
+              <li>A shared ontology lets both agents read <code>refundable</code> the same way. Without one, the
+                same term can mean different things to each agent.</li>
+              <li>When agents keep <b>their own ontologies</b>, the terms must be aligned (see Alignment).</li>
+            </ul>
+          </article>
+
           <!-- 4. Alignment -->
           <article class="fol-card ac-c4 ac-part--meaning">
-            <p class="fol-num">04. <span class="ac-tag">Meaning</span></p>
+            <p class="ac-card-label"><span class="ac-tag">Meaning</span></p>
             <h3>Alignment</h3>
             <p class="fol-sub"><i>Which mappings can be agreed on?</i></p>
             <ul>
@@ -193,7 +245,7 @@
 
           <!-- 5. Conversation state -->
           <article class="fol-card ac-c5 ac-part--rules">
-            <p class="fol-num">05. <span class="ac-tag">Rules</span></p>
+            <p class="ac-card-label"><span class="ac-tag">Rules</span></p>
             <h3>Conversation state</h3>
             <p class="fol-sub"><i>What has been exchanged and agreed?</i></p>
             <ul>
