@@ -48,14 +48,18 @@
           <li><a class="unit-chip" href="#unit-1" title="Unit 1: Introduction to Agent-Based Computing">Unit 1</a></li>
           <li><a class="unit-chip" href="#unit-2" title="Unit 2: First Order Logic">Unit 2</a></li>
           <li><a class="unit-chip" href="#unit-3" title="Unit 3: Agent Architectures">Unit 3</a></li>
-          <li><a class="unit-chip" href="#discussion-1" title="Collaborative Discussion 1: The Rise of Agent-Based Systems">Discussion 1</a></li>
+          <li><a class="unit-chip" href="#discussion-1"
+              title="Collaborative Discussion 1: The Rise of Agent-Based Systems">Discussion 1</a></li>
           <li><a class="unit-chip" href="#unit-4" title="Unit 4">Unit 4</a></li>
           <li><a class="unit-chip" href="#unit-5" title="Unit 5">Unit 5</a></li>
           <li><a class="unit-chip" href="#unit-6" title="Unit 6">Unit 6</a></li>
           <li><a class="unit-chip" href="#team-project" title="Team Work Project">Team Work Project</a></li>
-          <li><a class="unit-chip" href="#unit-7" title="Unit 7">Unit 7</a></li>
-          <li><a class="unit-chip" href="#discussion-2" title="Collaborative Discussion 2: Agent Communication Languages">Discussion 2</a></li>
-          <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 8</span></li>
+          <li><a class="unit-chip" href="#unit-7" title="Unit 7: Natural Language Processing (NLP)">Unit 7</a></li>
+          <li><a class="unit-chip" href="#discussion-2"
+              title="Collaborative Discussion 2: Agent Communication Languages">Discussion 2</a></li>
+          <li><a class="unit-chip" href="#unit-8" title="Unit 8: Understanding NLP">Unit 8</a></li>
+          <li><a class="unit-chip" href="#discussion-3"
+              title="Collaborative Discussion 3: Ethics of Deep Learning Technologies">Discussion 3</a></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 9</span></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 10</span></li>
           <li><span class="unit-chip unit-chip--coming" aria-disabled="true" title="Coming soon">Unit 11</span></li>
@@ -736,8 +740,8 @@
                   performance?"</i>
                 I found the fixed-search baseline clearer and more relevant to employees’ work performance. It retrieved
                 workplace evidence that the adaptive agent missed, although small sample sizes limited the
-                generalisability of some findings. The adaptive follow-up improved retrieval coverage but also
-                introduced evidence from exercise or performance tests. The baseline was more cost-efficient to run.
+                generalisability of some findings. The adaptive follow-up improved retrieval coverage while the baseline
+                was more cost-efficient to run.
                 Both agents concluded that the available evidence was insufficient to provide a qualified answer.
               </p>
               <figure style="margin: 1.5rem auto; max-width: 700px; text-align: center;">
@@ -828,21 +832,26 @@
           <section class="card-section" id="u6-artefacts">
             <h4>My Artefacts</h4>
             <p>This unit's practical activity clarified the roles of KQML expressing communicative intent, KIF in
-              representing content, and the ontology in defining domain term</b> such as <i>tv-50-inch</i>. I used the
-              <i>ask-one</i> performative because the procurement agent, requires a single answer, while the warehouse
-              agent, responds using <i>tell</i>, asserting the information it holds. The design assumes that both agents
-              interpret <i>tv-50-inch</i> consistently, but the ontology only defines the term and it can not guarantee
-              that each agent applyies that definition correctly.
+              representing content, and the ontology in defining domain terms such as <i>tv-50-inch</i>. I used the
+              <i>ask-one</i> performative because the procurement agent requires a single answer, while the warehouse
+              agent responds using <i>tell</i>, asserting the information it holds. The design assumes that both agents
+              interpret <i>tv-50-inch</i> consistently, but the ontology only defines the term and it cannot guarantee
+              that each agent applies that definition correctly.
             </p>
-            <p></p>
-            <a class="md-btn btn-discussion-summary" href="../assets/pdf/Agent Dialogue Example.pdf">
-              <span>Agent Dialogue Example (pdf)</span>
-              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
-            </a>
+            <p>I extended this dialogue into a <a href="ia-unit6-method-invocation-vs-acl.html"><b>comparison of method
+                  invocation and agent communication</b></a>, showing how the warehouse agent can decline a request that
+              a
+              method call could not refuse.</p>
+            <div class="card-footer">
+              <a class="md-btn btn-discussion-summary" href="../assets/pdf/Agent%20Dialogue%20Example.pdf">
+                <span>Agent Dialogue Example (pdf)</span>
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+              </a>
+            </div>
           </section>
 
           <section class="card-section" id="u6-peer-feedback">
-            <h4>My Artefacts</h4>
+            <h4>Peer Responses</h4>
             <p>My peer responses are part of Collaborative Discussion 2.</p>
             <div class="card-footer">
               <a class="md-btn" href="#discussion-2">
@@ -855,18 +864,17 @@
           <section class="card-section" id="u6-reflection">
             <h4>My Reflection</h4>
             <p>When the previous unit introduced speech acts, ACLs, and KQML, the concepts felt abstract, and comparing
-              them to method invocation was difficult to grasp from a non-technical perspective. This unit changed that.
+              them to method invocation was difficult to grasp from a non-technical perspective.
               Constructing a KQML message myself and contrasting it with a method call—particularly the fact that an
               agent can refuse a request whereas a method call typically executes or returns an error—made the
               distinction between invoking and asking tangible. Reading material and my peers' contributions reinforced
-              this
-              understanding from different angles.</p>
+              this understanding from different angles.</p>
             <p>Although I was already aware of some modern agent-to-agent and agent-to-tool protocols at a very high
-              level,
-              understanding how they relate to the classical approach was new to me. What stood out was that these
-              protocols have not necessarily solved KQML's semantic and ontology challenges but instead, they often rely
-              on
-              the model's interpretation. This offers flexibility, but may come at the cost of predictability and
+              level, understanding how they relate to the classical approach was new to me. What stood out was that
+              these
+              protocols streamlined exchanges but have not solved KQML's semantic and ontology challenges. Moreover,
+              modern model capabilties
+              provide fluent interpretation and offer flexibility, but may come at the cost of predictability and
               verifiability. In the next unit on natural language processing, I want to explore how reliably an agent
               can interpret intent from natural-language messages without formal performatives.</p>
           </section>
@@ -886,7 +894,7 @@
               <i>IEEE Intelligent Systems</i>, 14(2), pp. 45-52. Available at: https://doi.org/10.1109/5254.757631
             </p>
             <p>Petrova, T. <i>et al.</i> (2026) 'From multi-agent systems and the semantic web to agentic AI: a unified
-              narrative of the web of agents', <i>arXiv preprint</i>. Available at:
+              narrative of the web of agents', <i>arXiv</i> [Preprint]. Available at:
               https://doi.org/10.48550/arXiv.2507.10644</p>
             <p>Searle, J.R. (1969) <i>Speech Acts: An Essay in the Philosophy of Language</i>. Cambridge: Cambridge
               University Press. Available at: https://doi.org/10.1017/CBO9781139173438</p>
@@ -905,18 +913,67 @@
         </article>
 
         <article class="card card--full" id="unit-7">
-          <h3>Unit 7: Title to be added</h3>
+          <h3>Unit 7: Natural Language Processing (NLP)</h3>
           <ul class="card-objectives" id="u7-objectives">
-            <li>Objective to be added.</li>
+            <li>Understand the core concepts and principles of NLP.</li>
+            <li>Explore different approaches to NLP.</li>
+            <li>Investigate technologies for developing and supporting NLP systems.</li>
+            <li>Evaluate the challenges of developing and deploying NLP systems.</li>
           </ul>
 
           <section class="card-section" id="u7-learnings">
             <h4>My Learnings</h4>
-            <p>Content to be added.</p>
+            <p>Natural language processing (NLP) uses algorithms to help machines understand human language, a
+              challenging task because language is ambiguous and context-dependent. Words may have multiple senses,
+              references may be vague, and meaning is often implied or presupposed. These challenges can be examined at
+              three levels: syntax, which concerns structure; semantics, which concerns meaning; and pragmatics, which
+              concerns interpretation in context. These levels also apply to programming languages: syntax asks whether
+              code follows grammatical rules, semantics concerns what the instructions mean, and pragmatics considers
+              the code’s purpose and whether it is used appropriately.</p>
+            <p>Each technique reveals different information, but each has limitations. Statistical language modelling
+              estimates the probability of word sequences from data; however, a probable sequence is not necessarily
+              correct or intended. Word2vec embeddings (Mikolov et al., 2013) represent words through the contexts in
+              which they appear, capturing patterns of usage and similarity. But similarity does not establish
+              equivalence or truth. Hearst patterns (Hearst, 1992) use lexical cues to extract “is-a” relationships, but
+              they may miss relationships that do not match those patterns. Constituency parsing analyses a sentence as
+              nested phrases, but structure alone does not reveal the intended meaning. Dependency parsing links words
+              through grammatical relations, which can help assess grammatical correctness but cannot establish truth or
+              meaning.</p>
           </section>
 
           <section class="card-section" id="u7-artefacts">
             <h4>My Artefacts</h4>
+            <p>Following this unit's lecturecast, I trained 150-dimensional word vectors on 255,404 OpinRank hotel
+              reviews (Ganesan, n.d.) and examined neighbouring words and their cosine similarity scores. Through this
+              example, I
+              realised that usage patterns can influence word associations. Even antonyms can appear in similar
+              contexts, so vector similarity does not necessarily indicate semantic similarity.
+
+              The results show high similarity scores between 'Dirty' and 'filthy' (0.870) and 'unclean' (0.797), while
+              'polite' was close to 'courteous' (0.922) and 'friendly' (0.822). Interestingly, misspellings such as
+              'curteous' and 'freindly' appeared among similar words without being automatically corrected, which also
+              helps me realise that the types of mistakes I am making when interacting with LLMs may have a similar
+              impact on the output. 'Dirty' was also more similar to 'smelly' (0.766). More interestingly, 'dirty' and
+              'clean' still had a similarity score of 0.269. This also showed me that even words with opposite meanings
+              can share contexts, so contextual similarity does not necessarily mean synonymy, showing why related words
+              are not always interchangeable or valid replacement.</p>
+
+            <figure style="margin: 1.5rem auto; max-width: 500px; text-align: center;">
+              <img src="../assets/images/Unit7_output_word2vec.png"
+                alt="Word2Vec output showing most similar words and cosine similarity scores"
+                style="width: 100%; height: auto; border-radius: 6px;">
+            </figure>
+
+            <div class="card-footer">
+              <a class="md-btn btn-discussion-summary" href="../assets/scripts/Unit7_Word2Vec_Exercise.py">
+                <span>Word2Vec Exercise (Python script)</span>
+                <span class="material-symbols-outlined" aria-hidden="true">code</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="card-section" id="u7-summary-post">
+            <h4>Summary Post</h4>
             <p>My summary post concludes Collaborative Discussion 2.</p>
             <div class="card-footer">
               <a class="md-btn" href="#discussion-2">
@@ -928,7 +985,42 @@
 
           <section class="card-section" id="u7-reflection">
             <h4>My Reflection</h4>
-            <p>Content to be added.</p>
+            <p>Human langugage is hard and I underestimated how difficult it is for machines to process and comprehend
+              it.
+              When an LLM responds with a fluent confidence to my misspelt or multilingual prompts, it is easy to assume
+              that it understands me. This unit helped me
+              distinguish several tasks involved in natural language processing (NLP): recognising text, finding related
+              words, analysing structure, and interpreting intent. Because different techniques support different
+              aspects of language processing, the task must be clearly defined and the system's performance evaluated
+              before relying on an agent's interpretation.</p>
+            <p>For example, answering <i>'Do hotel reviews say the breakfast is good?'</i> requires more than finding
+              reviews
+              that contain related words. Embeddings can help locate relevant text, but <i>'good'</i> and <i>'bad'</i>
+              may appear in
+              similar contexts, and <i>'good'</i> may refer to taste or valu that a single vector can blend. Hearst
+              patterns can identify category relationships, such as <i>'breakfast items are eggs and pastries'</i>.
+              Constituency parsing reveals sentence structure (<i>'The breakfast wasn't bad'</i>), while dependency
+              parsing shows grammatical links between
+              words (<i>'wasn't' and 'bad' to 'breakfast'</i>). However, none of these techniques alone establishes the
+              reviewer's intended meaning or whether a
+              claim is true.</p>
+            <p>For a research agent, I would check its interpretations against the original abstract and titles,
+              cross-check with other references, especially where negation, ambiguity or conflicting evidence could
+              change the synthesis, and use human review when the uncertainty surfaces.</p>
+          </section>
+
+          <section class="card-section" id="u7-references">
+            <h4>References</h4>
+            <p>Aqab, S. and Tariq, M.U. (2020) 'Handwriting recognition using artificial intelligence neural network
+              and image processing', <i>International Journal of Advanced Computer Science and Applications
+                (IJACSA)</i>, 11(7), pp. 137-146. Available at: https://doi.org/10.14569/IJACSA.2020.0110719</p>
+            <p>Ganesan, K. (n.d.) <i>nlp-in-practice: word2vec</i> [GitHub repository]. Available at:
+              https://github.com/kavgan/nlp-in-practice/tree/master/word2vec (Accessed: 1 December 2026).</p>
+            <p>Hearst, M.A. (1992) 'Automatic acquisition of hyponyms from large text corpora', <i>COLING</i>, 2, pp.
+              539-545. Available at: https://aclanthology.org/C92-2082/ (Accessed: 30 November 2026).</p>
+            <p>Mikolov, T. <i>et al.</i> (2013) 'Distributed representations of words and phrases and their
+              compositionality', <i>Advances in Neural Information Processing Systems</i>, 26, pp. 3111-3119.
+              Available at: https://arxiv.org/pdf/1310.4546 (Accessed: 30 November 2026).</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
@@ -947,6 +1039,10 @@
               <span>View Discussion 2</span>
               <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
             </a>
+            <a class="md-btn btn-discussion-summary" href="../assets/pdf/Agent Communication Languages_Discussion.pdf">
+              <span>Agents Communication Languages (pdf)</span>
+              <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+            </a>
           </div>
 
           <section class="card-section" id="d2-initial">
@@ -954,19 +1050,33 @@
             <p>My initial post discusses Agent Communication Languages (ACLs) and their grounding in speech-act theory
               (Searle, 1969). It introduces KQML as a language and message-handling protocol that uses performatives to
               express communicative acts (Finin <i>et al.</i>, 1994) and discusses its advantages and limitations. It
-              also contrasts ACL messages, which use explicit communicative acts as the intention behind a message, and
-              conversational rules (Labrou and Finin, 1997), with method invocation in Python or Java, which triggers
-              operations defined in the program code.</p>
+              also contrasts these message exchanges, governed by conversational rules (Labrou and Finin, 1997),
+              with Python or Java method calls that invoke operations defined in the program code.</p>
           </section>
 
           <section class="card-section" id="d2-peer">
             <h4>Peer Responses · Unit 6</h4>
-            <p>Peer Feedback....</p>
+            <p>Discussion and peer feedback emphasised the environmental suitability of both approaches. While method
+              invocation may suit closed environments with tight, straightforward coupling, ACLs may better support
+              open, heterogeneous systems through agreed semantics and ontologies (Finin <i>et al.</i>, 1994), with
+              autonomous agents retaining the choice of whether to comply with requests (Wooldridge, 2009). This raised
+              the question of when the cost of maintaining tightly coupled interactions outweighs the benefits of
+              accommodating greater agent autonomy and heterogeneity. Modern protocols and LLMs may change this balance
+              by simplifying exchanges and interpretation, but challenges remain around consistency, evaluation and
+              verification (Petrova <i>et al.</i>, 2026). This reinforces my view that communication mechanisms should
+              be chosen not only for efficiency, but also for how reliably they support shared understanding in a
+              particular environment.</p>
           </section>
 
           <section class="card-section" id="d2-summary">
             <h4>Summary Post · Unit 7</h4>
-            <p>Summary post to be added.</p>
+            <p>My post concludes that whether systems use method invocation, ACLs or LLM-based capabilities combined
+              with modern protocols, message exchange and agreed interaction rules are necessary but not sufficient.
+              Explicit ontologies, mappings and language models can support communication, yet shared understanding must
+              be established rather than assumed. Ultimately, trustworthy agent interoperability depends on shared
+              meaning and reliable evidence of outcomes, with the level of verification guided by the context and stakes
+              of the integration.
+            </p>
           </section>
 
           <section class="card-section" id="d2-references">
@@ -978,8 +1088,14 @@
               <i>Proceedings of the Fifteenth International Joint Conference on Artificial Intelligence</i>, pp.
               584-590. Available at: https://ijcai.org/proceedings/1997/86 (Accessed: 20 November 2026).
             </p>
+            <p>Petrova, T. <i>et al.</i> (2026) 'From multi-agent systems and the semantic web to agentic AI: a unified
+              narrative of the web of agents', <i>arXiv</i> [Preprint], arXiv:2507.10644, version 4. Available at:
+              https://doi.org/10.48550/arXiv.2507.10644</p>
             <p>Searle, J.R. (1969) <i>Speech Acts: An Essay in the Philosophy of Language</i>. Cambridge: Cambridge
               University Press. Available at: https://doi.org/10.1017/CBO9781139173438</p>
+            <p>Wooldridge, M.J. (2009) <i>An introduction to Multiagent systems</i>. 2nd edn. Chichester: John Wiley
+              &amp;
+              Sons.</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
@@ -987,10 +1103,8 @@
           </a>
         </article>
 
-        <!--
-
         <article class="card card--full" id="unit-8">
-          <h3>Unit 8: Title to be added</h3>
+          <h3>Unit 8: Understanding NLP</h3>
           <ul class="card-objectives" id="u8-objectives">
             <li>Objective to be added.</li>
           </ul>
@@ -1007,6 +1121,86 @@
 
           <section class="card-section" id="u8-reflection">
             <h4>My Reflection</h4>
+            <p>Constructing constituency parse trees showed me how words form phrases and how different ways of grouping
+              phrases can produce different interpretations. Grammatical structure constrains interpretation, but does
+              not fully determine intended meaning or establish a claim's truth. Ambiguity, figurative language and
+              context can affect what an agent extracts, while even a correctly extracted claim requires supporting
+              evidence.</p>
+              <p>These distinctions became relevant during initial research-agent testing. The planner substituted
+              terminology, introduced positive assumptions into neutral questions and generated subquestions that
+              drifted from the research aim. These were not necessarily grammatical errors but they concerned meaning
+              and relevance for underlying evidence retrieval. This also emphasised to me that fluent subquestions and
+              related search terms can still alter the original question's meaning. </p>
+              <p>My next step is to test revised instructions using examples involving ambiguity, negation, uncertainty. I
+              will assess whether both the subquestions and their mapped search queries preserve the original
+              terminology, neutrality and research scope, rather than judging fluency alone.
+            </p>
+
+            <figure style="margin: 1.5rem auto; max-width: 500px; text-align: center;">
+              <a href="../assets/images/Constituency-Based%20Parse%20Trees1.png" target="_blank" rel="noopener"
+                title="Click to enlarge">
+                <img src="../assets/images/Constituency-Based%20Parse%20Trees1.png"
+                  alt="Constituency-based parse tree (1)"
+                  style="width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;">
+              </a>
+            </figure>
+
+            <figure style="margin: 1.5rem auto; max-width: 500px; text-align: center;">
+              <a href="../assets/images/Constituency-Based%20Parse%20Trees2.png" target="_blank" rel="noopener"
+                title="Click to enlarge">
+                <img src="../assets/images/Constituency-Based%20Parse%20Trees2.png"
+                  alt="Constituency-based parse tree (2)"
+                  style="width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;">
+              </a>
+              <figcaption style="margin-top: 0.75rem; font-size: 0.9rem; font-style: italic;">
+                Image: Constituency-Based Parse Trees examples. Author's own example based on Bird, Klein and Loper
+                (2009) and Jurafsky and Martin (2026). Click an image to enlarge.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="card-section" id="u8-references">
+            <h4>References</h4>
+            <p>Bird, S., Klein, E. and Loper, E. (2009) <i>Natural language processing with Python</i>. Sebastopol,
+              CA: O'Reilly Media. Available at: https://www.nltk.org/book/ (Accessed: 3 December 2026).</p>
+            <p>Jurafsky, D. and Martin, J.H. (2026) <i>Speech and language processing</i>. 3rd edn (draft).
+              Available at: https://web.stanford.edu/~jurafsky/slp3/ (Accessed: 3 December 2026).</p>
+          </section>
+          <a class="back-to-index" href="#unit-index">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            <span>Back to index</span>
+          </a>
+        </article>
+
+        <article class="card card--full" id="discussion-3">
+          <h3>Collaborative Discussion 3: Ethics of Deep Learning Technologies</h3>
+          <p class="discussion-question" id="d3-question">Do new technologies supported by Deep Learning models, such as
+            DALL-E AI for generating images or ChatGPT for creating prose, pose any ethical issues that should be
+            considered, and if not, why not?</p>
+          <div class="card-footer">
+            <a class="md-btn" href="#" target="_blank" rel="noopener">
+              <span>View Discussion 3</span>
+              <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <section class="card-section" id="d3-initial">
+            <h4>Initial Post · Unit 9</h4>
+            <p>Content to be added.</p>
+          </section>
+
+          <section class="card-section" id="d3-peer">
+            <h4>Peer Responses · Unit 10</h4>
+            <p>Content to be added.</p>
+          </section>
+
+          <section class="card-section" id="d3-summary">
+            <h4>Summary Post · Unit 11</h4>
+            <p>Content to be added.</p>
+          </section>
+
+          <section class="card-section" id="d3-references">
+            <h4>References</h4>
             <p>Content to be added.</p>
           </section>
           <a class="back-to-index" href="#unit-index">
@@ -1014,6 +1208,8 @@
             <span>Back to index</span>
           </a>
         </article>
+
+        <!--
 
         <article class="card card--full" id="unit-9">
           <h3>Unit 9: Title to be added</h3>
