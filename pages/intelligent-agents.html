@@ -943,6 +943,10 @@
 
           <section class="card-section" id="u7-artefacts">
             <h4>My Artefacts</h4>
+            <p>Word2vec learns a numerical vector for each word from the contexts in which it appears (Mikolov
+              <i>et al.</i>, 2013). Words used in similar contexts tend to have similar vectors, which can be compared
+              using cosine similarity. Standard Word2vec assigns one vector per word, combining its different uses and
+              meanings.</p>
             <p>Following this unit's lecturecast, I trained 150-dimensional word vectors on 255,404 OpinRank hotel
               reviews (Ganesan, n.d.) and examined neighbouring words and their cosine similarity scores. Through this
               example, I
@@ -1106,32 +1110,55 @@
         <article class="card card--full" id="unit-8">
           <h3>Unit 8: Understanding NLP</h3>
           <ul class="card-objectives" id="u8-objectives">
-            <li>Objective to be added.</li>
+            <li>Explain the key elements of NLP models.</li>
+            <li>Engage with worked examples of common NLP methods.</li>
+            <li>Understand the key elements of using a Word2Vec model.</li>
+            <li>Investigate the use of constituency-based parse trees.</li>
           </ul>
 
           <section class="card-section" id="u8-learnings">
             <h4>My Learnings</h4>
-            <p>Content to be added.</p>
-          </section>
+            <p>Natural language processing allows us to process and comprehend human language, enabling tasks such as
+              sentiment analysis, information extraction, summarisation, and syntactic parsing (Pang and Lee,
+              2008; Jurafsky and Martin, 2026).</p>
 
-          <section class="card-section" id="u8-artefacts">
-            <h4>My Artefacts</h4>
-            <p>Content to be added.</p>
+            <ul>
+              <li><b>Sentiment analysis:</b> does a hotel review express satisfaction or dissatisfaction?</li>
+              <li><b>Information extraction:</b> identify a hotel name, price or cancellation deadline.</li>
+              <li><b>Machine translation:</b> translate a review from Polish into English.</li>
+              <li><b>Question answering and summarisation:</b> find and summarise evidence relevant to a research question.</li>
+              <li><b>Parsing:</b> analyse how words are organised within a sentence (subject, verb and object etc) and how they fit together.</li>
+            </ul>
+
+            <p> Different techniques address different aspects of language: Word2vec captures associations between words
+              (Mikolov et al., 2013), while parsing examines sentence structure and represents it as a tree.
+              Constituency trees group words into phrases, while dependency trees show grammatical relationships between
+              individual words (Bird, Klein and Loper, 2009; Kübler, McDonald and Nivre, 2009).</p>
+
+            <p>The NLP exercises helped me distinguish word associations, sentence structure and intended meaning. In
+              Word2vec, Words can be in contexts without having equivalent meanings. Opposite words shared some
+              contextual similarity, showing why related terms are not necessarily interchangeable and not automatically
+              a valid replacement for the user's terminology. Constructing parse trees then showed how different
+              structures can reveal ambiguity, and how clear and fleunt grammatical structure alone does not resolve
+              figurative language, implied meaning or the speaker's intention but these also depend on context. Sentence structure shows relationships, but
+              ambiguous attachment can produce different interpretations.
+            </p>
           </section>
 
           <section class="card-section" id="u8-reflection">
-            <h4>My Reflection</h4>
+            <h4>My Reflection & Artefacts</h4>
             <p>Constructing constituency parse trees showed me how words form phrases and how different ways of grouping
               phrases can produce different interpretations. Grammatical structure constrains interpretation, but does
-              not fully determine intended meaning or establish a claim's truth. Ambiguity, figurative language and
+              not fully determine intended meaning, speaker intention or establish a claim's truth. Ambiguity,
+              figurative language and
               context can affect what an agent extracts, while even a correctly extracted claim requires supporting
               evidence.</p>
-              <p>These distinctions became relevant during initial research-agent testing. The planner substituted
+            <p>These distinctions became relevant during initial research-agent testing. The planner substituted
               terminology, introduced positive assumptions into neutral questions and generated subquestions that
               drifted from the research aim. These were not necessarily grammatical errors but they concerned meaning
               and relevance for underlying evidence retrieval. This also emphasised to me that fluent subquestions and
               related search terms can still alter the original question's meaning. </p>
-              <p>My next step is to test revised instructions using examples involving ambiguity, negation, uncertainty. I
+            <p>My next step is to test revised instructions using examples involving ambiguity, negation, uncertainty. I
               will assess whether both the subquestions and their mapped search queries preserve the original
               terminology, neutrality and research scope, rather than judging fluency alone.
             </p>
@@ -1165,6 +1192,13 @@
               CA: O'Reilly Media. Available at: https://www.nltk.org/book/ (Accessed: 3 December 2026).</p>
             <p>Jurafsky, D. and Martin, J.H. (2026) <i>Speech and language processing</i>. 3rd edn (draft).
               Available at: https://web.stanford.edu/~jurafsky/slp3/ (Accessed: 3 December 2026).</p>
+            <p>Kübler, S., McDonald, R. and Nivre, J. (2009) <i>Dependency parsing</i>. San Rafael, CA: Morgan &amp;
+              Claypool. Available at: https://doi.org/10.2200/S00169ED1V01Y200901HLT002</p>
+            <p>Mikolov, T. <i>et al.</i> (2013) 'Distributed representations of words and phrases and their
+              compositionality', <i>Advances in Neural Information Processing Systems</i>, 26, pp. 3111-3119.
+              Available at: https://arxiv.org/pdf/1310.4546 (Accessed: 30 November 2026).</p>
+            <p>Pang, B. and Lee, L. (2008) 'Opinion mining and sentiment analysis', <i>Foundations and Trends in
+                Information Retrieval</i>, 2(1-2), pp. 1-135. Available at: https://doi.org/10.1561/1500000011</p>
           </section>
           <a class="back-to-index" href="#unit-index">
             <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
