@@ -17,10 +17,9 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/fol.css?v=13">
 </head>
 
-<body class="fol-light">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="page-shell">
     <header class="site-header">
@@ -29,65 +28,56 @@
           <span class="brand">Agnieszka de Jonge-Gryciuk | ePortfolio</span>
           <span class="brand-subtitle">Product Leader | AI-Driven Products</span>
         </div>
-        <a class="nav-link" href="intelligent-agents.html#u6-learnings">back</a>
+        <a class="nav-link" href="intelligent_agents.html#discussion-2">back</a>
       </nav>
     </header>
 
     <main id="main">
-      <section class="fol-hero">
-        <h1>Method Invocation vs Agent Communication</h1>
-        <p>A method call and an agent message may seem alike because both involve one party making a request and
-          another responding. However, the key difference is <b>who decides and controls the response</b>.</p>
-        <ul class="mi-hero-list">
-          <li>A <b>method call</b> invokes code directly. The code executes and returns a result or an error.</li>
-          <li>An <b>agent message</b> sends a request to an autonomous agent. The receiving agent may choose to
-            respond or decline based on its own goals, beliefs, and policies.</li>
-        </ul>
-        <p class="mi-quote">“Objects do it for free, while agents do it because they want to.” (Wooldridge, 2009,
-          p. 29)</p>
-        <p>The examples below draw on my <a href="../assets/pdf/Agent%20Dialogue%20Example.pdf">KQML- and KIF-based
-          agent dialogue</a>. <b>Alice</b>, the procurement agent,
-          wants to know how many 50-inch TVs are in stock and how many HDMI ports each TV has. <b>Bob</b>, the
-          warehouse agent, has that information. A shared vocabulary helps Alice and Bob understand each other, but it
-          does not guarantee that Bob will respond.</p>
-        <a class="md-btn btn-discussion-summary" href="../assets/pdf/Agent%20Dialogue%20Example.pdf">
-          <span>Agent Dialogue Example (pdf)</span>
-          <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
-        </a>
-      </section>
+      <section class="section-grid" aria-label="Method invocation vs agent communication">
+        <article class="card card--full" id="mi-comparison">
+          <h3>Discussion 2: Method Invocation vs Agent Communication</h3>
 
-      <!-- 1. Same question, two ways -->
-      <section class="fol-slide" aria-labelledby="mi-s1">
-        <p class="fol-eyebrow">One question, two ways</p>
-        <h2 id="mi-s1">Invoking a method vs asking an agent</h2>
+          <!-- 1. Task and method -->
+          <section class="card-section" id="mi-task">
+            <h4>Task and method</h4>
+            <p>The discussion asked how agent communication languages such as KQML compare with method invocation in
+              Python or Java. A method call and an agent message may seem alike because both involve one party making
+              a request and another responding. To show the difference, I asked one warehouse question two ways,
+              drawing on my <a class="text-link" href="ia-unit6-agent-dialogue.html">KQML- and KIF-based agent
+                dialogue</a>: <b>Alice</b>, the procurement agent, wants to know how many 50-inch TVs are in stock and
+              how many HDMI ports each TV has, and <b>Bob</b>, the warehouse agent, has that information.</p>
+            <blockquote class="pull-quote">“Objects do it for free, while agents do it because they want to.”
+              <cite>(Wooldridge, 2009, p. 29)</cite></blockquote>
+          </section>
 
-        <div class="fol-cards mi-pair">
-          <article class="fol-card mi-card ac-part--content">
-            <p class="ac-card-label"><span class="ac-tag">Method invocation</span></p>
-            <h3>Alice calls Bob's code</h3>
-            <p class="fol-sub"><i>Python</i></p>
-            <pre class="mi-code"><code><span class="mi-c"># Alice holds a reference to Bob's code</span>
+          <!-- 2. Output -->
+          <section class="card-section" id="mi-output">
+            <h4>Output</h4>
+
+            <p><b>Same question, two ways</b></p>
+            <div class="compare-pair">
+              <div class="compare-pair__side">
+                <p class="compare-tag compare-tag--method">Method invocation</p>
+                <p class="compare-pair__title">Alice calls Bob's code <i>(Python)</i></p>
+                <pre class="code-block"><code><span class="code-comment"># Alice holds a reference to Bob's code</span>
 inventory = InventoryService()
-<span class="mi-c"># shared interface, known at compile time</span>
+<span class="code-comment"># shared interface, known at compile time</span>
 
-qty  = inventory.get_available_stock("tv-50-inch")  <span class="mi-c"># -&gt; 42</span>
-hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="mi-c"># -&gt; 3</span></code></pre>
-            <ul>
-              <li>Alice must know Bob's <b>class and method names</b> in advance.</li>
-              <li>Each call <b>runs</b> as soon as it is made. Control passes to the method and returns with a
-                value.</li>
-              <li>The method has no goals of its own, so it <b>cannot decide not to answer</b>.</li>
-            </ul>
-          </article>
+qty  = inventory.get_available_stock("tv-50-inch")  <span class="code-comment"># -&gt; 42</span>
+hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="code-comment"># -&gt; 3</span></code></pre>
+                <ul>
+                  <li>Alice must know Bob's <b>class and method names</b> in advance.</li>
+                  <li>Each call <b>runs</b> as soon as it is made. Control passes to the method and returns with a
+                    value.</li>
+                  <li>The method has no goals of its own, so it <b>cannot decide not to answer</b>.</li>
+                </ul>
+              </div>
 
-          <article class="fol-card mi-card ac-part--intent">
-            <p class="ac-card-label"><span class="ac-tag">Agent communication</span></p>
-            <h3>Alice asks, Bob decides</h3>
-            <p class="fol-sub"><i>KQML message carrying KIF content</i></p>
-            <div class="mi-msgs">
-              <div>
-                <p class="mi-dir">Alice → Bob</p>
-                <pre class="mi-code"><code>(<span class="mi-k">ask-one</span>
+              <div class="compare-pair__side">
+                <p class="compare-tag compare-tag--agent">Agent communication</p>
+                <p class="compare-pair__title">Alice asks, Bob decides <i>(KQML message carrying KIF content)</i></p>
+                <p class="compare-pair__dir">Alice → Bob</p>
+                <pre class="code-block"><code>(<span class="code-kw">ask-one</span>
   :sender      agent-Alice
   :receiver    agent-Bob
   :reply-with  tv50-check-01
@@ -95,10 +85,8 @@ hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="mi-c"># -&gt; 3
   :ontology    electronics-retail
   :content     (and (available-stock tv-50-inch ?quantity)
                     (hdmi-slots tv-50-inch ?hdmi-count)))</code></pre>
-              </div>
-              <div>
-                <p class="mi-dir">Bob → Alice</p>
-                <pre class="mi-code"><code>(<span class="mi-k">tell</span>
+                <p class="compare-pair__dir">Bob → Alice</p>
+                <pre class="code-block"><code>(<span class="code-kw">tell</span>
   :sender      agent-Bob
   :receiver    agent-Alice
   :in-reply-to tv50-check-01
@@ -106,136 +94,132 @@ hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="mi-c"># -&gt; 3
   :ontology    electronics-retail
   :content     (and (available-stock tv-50-inch 42)
                     (hdmi-slots tv-50-inch 3)))</code></pre>
+                <ul>
+                  <li>Alice knows only the <b>protocol and the ontology</b>, not Bob's code.</li>
+                  <li>The performative <code>ask-one</code> states her <b>intent</b>: she wants one answer.</li>
+                  <li>Bob <b>chooses</b> to reply with <code>tell</code>, asserting what he believes is true.
+                    <code>:in-reply-to</code> links his reply to her question.</li>
+                </ul>
               </div>
             </div>
-            <ul>
-              <li>Alice knows only the <b>protocol and the ontology</b>, not Bob's code.</li>
-              <li>The performative <code>ask-one</code> states her <b>intent</b>: she wants one answer.</li>
-              <li>Bob <b>chooses</b> to reply with <code>tell</code>, asserting what he believes is true.
-                <code>:in-reply-to</code> links his reply to her question.</li>
-            </ul>
-          </article>
-        </div>
 
-        <p class="fol-takeaway">The data that comes back is the same. What differs is who controls the exchange.</p>
-      </section>
-
-      <!-- 2. When the answer is "no" -->
-      <section class="fol-slide" aria-labelledby="mi-s2">
-        <p class="fol-eyebrow">Failure and refusal</p>
-        <h2 id="mi-s2">When the answer is "no"</h2>
-
-        <div class="fol-cards mi-pair">
-          <article class="fol-card mi-card ac-part--content">
-            <p class="ac-card-label"><span class="ac-tag">Method invocation</span></p>
-            <h3>The method fails</h3>
-            <p class="fol-sub"><i>An exception, handled by the caller</i></p>
-            <pre class="mi-code"><code>try:
+            <p><b>When the answer is "no"</b></p>
+            <div class="compare-pair">
+              <div class="compare-pair__side">
+                <p class="compare-tag compare-tag--method">Method invocation</p>
+                <p class="compare-pair__title">The method fails <i>(an exception, handled by the caller)</i></p>
+                <pre class="code-block"><code>try:
     qty = inventory.get_available_stock("tv-55-inch")
 except ProductNotFound:
-    qty = 0   <span class="mi-c"># Alice's code decides what failure means</span></code></pre>
-            <ul>
-              <li>A method can only <b>return a value or raise an exception</b>.</li>
-              <li>An exception reports an error. It is <b>not a decision</b> by the method.</li>
-              <li>If a method does refuse (for example with a permission check), the refusal is a rule the
-                <b>programmer</b> wrote in advance. The method did not decide anything when it was called.</li>
-            </ul>
-          </article>
+    qty = 0   <span class="code-comment"># Alice's code decides what failure means</span></code></pre>
+                <ul>
+                  <li>A method can only <b>return a value or raise an exception</b>.</li>
+                  <li>An exception reports an error. It is <b>not a decision</b> by the method.</li>
+                  <li>If a method does refuse (for example with a permission check), the refusal is a rule the
+                    <b>programmer</b> wrote in advance. The method did not decide anything when it was called.</li>
+                </ul>
+              </div>
 
-          <article class="fol-card mi-card ac-part--intent">
-            <p class="ac-card-label"><span class="ac-tag">Agent communication</span></p>
-            <h3>Bob declines</h3>
-            <p class="fol-sub"><i>Replies that carry meaning</i></p>
-            <pre class="mi-code"><code>(<span class="mi-k">sorry</span>
+              <div class="compare-pair__side">
+                <p class="compare-tag compare-tag--agent">Agent communication</p>
+                <p class="compare-pair__title">Bob declines <i>(replies that carry meaning)</i></p>
+                <pre class="code-block"><code>(<span class="code-kw">sorry</span>
   :sender      agent-Bob
   :receiver    agent-Alice
   :in-reply-to tv50-check-02)</code></pre>
-            <ul class="ac-acts">
-              <li><code>sorry</code><span>Bob <b>understood</b> the question but <b>will not or cannot</b>
-                  answer, for example because his policy is to share stock figures only with approved
-                  buyers.</span></li>
-              <li><code>error</code><span>Bob <b>could not process</b> the message, for example because Alice used
-                  an ontology he does not support (<code>electronics-wholesale</code>).</span></li>
-              <li><code>—</code><span><b>No reply.</b> KQML gives silence no meaning, so Alice needs a timeout to
-                  tell a refusal apart from a lost message.</span></li>
-            </ul>
-          </article>
-        </div>
-      </section>
+                <ul>
+                  <li><code>sorry</code>: Bob <b>understood</b> the question but <b>will not or cannot</b> answer, for
+                    example because his policy is to share stock figures only with approved buyers.</li>
+                  <li><code>error</code>: Bob <b>could not process</b> the message, for example because Alice used an
+                    ontology he does not support (<code>electronics-wholesale</code>).</li>
+                  <li><b>No reply:</b> KQML gives silence no meaning, so Alice needs a timeout to tell a refusal apart
+                    from a lost message.</li>
+                </ul>
+              </div>
+            </div>
 
-      <!-- 3. Comparison -->
-      <section class="fol-slide" aria-labelledby="mi-s3">
-        <p class="fol-eyebrow">Side by side</p>
-        <h2 id="mi-s3">Method call vs KQML + KIF</h2>
-        <div class="mi-dims">
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">person</span>Who decides</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>The caller. The method runs when it is called.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd>The receiver. Bob decides whether and how to answer (autonomy).</dd>
-            </dl>
-          </article>
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">link</span>Coupling</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>Shared code interface, fixed at compile time.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd>Shared protocol and ontology only. Neither agent sees the other's code.</dd>
-            </dl>
-          </article>
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Timing</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>Usually synchronous. The caller waits for the return value.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd>Asynchronous. A reply is matched to its request through <code>:reply-with</code> and
-                <code>:in-reply-to</code>.</dd>
-            </dl>
-          </article>
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">block</span>Failure</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>An exception is raised to the caller.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd><code>sorry</code>: understood, but will not be answered. <code>error</code>: could not be
-                processed. Silence needs a timeout.</dd>
-            </dl>
-          </article>
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">chat</span>Meaning of the result</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>A return value.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd>An asserted belief. Bob tells Alice what he believes is true.</dd>
-            </dl>
-          </article>
-          <article class="fol-card mi-dim">
-            <h3><span class="material-symbols-outlined" aria-hidden="true">layers</span>Separation of concerns</h3>
-            <dl>
-              <dt class="mi-dt--method">Method call</dt>
-              <dd>Operation, data and meaning are combined in one method signature.</dd>
-              <dt class="mi-dt--agent">KQML + KIF</dt>
-              <dd>Performative, content language and ontology are separate layers.</dd>
-            </dl>
-          </article>
-        </div>
-      </section>
+            <p><b>Side by side</b></p>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">Method call</th>
+                    <th scope="col">KQML + KIF</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Who decides</th>
+                    <td data-label="Method call">The caller. The method runs when it is called.</td>
+                    <td data-label="KQML + KIF">The receiver. Bob decides whether and how to answer (autonomy).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Coupling</th>
+                    <td data-label="Method call">Shared code interface, fixed at compile time.</td>
+                    <td data-label="KQML + KIF">Shared protocol and ontology only. Neither agent sees the other's
+                      code.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Timing</th>
+                    <td data-label="Method call">Usually synchronous. The caller waits for the return value.</td>
+                    <td data-label="KQML + KIF">Asynchronous. A reply is matched to its request through
+                      <code>:reply-with</code> and <code>:in-reply-to</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Failure</th>
+                    <td data-label="Method call">An exception is raised to the caller.</td>
+                    <td data-label="KQML + KIF"><code>sorry</code>: understood, but will not be answered.
+                      <code>error</code>: could not be processed. Silence needs a timeout.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Meaning of the result</th>
+                    <td data-label="Method call">A return value.</td>
+                    <td data-label="KQML + KIF">An asserted belief. Bob tells Alice what he believes is true.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Separation of concerns</th>
+                    <td data-label="Method call">Operation, data and meaning are combined in one method signature.</td>
+                    <td data-label="KQML + KIF">Performative, content language and ontology are separate layers.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-      <!-- References -->
-      <section class="fol-refs" aria-labelledby="mi-refs">
-        <h2 id="mi-refs">References</h2>
-        <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems.</i> 2nd edn. Chichester: John Wiley &amp;
-          Sons</p>
-        <a class="md-btn" href="intelligent-agents.html#u6-learnings">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-          <span>Back to Unit 6</span>
-        </a>
+          <!-- 3. Learning and next steps -->
+          <section class="card-section" id="mi-learning">
+            <h4>Learning and Next Steps</h4>
+            <p>The data returned is the same; the difference is who controls the exchange. However, either mechanism
+              can preserve autonomy when designed appropriately (Baldoni, Boella and van der Torre, 2007; Braubach and
+              Pokahr, 2011), so autonomy alone does not distinguish them. Both still require semantic agreement. For my
+              research agent, I will verify that outcomes match the request rather than assume shared understanding.
+            </p>
+          </section>
+
+          <!-- References -->
+          <section class="card-section" id="mi-references">
+            <h4>References</h4>
+            <p>Baldoni, M., Boella, G. and van der Torre, L. (2007) 'Bridging agent theory and object orientation:
+              agent-like communication among objects', in Bordini, R.H., Dastani, M., Dix, J. and El Fallah
+              Seghrouchni, A. (eds.) <i>Programming multi-agent systems</i>. Berlin, Heidelberg: Springer (Lecture
+              Notes in Computer Science, 4411), pp. 149-164. Available at: https://doi.org/10.1007/978-3-540-71956-4_9
+            </p>
+            <p>Braubach, L. and Pokahr, A. (2011) 'Method calls not considered harmful for agent interactions',
+              <i>International Transactions on Systems Science and Applications</i>, 7(1/2), pp. 51-69. Available at:
+              https://vsis-www.informatik.uni-hamburg.de/vsis/publications/lookpub/447 (Accessed: 30 November 2026).
+            </p>
+            <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems.</i> 2nd edn. Chichester: John Wiley
+              &amp; Sons.</p>
+          </section>
+
+          <div class="card-footer">
+            <a class="md-btn" href="intelligent_agents.html#discussion-2">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              <span>Back to Discussion 2</span>
+            </a>
+          </div>
+        </article>
       </section>
     </main>
 

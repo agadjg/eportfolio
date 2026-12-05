@@ -255,6 +255,13 @@
   border-top: 1px solid var(--md-sys-color-outline-variant);
 }
 
+/* A section straight after the card title: the title's own line is enough */
+.card--full > h3 + .card-section {
+  margin-top: 0;
+  padding-top: var(--md-sys-spacing-2);
+  border-top: 0;
+}
+
 /* Section subheader: small uppercase label, secondary to the unit title */
 .card-section h4 {
   margin: 0 0 var(--md-sys-spacing-2);
@@ -658,4 +665,340 @@ article[id^="discussion-"],
 
 .card-section h4 + .week-label {
   margin-top: var(--md-sys-spacing-2);
+}
+
+/* ---------- Submission e-portfolio (intelligent_agents.html) ---------- */
+
+/* Learning-outcome labels: same pill as .module-status, one colour for all LOs */
+.lo-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-1);
+  margin-left: auto;
+}
+
+.lo-tag {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: rgba(106, 63, 224, 0.10);
+  color: var(--color-accent-strong);
+  white-space: nowrap;
+}
+
+/* Let the LO labels drop under a long title instead of squeezing it */
+h3:has(> .lo-tags) {
+  flex-wrap: wrap;
+}
+
+/* Compact evidence cards inside a theme card */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--md-sys-spacing-3);
+  margin-top: var(--md-sys-spacing-3);
+}
+
+.card.card--evidence {
+  min-height: auto;
+  padding: var(--md-sys-spacing-4);
+}
+
+.card-section .card--evidence h4 {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.card--evidence p {
+  font-size: 0.95rem;
+}
+
+.card--evidence .card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-2);
+  padding-top: var(--md-sys-spacing-3);
+}
+
+/* Heading between groups of cards (Themes, Case Studies, ...) */
+.group-heading {
+  grid-column: 1 / -1;
+  margin: var(--md-sys-spacing-4) 0 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-strong);
+}
+
+/* Home panel: intro, LO map and section chips share the page heading */
+.page-heading .unit-index__title {
+  margin-top: var(--md-sys-spacing-6);
+}
+
+/* In-text link that should read as clickable (site links are unstyled by default) */
+a.text-link {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a.text-link:hover,
+a.text-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* Code block (e.g. KQML/KIF messages on subpages) */
+.code-block {
+  margin: var(--md-sys-spacing-2) 0 var(--md-sys-spacing-4);
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+  background: #FFFFFF;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow-x: auto;
+}
+
+.code-block code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.code-block .code-kw {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+.code-block .code-comment {
+  color: var(--md-sys-color-on-surface-variant);
+  font-style: italic;
+}
+
+/* Short quotation set apart from body text */
+.pull-quote {
+  margin: var(--md-sys-spacing-4) 0 0;
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-4);
+  border-left: 3px solid var(--color-accent-strong);
+  font-style: italic;
+  color: var(--md-sys-color-on-surface);
+}
+
+.pull-quote cite {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Two approaches side by side (stacks on narrow screens) */
+.compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--md-sys-spacing-4);
+  margin: var(--md-sys-spacing-2) 0 var(--md-sys-spacing-5);
+}
+
+.compare-pair__side {
+  padding: var(--md-sys-spacing-4);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.compare-pair__side ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.compare-pair__title {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-weight: 600;
+}
+
+.compare-pair__dir {
+  margin: var(--md-sys-spacing-2) 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.compare-tag {
+  display: inline-block;
+  margin: 0 0 var(--md-sys-spacing-2);
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.compare-tag--method {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.compare-tag--agent {
+  background: rgba(106, 63, 224, 0.10);
+  color: var(--color-accent-strong);
+}
+
+@media (max-width: 720px) {
+  .compare-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Learning outcomes as a light list (tag + wording) in the intro */
+.lo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--md-sys-spacing-2);
+}
+
+.lo-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--md-sys-spacing-3);
+  font-style: italic;
+}
+
+.lo-list .lo-tag {
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+/* Section navigation: chips grouped under small labels (Themes, Discussions, ...) */
+.section-nav__group {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: start;
+  gap: var(--md-sys-spacing-2) var(--md-sys-spacing-4);
+  padding: var(--md-sys-spacing-2) 0;
+}
+
+.section-nav__group + .section-nav__group {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.section-nav__label {
+  margin: 0;
+  padding-top: var(--md-sys-spacing-1);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-sys-color-on-surface-variant, #5f6368);
+}
+
+/* Long chip names may wrap instead of overflowing narrow screens */
+#section-nav .unit-chip {
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .section-nav__group {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep jumped-to cards clear of the top edge */
+.section-grid [id] {
+  scroll-margin-top: var(--md-sys-spacing-6);
+}
+
+.page-heading .table-wrap {
+  margin-top: var(--md-sys-spacing-2);
+}
+
+/* Compact table variant (LO map): tighter rows, smaller text */
+.comparison-table--compact {
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.comparison-table--compact th,
+.comparison-table--compact td {
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+}
+
+.comparison-table--compact thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom-width: 1px;
+}
+
+.comparison-table--compact tbody th {
+  min-width: 0;
+  width: 1%;
+  white-space: nowrap;
+  border-left: 0;
+}
+
+/* Annotation table (e.g. KQML message annotations): quiet, secondary to the code */
+.annotation-table {
+  font-size: 0.85rem;
+}
+
+.annotation-table thead th,
+.annotation-table tbody tr:nth-child(even) {
+  background: none;
+}
+
+.annotation-table thead th {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.annotation-table tbody th {
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.annotation-table code {
+  font-size: inherit;
+}
+
+/* TEMPORARY drafting aid: word budget next to card titles.
+   Hide all at once with `.word-budget { display: none; }` or delete the spans. */
+.word-budget {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Text still to be written */
+.placeholder {
+  font-style: italic;
+}
+
+#home,
+#themes,
+#case-studies,
+#projects,
+#reflection,
+#references,
+article[id^="theme-"],
+article[id^="case-"],
+article[id$="-project"] {
+  scroll-margin-top: var(--md-sys-spacing-6);
 }

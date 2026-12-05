@@ -930,13 +930,14 @@
               concerns interpretation in context. These levels also apply to programming languages: syntax asks whether
               code follows grammatical rules, semantics concerns what the instructions mean, and pragmatics considers
               the code’s purpose and whether it is used appropriately.</p>
-            <p>Each technique reveals different information, but each has limitations. Statistical language modelling
-              estimates the probability of word sequences from data; however, a probable sequence is not necessarily
-              correct or intended. Word2vec embeddings (Mikolov et al., 2013) represent words through the contexts in
-              which they appear, capturing patterns of usage and similarity. But similarity does not establish
-              equivalence or truth. Hearst patterns (Hearst, 1992) use lexical cues to extract “is-a” relationships, but
-              they may miss relationships that do not match those patterns. Constituency parsing analyses a sentence as
-              nested phrases, but structure alone does not reveal the intended meaning. Dependency parsing links words
+            <p>Each technique reveals different information, but each has limitations. <b>Statistical language
+                modelling</b> estimates the probability of word sequences from data; however, a probable sequence is not
+              necessarily correct or intended. <b>Word2vec embeddings</b> (Mikolov <i>et al.</i>, 2013) represent words
+              through the contexts in which they appear, capturing patterns of usage and similarity. But similarity does
+              not establish equivalence or truth. <b>Hearst patterns</b> (Hearst, 1992) use lexical cues to extract
+              “is-a” relationships, but they may miss relationships that do not match those patterns. <b>Constituency
+                parsing</b> analyses a sentence as nested phrases, but structure alone does not reveal the intended
+              meaning. <b>Dependency parsing</b> links words
               through grammatical relations, which can help assess grammatical correctness but cannot establish truth or
               meaning.</p>
           </section>
@@ -953,14 +954,14 @@
               realised that usage patterns can influence word associations. Even antonyms can appear in similar
               contexts, so vector similarity does not necessarily indicate semantic similarity.
 
-              The results show high similarity scores between 'Dirty' and 'filthy' (0.870) and 'unclean' (0.797), while
+              The results show high similarity scores between 'dirty' and 'filthy' (0.870) and 'unclean' (0.797), while
               'polite' was close to 'courteous' (0.922) and 'friendly' (0.822). Interestingly, misspellings such as
               'curteous' and 'freindly' appeared among similar words without being automatically corrected, which also
-              helps me realise that the types of mistakes I am making when interacting with LLMs may have a similar
+              helped me realise that the types of mistakes I make when interacting with LLMs may have a similar
               impact on the output. 'Dirty' was also more similar to 'smelly' (0.766). More interestingly, 'dirty' and
               'clean' still had a similarity score of 0.269. This also showed me that even words with opposite meanings
               can share contexts, so contextual similarity does not necessarily mean synonymy, showing why related words
-              are not always interchangeable or valid replacement.</p>
+              are not always interchangeable or valid replacements.</p>
 
             <figure style="margin: 1.5rem auto; max-width: 500px; text-align: center;">
               <img src="../assets/images/Unit7_output_word2vec.png"
@@ -989,9 +990,9 @@
 
           <section class="card-section" id="u7-reflection">
             <h4>My Reflection</h4>
-            <p>Human langugage is hard and I underestimated how difficult it is for machines to process and comprehend
+            <p>Human language is hard, and I underestimated how difficult it is for machines to process and comprehend
               it.
-              When an LLM responds with a fluent confidence to my misspelt or multilingual prompts, it is easy to assume
+              When an LLM responds with fluent confidence to my misspelt or multilingual prompts, it is easy to assume
               that it understands me. This unit helped me
               distinguish several tasks involved in natural language processing (NLP): recognising text, finding related
               words, analysing structure, and interpreting intent. Because different techniques support different
@@ -1001,16 +1002,16 @@
               reviews
               that contain related words. Embeddings can help locate relevant text, but <i>'good'</i> and <i>'bad'</i>
               may appear in
-              similar contexts, and <i>'good'</i> may refer to taste or valu that a single vector can blend. Hearst
+              similar contexts, and <i>'good'</i> may refer to taste or value, meanings that a single vector can blend. Hearst
               patterns can identify category relationships, such as <i>'breakfast items are eggs and pastries'</i>.
               Constituency parsing reveals sentence structure (<i>'The breakfast wasn't bad'</i>), while dependency
               parsing shows grammatical links between
               words (<i>'wasn't' and 'bad' to 'breakfast'</i>). However, none of these techniques alone establishes the
               reviewer's intended meaning or whether a
               claim is true.</p>
-            <p>For a research agent, I would check its interpretations against the original abstract and titles,
+            <p>For a research agent, I would check its interpretations against the original abstracts and titles,
               cross-check with other references, especially where negation, ambiguity or conflicting evidence could
-              change the synthesis, and use human review when the uncertainty surfaces.</p>
+              change the synthesis, and use human review when uncertainty surfaces.</p>
           </section>
 
           <section class="card-section" id="u7-references">
@@ -1118,7 +1119,8 @@
 
           <section class="card-section" id="u8-learnings">
             <h4>My Learnings</h4>
-            <p>Natural language processing allows us to process and comprehend human language, enabling tasks such as
+            <p>NLP models process language using tokens, numerical representations of words and patterns in context to
+              perform tasks such as
               sentiment analysis, information extraction, summarisation, and syntactic parsing (Pang and Lee,
               2008; Jurafsky and Martin, 2026).</p>
 
@@ -1127,38 +1129,38 @@
               <li><b>Information extraction:</b> identify a hotel name, price or cancellation deadline.</li>
               <li><b>Machine translation:</b> translate a review from Polish into English.</li>
               <li><b>Question answering and summarisation:</b> find and summarise evidence relevant to a research question.</li>
-              <li><b>Parsing:</b> analyse how words are organised within a sentence (subject, verb and object etc) and how they fit together.</li>
+              <li><b>Parsing:</b> analyse how words are organised within a sentence (subject, verb, object, etc.) and how they fit together.</li>
             </ul>
 
-            <p> Different techniques address different aspects of language: Word2vec captures associations between words
-              (Mikolov et al., 2013), while parsing examines sentence structure and represents it as a tree.
+            <p>Different techniques address different aspects of language: Word2vec captures associations between words
+              (Mikolov <i>et al.</i>, 2013), while parsing examines sentence structure and represents it as a tree.
               Constituency trees group words into phrases, while dependency trees show grammatical relationships between
               individual words (Bird, Klein and Loper, 2009; Kübler, McDonald and Nivre, 2009).</p>
 
             <p>The NLP exercises helped me distinguish word associations, sentence structure and intended meaning. In
-              Word2vec, Words can be in contexts without having equivalent meanings. Opposite words shared some
+              Word2vec, words can be in contexts without having equivalent meanings. Opposite words shared some
               contextual similarity, showing why related terms are not necessarily interchangeable and not automatically
               a valid replacement for the user's terminology. Constructing parse trees then showed how different
-              structures can reveal ambiguity, and how clear and fleunt grammatical structure alone does not resolve
-              figurative language, implied meaning or the speaker's intention but these also depend on context. Sentence structure shows relationships, but
+              structures can reveal ambiguity, and how clear and fluent grammatical structure alone does not resolve
+              figurative language, implied meaning or the speaker's intention; these also depend on context. Sentence structure shows relationships, but
               ambiguous attachment can produce different interpretations.
             </p>
           </section>
 
           <section class="card-section" id="u8-reflection">
-            <h4>My Reflection & Artefacts</h4>
+            <h4>My Reflection &amp; Artefacts</h4>
             <p>Constructing constituency parse trees showed me how words form phrases and how different ways of grouping
               phrases can produce different interpretations. Grammatical structure constrains interpretation, but does
-              not fully determine intended meaning, speaker intention or establish a claim's truth. Ambiguity,
+              not fully determine intended meaning or speaker intention, nor does it establish a claim's truth. Ambiguity,
               figurative language and
               context can affect what an agent extracts, while even a correctly extracted claim requires supporting
               evidence.</p>
             <p>These distinctions became relevant during initial research-agent testing. The planner substituted
               terminology, introduced positive assumptions into neutral questions and generated subquestions that
-              drifted from the research aim. These were not necessarily grammatical errors but they concerned meaning
+              drifted from the research aim. These were not necessarily grammatical errors, but they concerned meaning
               and relevance for underlying evidence retrieval. This also emphasised to me that fluent subquestions and
               related search terms can still alter the original question's meaning. </p>
-            <p>My next step is to test revised instructions using examples involving ambiguity, negation, uncertainty. I
+            <p>My next step is to test revised instructions using examples involving ambiguity, negation and uncertainty. I
               will assess whether both the subquestions and their mapped search queries preserve the original
               terminology, neutrality and research scope, rather than judging fluency alone.
             </p>
