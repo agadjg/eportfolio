@@ -112,14 +112,16 @@
 
           <section class="card-section">
             <h4>What I learned</h4>
-            <p>Agents acting on our behalf were not new to me, but I saw autonomy as all-or-nothing and architecture
-              as a choice between categories. Comparing control systems, reactive, deliberative and hybrid agents
-              showed me that autonomy can be adjusted to task, risk and capability, and that greater complexity does
-              not guarantee better performance. Distinguishing desires from intentions showed that commitment gives
-              direction but can limit adaptation. Peer discussion added that confident outputs do not justify
-              reliance. I now start agent design with the decisions it must support: response time, planning,
-              uncertainty and when a human should intervene. For our research agent, I will test how it handles
-              conflicting evidence and failed searches.</p>
+            <p>Agents acting on our behalf were familiar to me, but I viewed autonomy as all-or-nothing and agent
+              architectures as distinct categories I still had to learn. Comparing control systems with reactive,
+              deliberative, and hybrid agents showed me that autonomy can be tailored to the task, risk, and capability,
+              and that greater complexity does not necessarily guarantee better performance. Furthermore, distinguishing
+              desires from intentions also showed me that commitment provides direction but can also limit adaptation.
+              Peer discussion reinforced that confident outputs do not automatically merit trust, making human
+              intervention a design choice. I now start agent design by asking what decisions it must support, how it
+              should plan, and when a person should intervene. My research agent applies this approach: a deterministic
+              controller combines planned steps with reactive execution, while LLM judgement supports screening and
+              assessment. The human retains the final decision.</p>
           </section>
 
           <section class="card-section">
@@ -127,11 +129,11 @@
             <div class="evidence-grid">
               <div class="card card--evidence">
                 <h4>Unit 1: Introduction to Agent-Based Computing</h4>
-                <p>I compared control systems, daemons, reactive and intelligent agents, learning that autonomy is
-                  adjustable rather than all-or-nothing.</p>
+                <p>I compared control systems, daemons, reactive and intelligent agents, realising that autonomy is a
+                  spectrum, not all-or-nothing, and can be adjusted to the task.</p>
                 <div class="card-footer">
                   <a class="md-btn btn-subpage" href="ia-unit1-comparison.html">
-                    <span>Comparison</span>
+                    <span>System and agent types</span>
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   </a>
                 </div>
@@ -139,18 +141,18 @@
               <div class="card card--evidence">
                 <h4>Unit 3: Agent Architectures</h4>
                 <p>I compared symbolic, reactive and practical-reasoning architectures, learning that the right choice
-                  depends on the task, not on complexity.</p>
+                  depends on the task, timely response, uncertainty involved not on design complexity.</p>
                 <div class="card-footer">
                   <a class="md-btn btn-subpage" href="ia-unit3-agent-architectures.html">
-                    <span>Architectures</span>
+                    <span>Agent Architectures</span>
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   </a>
                 </div>
               </div>
               <div class="card card--evidence">
                 <h4>Unit 4: Hybrid Agent Architectures</h4>
-                <p>I analysed how hybrid architectures such as TouringMachines and InteRRaP coordinate their layers,
-                  learning that their benefits require deliberate design.</p>
+                <p>I analysed how hybrid architectures coordinate their layers, and I learned that combining reactive
+                  and deliberative behaviour only works when the interaction between layers is deliberately designed.</p>
                 <div class="card-footer">
                   <a class="md-btn btn-subpage" href="ia-unit4-hybrid-architectures.html">
                     <span>Hybrid architectures</span>
@@ -160,8 +162,9 @@
               </div>
               <div class="card card--evidence" id="discussion-1">
                 <h4>Discussion 1: The Rise of Agent-Based Systems</h4>
-                <p>I explored why agent-based systems are rising, learning from peers that reliance should be built on
-                  demonstrated capability and clear human oversight.</p>
+                <p>Reflecting on the growing use of agent-based systems, I came to see that trust should be earned
+                  through demonstrated capability and human oversight, not granted because responses sound
+                  confident.</p>
                 <div class="card-footer">
                   <a class="md-btn" href="https://www.my-course.co.uk/mod/forum/view.php?id=1433977" target="_blank"
                     rel="noopener">
@@ -191,8 +194,10 @@
           <section class="card-section">
             <h4>What I learned</h4>
             <p>Studying agent logic and messaging showed me how agents communicate and make decisions. Translating
-              sentences into first-order logic (FOL) makes assumptions explicit, and I learned that a missing fact is not
-              proof of falsity. Building a dialogue in KQML, an agent communication language (ACL), taught me how performatives express intent and ontologies
+              sentences into first-order logic (FOL) makes assumptions explicit, and I learned that a missing fact is
+              not
+              proof of falsity. Building a dialogue in KQML, an agent communication language (ACL), taught me how
+              performatives express intent and ontologies
               define terms. Moreover, comparing KQML with method invocation clarified to me that a method executes when
               called, while an agent may choose whether to respond. Yet shared formats and ontologies do not ensure
               shared understanding. Modern protocols streamline communication, but do not eliminate this problem. LLM

@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>First-Order Logic: Understanding the Basics | My ePortfolio</title>
+  <title>First-Order Logic Basics | My ePortfolio</title>
   <meta name="description"
-    content="A visual introduction to first-order logic using a support agent and customer-ticket example.">
+    content="Unit 2: translating between natural language and first-order logic, and applying its components to a support agent and customer-ticket example.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../assets/css/fol.css">
 </head>
 
-<body class="fol-light">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="page-shell">
     <header class="site-header">
@@ -34,359 +34,244 @@
     </header>
 
     <main id="main">
-      <section class="fol-hero">
-        <h1>First-Order Logic: Understanding the Basics</h1>
-        <p>First-order logic became clearer when I connected its symbols to concrete examples. <b>Constants</b> name specific
-          objects, <b>variables</b> represent objects, <b>predicates</b> express properties and relationships, and <b>functions</b> map
-          objects to other objects. <b>Connectives</b> and <b>quantifiers</b> then shape the meaning of a statement. I practised
-          moving between ordinary-language statements and FOL expressions before combining these elements in a
-          <b>customer-support agent and ticket scenario</b> to see how the components work together in practice and
-          support structured reasoning.
-        </p>
+      <section class="section-grid" aria-label="Unit 2 first-order logic">
+        <article class="card card--full" id="u2-fol">
+          <h3>Unit 2: Understanding First-Order Logic</h3>
 
-      </section>
+          <!-- 1. Task and method -->
+          <section class="card-section" id="u2-task">
+            <h4>Task and method</h4>
+            <p>First-order logic became clearer when I connected its symbols to concrete examples. <b>Constants</b>
+              name specific objects, <b>variables</b> represent objects, <b>predicates</b> express properties and
+              relationships, and <b>functions</b> map objects to other objects. <b>Connectives</b> and
+              <b>quantifiers</b> then shape the meaning of a statement. I practised moving between ordinary-language
+              statements and FOL expressions before combining these elements in a <b>customer-support agent and ticket
+                scenario</b> to see how the components work together in practice and support structured reasoning.</p>
+          </section>
 
-      <!-- Translation practice -->
-      <section class="fol-slide" aria-labelledby="fol-s0">
-        <p class="fol-eyebrow">Translation practice</p>
-        <h2 id="fol-s0">FOL Expressions and Natural Language</h2>
-        <div class="fol-translate">
-          <h3>1. Translating natural language into FOL</h3>
-          <div class="table-wrap">
-            <table class="comparison-table">
-              <caption class="visually-hidden">Natural language statements translated into first-order logic</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Statement I practised</th>
-                  <th scope="col">FOL translation</th>
-                  <th scope="col">Concept</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Every cat drinks milk.</th>
-                  <td data-label="FOL translation"><code>∀x (Cat(x) → Drinks(x, Milk))</code></td>
-                  <td data-label="Concept">Universal quantifier</td>
-                </tr>
-                <tr>
-                  <th scope="row">Someone is laughing.</th>
-                  <td data-label="FOL translation"><code>∃x Laughs(x)</code></td>
-                  <td data-label="Concept">Existential quantifier</td>
-                </tr>
-                <tr>
-                  <th scope="row">Nobody loves George.</th>
-                  <td data-label="FOL translation"><code>¬∃x Loves(x, George)</code></td>
-                  <td data-label="Concept">Negation and existence</td>
-                </tr>
-                <tr>
-                  <th scope="row">All active robots perform tasks.</th>
-                  <td data-label="FOL translation"><code>∀x ((Robot(x) ∧ Active(x)) → PerformsTasks(x))</code></td>
-                  <td data-label="Concept">Conjunction and implication</td>
-                </tr>
-                <tr>
-                  <th scope="row">A sensor is malfunctioning.</th>
-                  <td data-label="FOL translation"><code>∃x (Sensor(x) ∧ Malfunctioning(x))</code></td>
-                  <td data-label="Concept">Existence and conjunction</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <!-- 2. Output -->
+          <section class="card-section" id="u2-output">
+            <h4>Output</h4>
 
-          <h3>2. Translating FOL into natural language</h3>
-          <div class="table-wrap">
-            <table class="comparison-table">
-              <caption class="visually-hidden">First-order logic expressions interpreted in natural language</caption>
-              <thead>
-                <tr>
-                  <th scope="col">FOL expression</th>
-                  <th scope="col">Interpretation</th>
-                  <th scope="col">Concept</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><code>∃y ∀x Loves(x, y)</code></th>
-                  <td data-label="Interpretation">There is someone whom everyone loves.</td>
-                  <td data-label="Concept">Nested quantifiers</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>∀x ∃y Loves(x, y)</code></th>
-                  <td data-label="Interpretation">Everyone loves someone.</td>
-                  <td data-label="Concept">Quantifier order and scope</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>∀x (Agent(x) → Intelligent(x))</code></th>
-                  <td data-label="Interpretation">Every agent is intelligent.</td>
-                  <td data-label="Concept">Universal claim</td>
-                </tr>
-                <tr>
-                  <th scope="row"><code>∀x (Agent(x) → HasGoal(x))</code></th>
-                  <td data-label="Interpretation">Every agent has a goal.</td>
-                  <td data-label="Concept">Predicates and implication</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 1 -->
-      <section class="fol-slide" aria-labelledby="fol-s1">
-        <p class="fol-eyebrow">Syntax overview</p>
-        <h2 id="fol-s1">The Building Blocks of First-Order Logic</h2>
-        <div class="fol-cards fol-cards--4">
-          <div class="fol-card">
-            <div class="fol-art" aria-hidden="true">
-              <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
-              <span class="fol-obj"><span
-                  class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+            <p class="output-part">Part 1 · Translation practice</p>
+            <p><b>Translating natural language into FOL</b></p>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table">
+                <caption class="visually-hidden">Natural language statements translated into first-order logic</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Statement I practised</th>
+                    <th scope="col">FOL translation</th>
+                    <th scope="col">Concept</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Every cat drinks milk.</th>
+                    <td data-label="FOL translation"><code>∀x (Cat(x) → Drinks(x, Milk))</code></td>
+                    <td data-label="Concept">Universal quantifier</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Someone is laughing.</th>
+                    <td data-label="FOL translation"><code>∃x Laughs(x)</code></td>
+                    <td data-label="Concept">Existential quantifier</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nobody loves George.</th>
+                    <td data-label="FOL translation"><code>¬∃x Loves(x, George)</code></td>
+                    <td data-label="Concept">Negation and existence</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">All active robots perform tasks.</th>
+                    <td data-label="FOL translation"><code>∀x ((Robot(x) ∧ Active(x)) → PerformsTasks(x))</code></td>
+                    <td data-label="Concept">Conjunction and implication</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">A sensor is malfunctioning.</th>
+                    <td data-label="FOL translation"><code>∃x (Sensor(x) ∧ Malfunctioning(x))</code></td>
+                    <td data-label="Concept">Existence and conjunction</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="fol-num">01.</p>
-            <h3>Constants</h3>
-            <p class="fol-sub">Specific objects</p>
-            <p>Names an individual object in the domain.</p>
-            <p class="fol-chips"><code>Agent_A</code> <code>Ticket_123</code></p>
-          </div>
-          <div class="fol-card">
-            <div class="fol-art" aria-hidden="true">
-              <span class="fol-obj fol-obj--q"><span
-                  class="material-symbols-outlined">support_agent</span><b>?</b></span>
-              <span class="fol-obj fol-obj--q"><span
-                  class="material-symbols-outlined">support_agent</span><b>?</b></span>
-              <span class="fol-obj fol-obj--q"><span
-                  class="material-symbols-outlined">confirmation_number</span><b>?</b></span>
-              <span class="fol-obj fol-obj--q"><span
-                  class="material-symbols-outlined">confirmation_number</span><b>?</b></span>
+
+            <p><b>Translating FOL into natural language</b></p>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table">
+                <caption class="visually-hidden">First-order logic expressions interpreted in natural language</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">FOL expression</th>
+                    <th scope="col">Interpretation</th>
+                    <th scope="col">Concept</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>∃y ∀x Loves(x, y)</code></th>
+                    <td data-label="Interpretation">There is someone whom everyone loves.</td>
+                    <td data-label="Concept">Nested quantifiers</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>∀x ∃y Loves(x, y)</code></th>
+                    <td data-label="Interpretation">Everyone loves someone.</td>
+                    <td data-label="Concept">Quantifier order and scope</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>∀x (Agent(x) → Intelligent(x))</code></th>
+                    <td data-label="Interpretation">Every agent is intelligent.</td>
+                    <td data-label="Concept">Universal claim</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>∀x (Agent(x) → HasGoal(x))</code></th>
+                    <td data-label="Interpretation">Every agent has a goal.</td>
+                    <td data-label="Concept">Predicates and implication</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <p class="fol-num">02.</p>
-            <h3>Variables</h3>
-            <p class="fol-sub">Placeholders</p>
-            <p>Represents an unspecified object in the domain.</p>
-            <p class="fol-chips"><code>a</code> <code>t</code></p>
-          </div>
-          <div class="fol-card">
-            <div class="fol-art" aria-hidden="true">
-              <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span></span>
-              <span class="fol-line"></span>
-              <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span></span>
+
+            <!-- Ticket examples: original visuals, shown at a compact size -->
+            <div class="fol-light fol-compact">
+              <p class="output-part">Part 2 · Support-ticket scenario</p>
+
+              <div class="fol-block">
+                <p><b>Building blocks</b></p>
+                <div class="fol-cards fol-cards--4">
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
+                      <span class="fol-obj"><span
+                          class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                    </div>
+                    <h3>Constants</h3>
+                    <p class="fol-sub">Specific objects</p>
+                    <p>Names an individual object in the domain.</p>
+                    <p class="fol-chips"><code>Agent_A</code> <code>Ticket_123</code></p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj fol-obj--q"><span
+                          class="material-symbols-outlined">support_agent</span><b>?</b></span>
+                      <span class="fol-obj fol-obj--q"><span
+                          class="material-symbols-outlined">support_agent</span><b>?</b></span>
+                      <span class="fol-obj fol-obj--q"><span
+                          class="material-symbols-outlined">confirmation_number</span><b>?</b></span>
+                      <span class="fol-obj fol-obj--q"><span
+                          class="material-symbols-outlined">confirmation_number</span><b>?</b></span>
+                    </div>
+                    <h3>Variables</h3>
+                    <p class="fol-sub">Placeholders</p>
+                    <p>Represents an unspecified object in the domain.</p>
+                    <p class="fol-chips"><code>a</code> <code>t</code></p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
+                      <span class="fol-line"></span>
+                      <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                    </div>
+                    <h3>Predicates</h3>
+                    <p class="fol-sub">Properties and relationships</p>
+                    <p>Makes a claim that can be true or false.</p>
+                    <p class="fol-chips"><code>Urgent(Ticket_123)</code> <code>Handles(Agent_A, Ticket_123)</code></p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                      <span class="material-symbols-outlined fol-arrow">arrow_forward</span>
+                      <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
+                    </div>
+                    <h3>Functions</h3>
+                    <p class="fol-sub">Object mappings</p>
+                    <p>Takes an object and returns another object.</p>
+                    <p class="fol-chips"><code>AssignedAgent(Ticket_123) = Agent_A</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fol-block">
+                <p><b>Examples</b></p>
+                <div class="fol-cards fol-cards--4 fol-apply">
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
+                      <span class="fol-verb">handles <span class="material-symbols-outlined">arrow_forward</span></span>
+                      <span class="fol-obj"><span
+                          class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                    </div>
+                    <h3>Relationship</h3>
+                    <p class="fol-sub">“Agent A handles Ticket 123.”</p>
+                    <p class="fol-chips"><code>Handles(Agent_A, Ticket_123)</code></p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art" aria-hidden="true">
+                      <span class="fol-obj fol-obj--alert"><span
+                          class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                      <span class="fol-symbol">∧</span>
+                      <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span><small>A</small></span>
+                      <span class="fol-line"></span>
+                      <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span><small>123</small></span>
+                    </div>
+                    <h3>Combined statement</h3>
+                    <p class="fol-sub">“Ticket 123 is urgent and Agent A handles it.”</p>
+                    <p class="fol-chips"><code>Urgent(Ticket_123) ∧ Handles(Agent_A, Ticket_123)</code></p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art fol-art--row" aria-hidden="true">
+                      <span class="material-symbols-outlined is-on">confirmation_number</span>
+                      <span class="material-symbols-outlined is-on">confirmation_number</span>
+                      <span class="material-symbols-outlined is-on">confirmation_number</span>
+                      <span class="material-symbols-outlined is-on">confirmation_number</span>
+                    </div>
+                    <h3>Universal: <span class="fol-symbol">∀</span></h3>
+                    <p class="fol-chips"><code>∀t (UrgentTicket(t) → RequiresEscalation(t))</code></p>
+                    <p class="fol-sub">Every urgent ticket requires escalation.</p>
+                  </div>
+                  <div class="fol-card">
+                    <div class="fol-art fol-art--row" aria-hidden="true">
+                      <span class="material-symbols-outlined">support_agent</span>
+                      <span class="material-symbols-outlined is-on is-ring">support_agent</span>
+                      <span class="material-symbols-outlined">support_agent</span>
+                      <span class="material-symbols-outlined">support_agent</span>
+                    </div>
+                    <h3>Existential: <span class="fol-symbol">∃</span></h3>
+                    <p class="fol-chips"><code>∃a (Agent(a) ∧ Handles(a, Ticket_123))</code></p>
+                    <p class="fol-sub">At least one agent handles Ticket 123.</p>
+                  </div>
+                </div>
+              </div>
+
             </div>
-            <p class="fol-num">03.</p>
-            <h3>Predicates</h3>
-            <p class="fol-sub">Properties and relationships</p>
-            <p>Makes a claim that can be true or false.</p>
-            <p class="fol-chips"><code>Urgent(Ticket_123)</code> <code>Handles(Agent_A, Ticket_123)</code></p>
-          </div>
-          <div class="fol-card">
-            <div class="fol-art" aria-hidden="true">
-              <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span></span>
-              <span class="material-symbols-outlined fol-arrow">arrow_forward</span>
-              <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span></span>
-            </div>
-            <p class="fol-num">04.</p>
-            <h3>Functions</h3>
-            <p class="fol-sub">Object mappings</p>
-            <p>Takes an object and returns another object.</p>
-            <p class="fol-chips"><code>AssignedAgent(Ticket_123) = Agent_A</code></p>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Section 2 -->
-      <section class="fol-slide" aria-labelledby="fol-s2">
-        <p class="fol-eyebrow">From components to meaning</p>
-        <h2 id="fol-s2">How the Components Work Together</h2>
-        <div class="fol-scene">
-          <ul class="fol-notes">
-            <li><code>Agent_A</code> and <code>Ticket_123</code> are <strong>constants</strong>.</li>
-            <li><code>Handles</code> is a <strong>predicate</strong>.</li>
-            <li>The complete expression is a statement that can be TRUE or FALSE.</li>
-          </ul>
-          <div class="fol-relation" aria-label="Agent A handles Ticket 123">
-            <span class="fol-obj fol-obj--lg"><span class="material-symbols-outlined">support_agent</span><small>Agent
-                A</small></span>
-            <span class="fol-verb">handles <span class="material-symbols-outlined"
-                aria-hidden="true">arrow_forward</span></span>
-            <span class="fol-obj fol-obj--lg"><span
-                class="material-symbols-outlined">confirmation_number</span><small>Ticket 123</small></span>
+          <!-- 3. Learning and next steps -->
+          <section class="card-section" id="u2-learning">
+            <h4>Learning and Next Steps</h4>
+            <p>Reading expressions from the inside outward, following parentheses and quantifier order, helped me
+              separate terms that identify objects from predicates that make claims about them. Comparing
+              <i>everyone loves someone</i> with <i>someone is loved by everyone</i> showed how a change in quantifier
+              order alters meaning that natural language can hide. I also learned that FOL does not treat a missing
+              fact as false, which made me notice how easily I fill gaps with what I expect to be true. For my research
+              agent, I will separate what a source explicitly states from what the agent infers.</p>
+          </section>
+
+          <!-- References -->
+          <section class="card-section" id="u2-references">
+            <h4>References</h4>
+            <p><i>Concepts consolidated from the Unit 2 learning materials, Seminar 2 content and Russell and Norvig
+                (2022).</i></p>
+            <p>Russell, S.J. and Norvig, P. (2022) <i>Artificial Intelligence: A Modern Approach</i>. 4th edn. Harlow:
+              Pearson.</p>
+          </section>
+
+          <div class="card-footer">
+            <a class="md-btn" href="intelligent_agents.html#theme-2">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              <span>Back to Agent Logic and Communication</span>
+            </a>
           </div>
-          <p class="fol-center"><code class="fol-code-lg">Handles(Agent_A, Ticket_123)</code></p>
-        </div>
-
-        <div class="fol-cards fol-cards--2">
-          <div class="fol-card fol-card--flat">
-            <h3>Predicate</h3>
-            <p class="fol-chips"><code>Handles(Agent_A, Ticket_123)</code></p>
-            <p class="fol-sub">Is the relationship true?</p>
-          </div>
-          <div class="fol-card fol-card--flat">
-            <h3>Function</h3>
-            <p class="fol-chips"><code>AssignedAgent(Ticket_123) = Agent_A</code></p>
-            <p class="fol-sub">Which object is returned?</p>
-          </div>
-        </div>
-
-        <p class="fol-note">Predicates can involve one object, two objects or more. This number is called their
-          <b>arity</b>.
-        </p>
-        <ul class="fol-arity">
-          <li><code>Available(Agent_A)</code> <span>one object</span></li>
-          <li><code>Handles(Agent_A, Ticket_123)</code> <span>two objects</span></li>
-          <li><code>Escalates(Agent_A, Ticket_123, Manager_A)</code> <span>three objects</span></li>
-        </ul>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="fol-slide" aria-labelledby="fol-s3">
-        <p class="fol-eyebrow">Logical connectives</p>
-        <h2 id="fol-s3">Combining and Modifying Statements</h2>
-        <ul class="fol-symbols">
-          <li><span class="fol-symbol">∧</span>AND</li>
-          <li><span class="fol-symbol">∨</span>OR</li>
-          <li><span class="fol-symbol">¬</span>NOT</li>
-          <li><span class="fol-symbol">→</span>IF…THEN</li>
-          <li><span class="fol-symbol">↔</span>IF AND ONLY IF</li>
-        </ul>
-        <div class="fol-example">
-          <div class="fol-art" aria-hidden="true">
-            <span class="fol-obj fol-obj--alert"><span
-                class="material-symbols-outlined">confirmation_number</span><small>Urgent</small></span>
-            <span class="fol-symbol">∧</span>
-            <span class="fol-obj"><span class="material-symbols-outlined">support_agent</span></span>
-            <span class="fol-line"></span>
-            <span class="fol-obj"><span class="material-symbols-outlined">confirmation_number</span></span>
-          </div>
-          <p class="fol-chips"><code>Urgent(Ticket_123) ∧ Handles(Agent_A, Ticket_123)</code></p>
-          <p class="fol-sub">“Ticket 123 is urgent and Agent A handles it.”</p>
-        </div>
-      </section>
-
-      <!-- Section 4 -->
-      <section class="fol-slide" aria-labelledby="fol-s4">
-        <p class="fol-eyebrow">Who does the statement apply to?</p>
-        <h2 id="fol-s4">Every Object or At Least One?</h2>
-        <div class="fol-cards fol-cards--2">
-          <div class="fol-card">
-            <h3>Universal: <span class="fol-symbol">∀</span></h3>
-            <div class="fol-art fol-art--row" aria-hidden="true">
-              <span class="material-symbols-outlined is-on">confirmation_number</span>
-              <span class="material-symbols-outlined is-on">confirmation_number</span>
-              <span class="material-symbols-outlined is-on">confirmation_number</span>
-              <span class="material-symbols-outlined is-on">confirmation_number</span>
-            </div>
-            <p class="fol-chips"><code>∀t (UrgentTicket(t) → RequiresEscalation(t))</code></p>
-            <p class="fol-sub">Every urgent ticket requires escalation.</p>
-          </div>
-          <div class="fol-card">
-            <h3>Existential: <span class="fol-symbol">∃</span></h3>
-            <div class="fol-art fol-art--row" aria-hidden="true">
-              <span class="material-symbols-outlined">support_agent</span>
-              <span class="material-symbols-outlined is-on is-ring">support_agent</span>
-              <span class="material-symbols-outlined">support_agent</span>
-              <span class="material-symbols-outlined">support_agent</span>
-            </div>
-            <p class="fol-chips"><code>∃a (Agent(a) ∧ Handles(a, Ticket_123))</code></p>
-            <p class="fol-sub">At least one agent handles Ticket 123.</p>
-          </div>
-        </div>
-
-        <div class="fol-cards fol-cards--2 fol-nested">
-          <figure>
-            <svg class="fol-diagram" viewBox="0 0 240 130" role="img"
-              aria-label="Three tickets, each connected to a different agent">
-              <g class="fol-svg-line">
-                <line x1="58" y1="22" x2="182" y2="22" />
-                <line x1="58" y1="65" x2="182" y2="65" />
-                <line x1="58" y1="108" x2="182" y2="108" />
-              </g>
-              <g class="fol-svg-ticket">
-                <rect x="10" y="8" width="48" height="28" rx="6" />
-                <rect x="10" y="51" width="48" height="28" rx="6" />
-                <rect x="10" y="94" width="48" height="28" rx="6" />
-              </g>
-              <g class="fol-svg-agent">
-                <circle cx="200" cy="22" r="17" />
-                <circle cx="200" cy="65" r="17" />
-                <circle cx="200" cy="108" r="17" />
-              </g>
-              <g class="fol-svg-text">
-                <text x="34" y="27">T1</text><text x="34" y="70">T2</text><text x="34" y="113">T3</text>
-                <text x="200" y="27">A1</text><text x="200" y="70">A2</text><text x="200" y="113">A3</text>
-              </g>
-            </svg>
-            <figcaption>Every ticket has an agent.</figcaption>
-          </figure>
-          <figure>
-            <svg class="fol-diagram" viewBox="0 0 240 130" role="img"
-              aria-label="Three tickets, all connected to one agent">
-              <g class="fol-svg-line">
-                <line x1="58" y1="22" x2="184" y2="65" />
-                <line x1="58" y1="65" x2="184" y2="65" />
-                <line x1="58" y1="108" x2="184" y2="65" />
-              </g>
-              <g class="fol-svg-ticket">
-                <rect x="10" y="8" width="48" height="28" rx="6" />
-                <rect x="10" y="51" width="48" height="28" rx="6" />
-                <rect x="10" y="94" width="48" height="28" rx="6" />
-              </g>
-              <g class="fol-svg-agent">
-                <circle cx="200" cy="65" r="17" />
-              </g>
-              <g class="fol-svg-text">
-                <text x="34" y="27">T1</text><text x="34" y="70">T2</text><text x="34" y="113">T3</text>
-                <text x="200" y="70">A</text>
-              </g>
-            </svg>
-            <figcaption>One agent handles every ticket.</figcaption>
-          </figure>
-        </div>
-        <p class="fol-takeaway">“The order and scope of quantifiers can change the meaning.”</p>
-      </section>
-
-      <!-- Section 5 -->
-      <section class="fol-slide" aria-labelledby="fol-s5">
-        <p class="fol-eyebrow">Knowledge and reasoning</p>
-        <h2 id="fol-s5">Turning a Sentence into a Conclusion</h2>
-        <ol class="fol-sequence">
-          <li class="fol-card">
-            <p class="fol-num">1.</p>
-            <h3>Natural language</h3>
-            <p>“Every agent handling an urgent ticket must escalate it.”</p>
-          </li>
-          <li class="fol-card">
-            <p class="fol-num">2.</p>
-            <h3>Logical rule</h3>
-            <p class="fol-chips"><code>∀a∀t ((Agent(a) ∧ Handles(a,t) ∧ Urgent(t)) → Escalates(a,t))</code></p>
-          </li>
-          <li class="fol-card">
-            <p class="fol-num">3.</p>
-            <h3>Known facts</h3>
-            <ul>
-              <li>Agent A handles Ticket 123.</li>
-              <li>Ticket 123 is urgent.</li>
-            </ul>
-          </li>
-          <li class="fol-card fol-card--accent">
-            <p class="fol-num">4.</p>
-            <h3>Conclusion</h3>
-            <p class="fol-chips"><code>Escalates(Agent_A, Ticket_123)</code></p>
-          </li>
-        </ol>
-        <p class="fol-center"><code class="fol-code-lg">KB ⊨ Escalates(Agent_A, Ticket_123)</code></p>
-        <p class="fol-note fol-center">The knowledge base entails the conclusion because it follows from the stored
-          facts and rule.</p>
-      </section>
-
-      <!-- References -->
-      <section class="fol-refs" aria-labelledby="fol-refs">
-        <h2 id="fol-refs">References</h2>
-        <p><i>Concepts consolidated from the Unit 2 learning materials, Seminar 2 content and Russell and Norvig
-            (2022).</i></p>
-        <p>Russell, S.J. and Norvig, P. (2022) <i>Artificial Intelligence: A Modern Approach</i>. 4th edn. Harlow:
-          Pearson.</p>
-        <a class="md-btn" href="intelligent_agents.html#theme-2">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-          <span>Back to Theme 2</span>
-        </a>
+        </article>
       </section>
     </main>
 

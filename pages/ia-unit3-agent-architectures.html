@@ -17,10 +17,9 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <link rel="stylesheet" href="../assets/css/fol.css">
 </head>
 
-<body class="fol-light">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="page-shell">
     <header class="site-header">
@@ -34,164 +33,177 @@
     </header>
 
     <main id="main">
-      <section class="fol-hero">
-        <h1>Comparing Agent Architectures</h1>
-        <p>Agent architectures organise how <b>observations</b>, <b>internal state</b> and <b>decision
-            mechanisms</b> produce actions. The Unit 3 introduces broad approaches, while the readings explain
-          specific mechanisms within and across them.</p>
-        <p>These comparisons helped me move beyond architecture labels to examine mechanisms, trade-offs and task
-          suitability. For a given task, I would consider the information required, response time, planning and
-          coordination needs, and the consequences of failure. For our research agent, this means evaluating how it
-          maintains its objective, updates its evidence and responds to failed searches or conflicting sources.</p>
-      </section>
+      <section class="section-grid" aria-label="Unit 3 agent architectures">
+        <article class="card card--full" id="u3-architectures">
+          <h3>Unit 3: Comparing Agent Architectures</h3>
 
-      <!-- Comparison -->
-      <section class="fol-slide" aria-labelledby="arch-s1">
-        <p class="fol-eyebrow">Architecture comparison</p>
-        <h2 id="arch-s1">From Symbolic, Reactive to Hybrid</h2>
-        <div class="fol-translate fol-arch">
-          <div class="table-wrap">
-            <table class="comparison-table">
-              <caption class="visually-hidden">Architecture approaches from the lecture</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Approach</th>
-                  <th scope="col">How it works</th>
-                  <th scope="col">Main strength</th>
-                  <th scope="col">Main limitation</th>
-                  <th scope="col">Examples</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Symbolic/deductive</th>
-                  <td data-label="How it works">Uses represented facts and logical rules of FOL to derive actions.</td>
-                  <td data-label="Main strength">Makes reasoning explicit and traceable.</td>
-                  <td data-label="Main limitation">Accurate representation and timely reasoning can be difficult.</td>
-                  <td data-label="Examples">Vacuum agent</td>
-                </tr>
-                <tr>
-                  <th scope="row">Practical reasoning / BDI</th>
-                  <td data-label="How it works">Chooses what to achieve, commits to intentions and plans how to
-                    achieve them.</td>
-                  <td data-label="Main strength">Gives behaviour direction and avoids constant reconsideration.</td>
-                  <td data-label="Main limitation">Must balance commitment with adapting to change.</td>
-                  <td data-label="Examples">Desires versus intentions. Blocks World illustrates
-                    planning, rather than a complete BDI architecture.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reactive</th>
-                  <td data-label="How it works">Responds through interacting behaviours rather than extensive
-                    deliberation.</td>
-                  <td data-label="Main strength">Supports timely responses to changing conditions.</td>
-                  <td data-label="Main limitation">Local responses may be insufficient for longer-term planning;
-                    interactions need testing.</td>
-                  <td data-label="Examples">Subsumption, Steels' Mars Explorer and boids</td>
-                </tr>
-                <tr>
-                  <th scope="row">Hybrid</th>
-                  <td data-label="How it works">Combines deliberative planning with reactive responses.</td>
-                  <td data-label="Main strength">Maintains goals while responding to immediate changes.</td>
-                  <td data-label="Main limitation">Needs a mechanism to resolve conflicts between planning and
-                    reaction.</td>
-                  <td data-label="Examples">Introduced conceptually. See Unit 4.</td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- 1. Task and method -->
+          <section class="card-section" id="u3-task">
+            <h4>Task and method</h4>
+            <p>Agent architectures organise how <b>observations</b>, <b>internal state</b> and <b>decision
+                mechanisms</b> produce actions. Unit 3 introduces broad approaches, while the readings explain specific
+              mechanisms within and across them.</p>
+          </section>
+
+          <!-- 2. Output -->
+          <section class="card-section" id="u3-output">
+            <h4>Output</h4>
+            <p><b>From symbolic and reactive to hybrid</b></p>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table table-subtle">
+                <caption class="visually-hidden">Architecture approaches from the lecture</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Approach</th>
+                    <th scope="col">How it works</th>
+                    <th scope="col">Main strength</th>
+                    <th scope="col">Main limitation</th>
+                    <th scope="col">Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Symbolic/deductive</th>
+                    <td data-label="How it works">Uses represented facts and logical rules of FOL to derive actions.</td>
+                    <td data-label="Main strength">Makes reasoning explicit and traceable.</td>
+                    <td data-label="Main limitation">Accurate representation and timely reasoning can be difficult.</td>
+                    <td data-label="Examples">Vacuum agent</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Practical reasoning / BDI</th>
+                    <td data-label="How it works">Chooses what to achieve, commits to intentions and plans how to
+                      achieve them.</td>
+                    <td data-label="Main strength">Gives behaviour direction and avoids constant reconsideration.</td>
+                    <td data-label="Main limitation">Must balance commitment with adapting to change.</td>
+                    <td data-label="Examples">Desires versus intentions. Blocks World illustrates
+                      planning, rather than a complete BDI architecture.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reactive</th>
+                    <td data-label="How it works">Responds through interacting behaviours rather than extensive
+                      deliberation.</td>
+                    <td data-label="Main strength">Supports timely responses to changing conditions.</td>
+                    <td data-label="Main limitation">Local responses may be insufficient for longer-term planning;
+                      interactions need testing.</td>
+                    <td data-label="Examples">Subsumption, Steels' Mars Explorer and boids</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Hybrid</th>
+                    <td data-label="How it works">Combines deliberative planning with reactive responses.</td>
+                    <td data-label="Main strength">Maintains goals while responding to immediate changes.</td>
+                    <td data-label="Main limitation">Needs a mechanism to resolve conflicts between planning and
+                      reaction.</td>
+                    <td data-label="Examples">TouringMachines and InteRRaP (see <a class="text-link"
+                    href="ia-unit4-hybrid-architectures.html">Unit 4</a>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><b>Mechanisms and trade-offs</b></p>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table table-subtle">
+                <caption class="visually-hidden">Mechanisms and Trade-offs (based on readings)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Reading</th>
+                    <th scope="col">Approach</th>
+                    <th scope="col">Key mechanism</th>
+                    <th scope="col">Strength / Trade-offs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Bratman, Israel and Pollack (1988)</th>
+                    <td data-label="Approach">Practical reasoning / BDI</td>
+                    <td data-label="Key mechanism">Intentions and partial plans constrain further deliberation.</td>
+                    <td data-label="Strength / Trade-offs">Maintains direction and reduces repeated reasoning but it must reconsider commitments when circumstances change.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Brooks (1991)</th>
+                    <td data-label="Approach">Reactive / subsumption</td>
+                    <td data-label="Key mechanism">Layers of behaviour interact through suppression and inhibition.</td>
+                    <td data-label="Strength / Trade-offs">Supports responsive, incremental control. However, interactions become harder to manage as layers increase.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Maes (1991)</th>
+                    <td data-label="Approach">Behaviour-based action selection</td>
+                    <td data-label="Key mechanism">Competence modules compete through spreading activation.</td>
+                    <td data-label="Strength / Trade-offs">Selects behaviours according to context. Results depend on network design and activation settings.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Kaelbling (1991)</th>
+                    <td data-label="Approach">Connects declarative specification with reactive
+                      execution</td>
+                    <td data-label="Key mechanism">Knowledge is compiled into a controller that uses observations and
+                      internal state.</td>
+                    <td data-label="Strength / Trade-offs">Supports predictable response timing. Dependent on the validity of environmental assumptions.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reynolds (1987)</th>
+                    <td data-label="Approach">Distributed reactive behaviour</td>
+                    <td data-label="Key mechanism">Local steering rules generate collective movement.</td>
+                    <td data-label="Strength / Trade-offs">Produces coordination without scripting individual paths. Precise group outcomes are difficult to control.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-source">Concepts consolidated from the Unit 3 lecturecast and readings by Bratman, Israel
+              and Pollack (1988), Brooks (1991), Maes (1991), Kaelbling (1991) and Reynolds (1987).</p>
+          </section>
+
+          <!-- 3. Learning and next steps -->
+          <section class="card-section" id="u3-learning">
+            <h4>Learning and Next Steps</h4>
+            <p>These comparisons helped me move beyond architecture labels to examine mechanisms, trade-offs and task
+              suitability. For a given task, I would consider the information required, response time, planning and
+              coordination needs, and the consequences of failure. For our research agent, this means evaluating how it
+              maintains its objective, updates its evidence and responds to failed searches or conflicting sources.</p>
+          </section>
+
+          <!-- References -->
+          <section class="card-section" id="u3-references">
+            <h4>References</h4>
+            <p>Bratman, M.E., Israel, D.J. and Pollack, M.E. (1988) ‘Plans and resource-bounded practical reasoning’,
+              <i>Computational Intelligence</i>, 4(3), pp. 349–355. Available at:
+              <a href="https://doi.org/10.1111/j.1467-8640.1988.tb00284.x" target="_blank"
+              rel="noopener">https://doi.org/10.1111/j.1467-8640.1988.tb00284.x</a>
+              </p>
+            <p>Brooks, R.A. (1991) ‘Intelligence without representation’, <i>Artificial Intelligence</i>, 47(1–3),
+              pp. 139–159. Available at:
+              <a href="https://doi.org/10.1016/0004-3702(91)90053-M" target="_blank"
+              rel="noopener">https://doi.org/10.1016/0004-3702(91)90053-M</a>
+              </p>
+            <p>Kaelbling, L.P. (1991) ‘A situated-automata approach to the design of embedded agents’, <i>ACM SIGART
+              Bulletin</i>, 2(4), pp. 85–88.
+              <a href="https://doi.org/10.1145/122344.122361" target="_blank"
+              rel="noopener">https://doi.org/10.1145/122344.122361</a>
+              </p>
+            <p>Maes, P. (1991) ‘The Agent Network Architecture (ANA)’, <i>ACM SIGART Bulletin</i>, 2(4), pp. 115–120.
+              Available at:
+              <a href="https://doi.org/10.1145/122344.122367" target="_blank"
+              rel="noopener">https://doi.org/10.1145/122344.122367</a>
+              </p>
+            <p>Reynolds, C.W. (1987) ‘Flocks, herds, and schools: A distributed behavioral model’, <i>Computer
+              Graphics</i>, 21(4), pp. 25–34. Available at:
+              <a href="https://doi.org/10.1145/37402.37406" target="_blank"
+              rel="noopener">https://doi.org/10.1145/37402.37406</a>
+              </p>
+            <p>University of Essex Online (n.d.) ‘Unit 3: Agent Architectures’ [Lecturecast]. <i>Intelligent Agents
+              Module</i>, October 2026. Available at:
+              <a href="https://www.my-course.co.uk/mod/scorm/view.php?id=1433988" target="_blank"
+              rel="noopener">https://www.my-course.co.uk/mod/scorm/view.php?id=1433988</a>
+              (Accessed: 24. October 2026).
+              </p>
+          </section>
+
+          <div class="card-footer">
+            <a class="md-btn" href="intelligent_agents.html#theme-1">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              <span>Back to Agent Foundations and Architectures</span>
+            </a>
           </div>
-
-          <h3>Mechanisms and Trade-offs</h3>
-          <div class="table-wrap">
-            <table class="comparison-table">
-              <caption class="visually-hidden">Mechanisms and Trade-offs (based on readings)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Reading</th>
-                  <th scope="col">Approach</th>
-                  <th scope="col">Key mechanism</th>
-                  <th scope="col">Strength / Trade-offs</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Bratman, Israel and Pollack (1988)</th>
-                  <td data-label="Approach">Practical reasoning / BDI</td>
-                  <td data-label="Key mechanism">Intentions and partial plans constrain further deliberation.</td>
-                  <td data-label="Strength / Trade-offs">Maintains direction and reduces repeated reasoning but it must reconsider commitments when circumstances change.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Brooks (1991)</th>
-                  <td data-label="Approach">Reactive / subsumption</td>
-                  <td data-label="Key mechanism">Layers of behaviour interact through suppression and inhibition.</td>
-                  <td data-label="Strength / Trade-offs">Supports responsive, incremental control. However, interactions become harder to manage as layers increase.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Maes (1991)</th>
-                  <td data-label="Approach">Behaviour-based action selection</td>
-                  <td data-label="Key mechanism">Competence modules compete through spreading activation.</td>
-                  <td data-label="Strength / Trade-offs">Selects behaviours according to context. Results depend on network design and activation settings.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Kaelbling (1991)</th>
-                  <td data-label="Approach">Connects declarative specification with reactive
-                    execution</td>
-                  <td data-label="Key mechanism">Knowledge is compiled into a controller that uses observations and
-                    internal state.</td>
-                  <td data-label="Strength / Trade-offs">Supports predictable response timing. Dependent on the validity of environmental assumptions.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reynolds (1987)</th>
-                  <td data-label="Approach">Distributed reactive behaviour</td>
-                  <td data-label="Key mechanism">Local steering rules generate collective movement.</td>
-                  <td data-label="Strength / Trade-offs">Produces coordination without scripting individual paths. Precise group outcomes are difficult to control.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fol-note"><i>Concepts consolidated from the Unit 3 lecturecast and readings by Bratman, Israel and
-              Pollack (1988), Brooks (1991), Maes (1991), Kaelbling (1991) and Reynolds (1987).</i></p>
-        </div>
-      </section>
-
-      <!-- References -->
-      <section class="fol-refs" aria-labelledby="fol-refs">
-        <h2 id="fol-refs">References</h2>
-        <p>Bratman, M.E., Israel, D.J. and Pollack, M.E. (1988) ‘Plans and resource-bounded practical reasoning’,
-                <i>Computational Intelligence</i>, 4(3), pp. 349–355. Available at:
-                <a href="https://doi.org/10.1111/j.1467-8640.1988.tb00284.x" target="_blank"
-                  rel="noopener">https://doi.org/10.1111/j.1467-8640.1988.tb00284.x</a>
-              </p>
-              <p>Brooks, R.A. (1991) ‘Intelligence without representation’, <i>Artificial Intelligence</i>, 47(1–3),
-                pp. 139–159. Available at:
-                <a href="https://doi.org/10.1016/0004-3702(91)90053-M" target="_blank"
-                  rel="noopener">https://doi.org/10.1016/0004-3702(91)90053-M</a>
-              </p>
-              <p>Kaelbling, L.P. (1991) ‘A situated-automata approach to the design of embedded agents’, <i>ACM SIGART
-                  Bulletin</i>, 2(4), pp. 85–88.
-                <a href="https://doi.org/10.1145/122344.122361" target="_blank"
-                  rel="noopener">https://doi.org/10.1145/122344.122361</a>
-              </p>
-              <p>Maes, P. (1991) ‘The Agent Network Architecture (ANA)’, <i>ACM SIGART Bulletin</i>, 2(4), pp. 115–120.
-                Available at:
-                <a href="https://doi.org/10.1145/122344.122367" target="_blank"
-                  rel="noopener">https://doi.org/10.1145/122344.122367</a>
-              </p>
-              <p>Reynolds, C.W. (1987) ‘Flocks, herds, and schools: A distributed behavioral model’, <i>Computer
-                  Graphics</i>, 21(4), pp. 25–34. Available at:
-                <a href="https://doi.org/10.1145/37402.37406" target="_blank"
-                  rel="noopener">https://doi.org/10.1145/37402.37406</a>
-              </p>
-              <p>University of Essex Online (n.d.) ‘Unit 3: Agent Architectures’ [Lecturecast]. <i>Intelligent Agents
-                  Module</i>, October 2026. Available at:
-                <a href="https://www.my-course.co.uk/mod/scorm/view.php?id=1433988" target="_blank"
-                  rel="noopener">https://www.my-course.co.uk/mod/scorm/view.php?id=1433988</a>
-                (Accessed: 24. October 2026).
-              </p>
-                <p></p>
-        <a class="md-btn" href="intelligent_agents.html#theme-1">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-          <span>Back to Theme 1</span>
-        </a>
+        </article>
       </section>
     </main>
 

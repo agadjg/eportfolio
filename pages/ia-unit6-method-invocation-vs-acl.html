@@ -40,14 +40,11 @@
           <!-- 1. Task and method -->
           <section class="card-section" id="mi-task">
             <h4>Task and method</h4>
-            <p>The discussion asked how agent communication languages such as KQML compare with method invocation in
-              Python or Java. A method call and an agent message may seem alike because both involve one party making
-              a request and another responding. To show the difference, I asked one warehouse question two ways,
-              drawing on my <a class="text-link" href="ia-unit6-agent-dialogue.html">KQML- and KIF-based agent
-                dialogue</a>: <b>Alice</b>, the procurement agent, wants to know how many 50-inch TVs are in stock and
-              how many HDMI ports each TV has, and <b>Bob</b>, the warehouse agent, has that information.</p>
-            <blockquote class="pull-quote">“Objects do it for free, while agents do it because they want to.”
-              <cite>(Wooldridge, 2009, p. 29)</cite></blockquote>
+            <p>A method call and an agent message may seem alike because both involve one party making a request and
+              another responding. However, as Wooldridge (2009, p. 29) states, <i>"Objects do it for free, while agents
+              do it because they want to."</i> To show the difference, I draw on my
+              <a class="text-link" href="ia-unit6-agent-dialogue.html">KQML- and KIF-based agent dialogue
+                example</a>.</p>
           </section>
 
           <!-- 2. Output -->
@@ -74,7 +71,7 @@ hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="code-comment">#
               </div>
 
               <div class="compare-pair__side">
-                <p class="compare-tag compare-tag--agent">Agent communication</p>
+                <p class="compare-tag compare-tag--agent">Agent communication language</p>
                 <p class="compare-pair__title">Alice asks, Bob decides <i>(KQML message carrying KIF content)</i></p>
                 <p class="compare-pair__dir">Alice → Bob</p>
                 <pre class="code-block"><code>(<span class="code-kw">ask-one</span>
@@ -121,7 +118,7 @@ except ProductNotFound:
               </div>
 
               <div class="compare-pair__side">
-                <p class="compare-tag compare-tag--agent">Agent communication</p>
+                <p class="compare-tag compare-tag--agent">Agent communication language</p>
                 <p class="compare-pair__title">Bob declines <i>(replies that carry meaning)</i></p>
                 <pre class="code-block"><code>(<span class="code-kw">sorry</span>
   :sender      agent-Bob
@@ -140,12 +137,12 @@ except ProductNotFound:
 
             <p><b>Side by side</b></p>
             <div class="table-wrap">
-              <table class="comparison-table comparison-table--compact annotation-table">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table">
                 <thead>
                   <tr>
                     <th scope="col">Dimension</th>
-                    <th scope="col">Method call</th>
-                    <th scope="col">KQML + KIF</th>
+                    <th scope="col" class="col-method">Method call</th>
+                    <th scope="col" class="col-agent">KQML + KIF</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -190,19 +187,19 @@ except ProductNotFound:
           <!-- 3. Learning and next steps -->
           <section class="card-section" id="mi-learning">
             <h4>Learning and Next Steps</h4>
-            <p>The data returned is the same; the difference is who controls the exchange. However, either mechanism
-              can preserve autonomy when designed appropriately (Baldoni, Boella and van der Torre, 2007; Braubach and
-              Pokahr, 2011), so autonomy alone does not distinguish them. Both still require semantic agreement. For my
-              research agent, I will verify that outcomes match the request rather than assume shared understanding.
-            </p>
+            <p>In the best-case scenario, both approaches return the same values (42 units and three HDMI slots), but a
+              method returns them as a result, whereas Bob asserts them as his belief and could have declined to answer.
+              However, even method invocation can preserve autonomy when designed appropriately (Baldoni, Boella and van
+              der Torre, 2007; Braubach and Pokahr, 2011), so autonomy alone does not distinguish them. Both, however,
+              still require semantic agreement. For my research agent, I will test both best- and worst-case scenarios,
+              and plan for refusals and why they happen rather than assuming every request will succeed.</p>
           </section>
 
           <!-- References -->
           <section class="card-section" id="mi-references">
             <h4>References</h4>
             <p>Baldoni, M., Boella, G. and van der Torre, L. (2007) 'Bridging agent theory and object orientation:
-              agent-like communication among objects', in Bordini, R.H., Dastani, M., Dix, J. and El Fallah
-              Seghrouchni, A. (eds.) <i>Programming multi-agent systems</i>. Berlin, Heidelberg: Springer (Lecture
+              agent-like communication among objects', in Bordini, R.H. <i>et al.</i> (eds.) <i>Programming multi-agent systems</i>. Berlin, Heidelberg: Springer (Lecture
               Notes in Computer Science, 4411), pp. 149-164. Available at: https://doi.org/10.1007/978-3-540-71956-4_9
             </p>
             <p>Braubach, L. and Pokahr, A. (2011) 'Method calls not considered harmful for agent interactions',

@@ -1383,3 +1383,544 @@ h3 .fol-symbol {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Compact FOL visuals inside a card subpage (Unit 2 Output) ---------- */
+.fol-compact .fol-block + .fol-block {
+  margin-top: var(--md-sys-spacing-6);
+}
+
+.fol-compact > .fol-block:first-child {
+  margin-top: var(--md-sys-spacing-5);
+}
+
+.fol-compact .fol-cards {
+  gap: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-card {
+  padding: var(--md-sys-spacing-3);
+}
+
+/* Undo the card-title styling (.card--full h3) for the small headings inside the visuals */
+.fol-compact h3 {
+  margin: 0 0 var(--md-sys-spacing-1);
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.fol-compact h3 .fol-symbol {
+  font-size: 1.05rem;
+}
+
+.fol-compact p,
+.fol-compact li {
+  font-size: 0.9rem;
+}
+
+.fol-compact code {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.8rem;
+}
+
+.fol-compact .fol-chips {
+  gap: var(--md-sys-spacing-1);
+  margin-top: var(--md-sys-spacing-2) !important;
+}
+
+.fol-compact .fol-code-lg {
+  font-size: 0.9rem !important;
+  padding: 0.25rem 0.6rem !important;
+}
+
+.fol-compact .fol-art {
+  min-height: 40px;
+  margin-bottom: var(--md-sys-spacing-2);
+}
+
+.fol-compact .fol-obj {
+  min-width: 34px;
+  padding: 0.2rem;
+  border-radius: 8px;
+}
+
+.fol-compact .fol-obj .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.fol-compact .fol-obj small {
+  font-size: 0.65rem;
+}
+
+.fol-compact .fol-obj--q b {
+  top: -6px;
+  right: -6px;
+  width: 15px;
+  height: 15px;
+  font-size: 0.6rem;
+}
+
+.fol-compact .fol-obj--lg {
+  min-width: 80px;
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-obj--lg .material-symbols-outlined {
+  font-size: 1.75rem;
+}
+
+.fol-compact .fol-art--row .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.fol-compact .fol-scene {
+  gap: var(--md-sys-spacing-3) var(--md-sys-spacing-5);
+  margin-bottom: var(--md-sys-spacing-4);
+}
+
+.fol-compact .fol-notes {
+  gap: var(--md-sys-spacing-2);
+}
+
+.fol-compact .fol-notes li {
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-note {
+  margin-top: var(--md-sys-spacing-3) !important;
+}
+
+.fol-compact .fol-arity {
+  gap: var(--md-sys-spacing-2);
+}
+
+.fol-compact .fol-arity li {
+  padding: var(--md-sys-spacing-1) var(--md-sys-spacing-2);
+}
+
+.fol-compact .fol-arity span {
+  font-size: 0.8rem;
+}
+
+.fol-compact .fol-symbols {
+  gap: var(--md-sys-spacing-2);
+  margin-bottom: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-symbols li {
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-1);
+  font-size: 0.75rem;
+}
+
+.fol-compact .fol-symbol {
+  font-size: 1.3rem;
+}
+
+.fol-compact .fol-example {
+  padding: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-example .fol-art .fol-symbol {
+  font-size: 1.15rem;
+}
+
+.fol-compact .fol-nested {
+  margin-top: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-nested figure {
+  padding: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-diagram {
+  max-width: 200px;
+}
+
+.fol-compact .fol-nested figcaption {
+  font-size: 0.85rem;
+}
+
+.fol-compact .fol-takeaway {
+  margin-top: var(--md-sys-spacing-3) !important;
+  font-size: 0.95rem !important;
+}
+
+.fol-compact .fol-sequence {
+  margin-bottom: var(--md-sys-spacing-3);
+}
+
+.fol-compact .fol-sequence > li + li::before {
+  font-size: 1.1rem;
+}
+
+/* Relation visual without the side notes: centred, single column */
+.fol-compact .fol-scene--solo {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "relation"
+    "code";
+}
+
+/* Clear separation between the visual sections */
+.fol-compact .fol-block + .fol-block {
+  padding-top: var(--md-sys-spacing-5);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* "Applying the building blocks": two cards in the same style as the building blocks */
+.fol-compact .fol-apply .fol-art .fol-symbol {
+  font-size: 1.15rem;
+}
+
+/* Separate the translation tables from the support-ticket example below them */
+.card-section .fol-compact {
+  margin-top: var(--md-sys-spacing-8);
+  padding-top: var(--md-sys-spacing-6);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.fol-compact > .fol-block:first-child {
+  margin-top: 0;
+}
+
+.fol-compact p.output-part {
+  margin-top: 0;
+  font-size: 0.8rem;
+}
+
+/* Unit 2 translation tables: space between the two tables, tighter rows */
+#u2-output .table-wrap + p {
+  margin-top: var(--md-sys-spacing-6);
+}
+
+#u2-output table.compare-table th,
+#u2-output table.compare-table td {
+  padding-top: var(--md-sys-spacing-1);
+  padding-bottom: var(--md-sys-spacing-1);
+}
+
+/* Unit 2 translation tables: smaller FOL expressions */
+#u2-output table.compare-table code {
+  font-size: 0.8rem;
+}
+
+/* ---------- Unit 2 Part 2: subtle tone ----------
+   One white surface, hairline borders, muted icons; accent only for
+   named objects (A, 123), the quantifier symbols and the highlighted
+   quantifier icons. Space instead of dividers between groups. */
+.fol-compact .fol-block + .fol-block {
+  margin-top: var(--md-sys-spacing-6);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fol-compact .fol-card {
+  background: transparent;
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.fol-compact .fol-card h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-compact .fol-sub {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+}
+
+.fol-compact code,
+.fol-compact .fol-card code {
+  border: 0;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Icons: muted by default */
+.fol-compact .fol-obj {
+  border-color: var(--md-sys-color-outline-variant);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Named objects (constants) keep the accent */
+.fol-compact .fol-obj:has(small) {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+.fol-compact .fol-obj--alert,
+.fol-compact .fol-obj--alert:has(small) {
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+.fol-compact .fol-obj--q {
+  border-color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-outline);
+}
+
+.fol-compact .fol-obj--q b {
+  background: var(--md-sys-color-outline);
+}
+
+.fol-compact .fol-line {
+  border-top-color: var(--md-sys-color-outline);
+}
+
+.fol-compact .fol-arrow,
+.fol-compact .fol-verb {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.fol-compact .fol-art--row .material-symbols-outlined {
+  color: var(--md-sys-color-outline-variant);
+}
+
+.fol-compact .fol-art--row .is-on {
+  color: var(--md-sys-color-primary);
+}
+
+/* ---------- Unit 2 Part 1: subtle tone (less bold) ---------- */
+/* Table titles and Part 2 group titles: medium weight instead of bold */
+#u2-output p > b:only-child {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Row headers (statements / FOL expressions): regular weight */
+#u2-output table.compare-table tbody th {
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Column headers: quieter */
+#u2-output table.compare-table thead th {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Space between each table title and its table */
+#u2-output p + .table-wrap {
+  margin-top: var(--md-sys-spacing-3);
+}
+
+/* ---------- Unit 5 Output: same subtle tone as Unit 2 ----------
+   Keep the four layer colours (intent / content / meaning / rules) because they
+   carry meaning; make the containers, arrows and headings around them quieter. */
+.card-section .ac-compact {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ac-compact .ac-levels {
+  margin: 0 0 var(--md-sys-spacing-5);
+  gap: var(--md-sys-spacing-3);
+}
+
+.ac-compact .ac-level {
+  padding: var(--md-sys-spacing-3);
+  background: transparent;
+}
+
+.ac-compact .ac-level-label {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-compact .ac-level-num {
+  background: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-compact .ac-legend {
+  gap: var(--md-sys-spacing-3);
+}
+
+.ac-compact .ac-legend-item {
+  font-size: 0.85rem;
+}
+
+.ac-compact .ac-legend-item b {
+  font-weight: 600;
+}
+
+/* Central exchange */
+.ac-compact .ac-layout {
+  gap: var(--md-sys-spacing-3);
+}
+
+.ac-compact .ac-exchange {
+  padding: var(--md-sys-spacing-4);
+  background: transparent;
+}
+
+.ac-compact .ac-agent {
+  background: transparent;
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.ac-compact .ac-agent .material-symbols-outlined {
+  font-size: 1.6rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-compact .ac-agent-name {
+  font-weight: 600;
+}
+
+.ac-compact .ac-arrow {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-compact .ac-line {
+  background: var(--md-sys-color-outline);
+}
+
+.ac-compact .ac-line::after {
+  border-left-color: var(--md-sys-color-outline);
+}
+
+.ac-compact .ac-arrow--left .ac-line::after {
+  border-right-color: var(--md-sys-color-outline);
+}
+
+.ac-compact .ac-envelope {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: none;
+}
+
+.ac-compact .ac-envelope-title {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac-compact .ac-band-label {
+  font-weight: 600;
+}
+
+/* Concept cards */
+.ac-compact .ac-box {
+  margin-top: var(--md-sys-spacing-3);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+  background: transparent;
+}
+
+.ac-compact .ac-box-title {
+  font-weight: 600;
+}
+
+.ac-compact .ac-acts li {
+  font-size: 0.85rem;
+}
+
+.ac-compact .fol-card b {
+  font-weight: 600;
+}
+
+.ac-compact .ac-example {
+  font-size: 0.85rem;
+  border-left-color: var(--md-sys-color-outline-variant);
+}
+
+/* Unit 5 envelope: bands use the same colour coding as the legend above
+   (layer icon + colour, light tint behind each band) */
+.ac-compact .ac-band {
+  margin-bottom: var(--md-sys-spacing-2);
+  padding: var(--md-sys-spacing-2) var(--md-sys-spacing-3);
+  border-left: 3px solid var(--ac-c);
+  border-radius: 0 6px 6px 0;
+  background: var(--ac-t);
+}
+
+.ac-compact .ac-band-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ac-compact .ac-band-label .material-symbols-outlined {
+  font-size: 1rem;
+  color: var(--ac-c);
+}
+
+.ac-compact .ac-band code {
+  background: #FFFFFF;
+}
+
+/* ---------- Unit 4 Output: same subtle tone as Units 2 and 5 ---------- */
+.card-section .hy-compact {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hy-compact .hy-cards + p.output-part {
+  margin-top: var(--md-sys-spacing-6);
+}
+
+.hy-compact .hy-cards {
+  gap: var(--md-sys-spacing-3);
+}
+
+.hy-compact .fol-card b {
+  font-weight: 600;
+}
+
+/* Diagrams: white boxes, grey lines; accent only on the arbitration / top layer */
+.hy-compact .hy-box rect {
+  fill: #FFFFFF;
+  stroke: var(--md-sys-color-outline);
+  stroke-width: 1;
+}
+
+.hy-compact .hy-box--io rect {
+  fill: var(--md-sys-color-surface-container);
+  stroke: var(--md-sys-color-outline-variant);
+}
+
+.hy-compact .hy-box--hub rect {
+  fill: var(--color-accent-tint);
+  stroke: var(--md-sys-color-primary);
+}
+
+.hy-compact .hy-box text {
+  font-weight: 500;
+}
+
+.hy-compact .hy-box--hub text {
+  fill: var(--color-accent-strong);
+}
+
+.hy-compact .hy-edge {
+  stroke: var(--md-sys-color-outline);
+  stroke-width: 1.2;
+}
+
+.hy-compact .hy-arrowhead {
+  fill: var(--md-sys-color-outline);
+}
+
+.hy-compact .hy-diagram {
+  max-width: 300px;
+}
+
+.hy-compact .hy-flow,
+.hy-compact .hy-points p,
+.hy-compact .hy-example {
+  font-size: 0.85rem;
+}
+
+.hy-compact .hy-figure {
+  margin: var(--md-sys-spacing-3) 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}

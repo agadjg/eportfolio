@@ -32,102 +32,132 @@
     </header>
 
     <main id="main">
-      <section class="panel page-heading">
-        <h1 class="section-title">From Conventional Systems to Agentic Systems</h1>
-        <p>This comparison illustrates how system capabilities progress from predefined input–output behaviour towards
-          state, autonomy and goal-directed action. The categories represent overlapping capabilities rather than a
-          strict or mutually exclusive sequence.</p>
-      </section>
+      <section class="section-grid" aria-label="Unit 1 comparison of system and agent types">
+        <article class="card card--full" id="u1-comparison">
+          <h3>Unit 1: From Conventional Systems to Agentic Systems</h3>
 
-      <section class="section-grid" aria-label="Comparison of system and agent types">
-        <article class="card card--full">
-          <div class="table-wrap">
-            <table class="comparison-table">
-              <caption class="visually-hidden">Comparison of system and agent types</caption>
-              <thead>
-                <tr>
-                  <th scope="col">System or agent type</th>
-                  <th scope="col">Defining behaviour and example</th>
-                  <th scope="col">Main advantage</th>
-                  <th scope="col">Main limitation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Simple control system</th>
-                  <td data-label="Defining behaviour and example">Senses a variable and applies predefined control rules.
-                    Example: a basic thermostat.</td>
-                  <td data-label="Main advantage">Fast, predictable and inexpensive for clearly defined conditions.</td>
-                  <td data-label="Main limitation">Limited to predefined objectives and operating assumptions; cannot
-                    independently plan for unfamiliar situations.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Software daemon</th>
-                  <td data-label="Defining behaviour and example">Runs continuously in the background and responds to
-                    specified events. Example: a mail client checking for new messages.</td>
-                  <td data-label="Main advantage">Well suited to continuous monitoring and routine event-triggered tasks.
-                  </td>
-                  <td data-label="Main limitation">Persistent operation does not itself provide flexible, goal-directed
-                    behaviour, planning or learning.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Functional system</th>
-                  <td data-label="Defining behaviour and example">Maps specified inputs to outputs. Example: a compiler
-                    translating source code.</td>
-                  <td data-label="Main advantage">Its expected behaviour can be clearly specified, tested and verified.
-                  </td>
-                  <td data-label="Main limitation">A simple input–output model does not capture continuous interaction
-                    with a changing environment.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Reactive system</th>
-                  <td data-label="Defining behaviour and example">Continuously responds to events or changes in its
-                    environment. Example: an event-driven monitoring service.</td>
-                  <td data-label="Main advantage">Provides timely responses in dynamic environments.</td>
-                  <td data-label="Main limitation">Reactivity alone does not provide planning, initiative or longer-term
-                    goal pursuit.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Purely reactive agent</th>
-                  <td data-label="Defining behaviour and example">Selects an action from its current perception without
-                    retaining perceptual history.</td>
-                  <td data-label="Main advantage">Simple and fast when the current observation contains enough
-                    information.</td>
-                  <td data-label="Main limitation">Cannot distinguish situations that appear identical now but require
-                    different actions because of their history.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Stateful agent</th>
-                  <td data-label="Defining behaviour and example">Combines current observations with an internal state
-                    representing relevant past information.</td>
-                  <td data-label="Main advantage">Can operate more effectively in partially observable environments.</td>
-                  <td data-label="Main limitation">Maintaining state adds complexity, while incomplete or outdated state
-                    can produce unsuitable actions.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Intelligent agent</th>
-                  <td data-label="Defining behaviour and example">Acts autonomously while combining reactivity, proactive
-                    goal pursuit and interaction with people or other agents.</td>
-                  <td data-label="Main advantage">Can pursue goals and adapt its behaviour within a changing environment.
-                  </td>
-                  <td data-label="Main limitation">Greater autonomy and flexibility increase coordination, evaluation,
-                    governance and safety challenges.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="table-source">Adapted from Wooldridge and Jennings (1995), Wooldridge (2009), Russell and Norvig
-            (2022), and Li, Reinhard and Leimeister (2026).</p>
-
-          <section class="card-section">
-            <div class="card-footer">
-              <a class="md-btn btn-external" href="intelligent_agents.html#theme-1">
-                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-                <span>Back to Theme 1</span>
-              </a>
-            </div>
+          <!-- 1. Task and method -->
+          <section class="card-section" id="u1-task">
+            <h4>Task and method</h4>
+            <p>This comparison illustrates how system capabilities progress from predefined input–output behaviour
+              towards state, autonomy and goal-directed action. The categories represent overlapping capabilities
+              rather than a strict or mutually exclusive sequence.</p>
           </section>
+
+          <!-- 2. Output -->
+          <section class="card-section" id="u1-output">
+            <h4>Output</h4>
+            <div class="table-wrap">
+              <table class="comparison-table comparison-table--compact annotation-table compare-table table-subtle">
+                <caption class="visually-hidden">Comparison of system and agent types</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">System or agent type</th>
+                    <th scope="col">Defining behaviour and example</th>
+                    <th scope="col">Main advantage</th>
+                    <th scope="col">Main limitation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Simple control system</th>
+                    <td data-label="Defining behaviour and example">Senses a variable and applies predefined control rules.
+                      Example: a basic thermostat.</td>
+                    <td data-label="Main advantage">Fast, predictable and inexpensive for clearly defined conditions.</td>
+                    <td data-label="Main limitation">Limited to predefined objectives and operating assumptions; cannot
+                      independently plan for unfamiliar situations.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Software daemon</th>
+                    <td data-label="Defining behaviour and example">Runs continuously in the background and responds to
+                      specified events. Example: a mail client checking for new messages.</td>
+                    <td data-label="Main advantage">Well suited to continuous monitoring and routine event-triggered tasks.
+                    </td>
+                    <td data-label="Main limitation">Persistent operation does not itself provide flexible, goal-directed
+                      behaviour, planning or learning.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Functional system</th>
+                    <td data-label="Defining behaviour and example">Maps specified inputs to outputs. Example: a compiler
+                      translating source code.</td>
+                    <td data-label="Main advantage">Its expected behaviour can be clearly specified, tested and verified.
+                    </td>
+                    <td data-label="Main limitation">A simple input–output model does not capture continuous interaction
+                      with a changing environment.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Reactive system</th>
+                    <td data-label="Defining behaviour and example">Continuously responds to events or changes in its
+                      environment. Example: an event-driven monitoring service.</td>
+                    <td data-label="Main advantage">Provides timely responses in dynamic environments.</td>
+                    <td data-label="Main limitation">Reactivity alone does not provide planning, initiative or longer-term
+                      goal pursuit.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Purely reactive agent</th>
+                    <td data-label="Defining behaviour and example">Selects an action from its current perception without
+                      retaining perceptual history.</td>
+                    <td data-label="Main advantage">Simple and fast when the current observation contains enough
+                      information.</td>
+                    <td data-label="Main limitation">Cannot distinguish situations that appear identical now but require
+                      different actions because of their history.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Stateful agent</th>
+                    <td data-label="Defining behaviour and example">Combines current observations with an internal state
+                      representing relevant past information.</td>
+                    <td data-label="Main advantage">Can operate more effectively in partially observable environments.</td>
+                    <td data-label="Main limitation">Maintaining state adds complexity, while incomplete or outdated state
+                      can produce unsuitable actions.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Intelligent agent</th>
+                    <td data-label="Defining behaviour and example">Acts autonomously while combining reactivity, proactive
+                      goal pursuit and interaction with people or other agents.</td>
+                    <td data-label="Main advantage">Can pursue goals and adapt its behaviour within a changing environment.
+                    </td>
+                    <td data-label="Main limitation">Greater autonomy and flexibility increase coordination, evaluation,
+                      governance and safety challenges.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-source">Adapted from Wooldridge and Jennings (1995), Wooldridge (2009), Russell and Norvig
+              (2022), and Li, Reinhard and Leimeister (2026).</p>
+          </section>
+
+          <!-- 3. Learning and next steps -->
+          <section class="card-section" id="u1-learning">
+            <h4>Learning and Next Steps</h4>
+            <p>Comparing these categories helped me distinguish systems that simply sense and act from those that
+              exhibit intelligent agency. At first, I tried to combine all agent classifications into a single
+              taxonomy, conflating behaviour, architecture, and governance. I now understand these as complementary
+              perspectives, with categories that may overlap rather than form a strict hierarchy. I also see autonomy
+              as something that can be calibrated according to the decision, uncertainty, and potential consequences.
+              In my research agent, I will specify which actions it can take independently and when it should seek
+              human input.</p>
+          </section>
+
+          <!-- References -->
+          <section class="card-section" id="u1-references">
+            <h4>References</h4>
+            <p>Li, M.M., Reinhard, P. and Leimeister, J.M. (2026) 'Agentic AI: From autonomous agents to enterprise
+              agentic AI systems', <i>Business &amp; Information Systems Engineering</i>, 68, pp. 1191–1204. Available
+              at: https://doi.org/10.1007/s12599-026-01009-w</p>
+            <p>Russell, S.J. and Norvig, P. (2022) <i>Artificial Intelligence: A Modern Approach.</i> 4th edn. Harlow:
+              Pearson.</p>
+            <p>Wooldridge, M.J. (2009) <i>An Introduction to MultiAgent Systems.</i> 2nd edn. Chichester: John Wiley
+              &amp; Sons.</p>
+            <p>Wooldridge, M. and Jennings, N.R. (1995) 'Intelligent agents: theory and practice', <i>The Knowledge
+                Engineering Review</i>, 10(2), pp. 115–152. Available at: https://doi.org/10.1017/S0269888900008122</p>
+          </section>
+
+          <div class="card-footer">
+            <a class="md-btn" href="intelligent_agents.html#theme-1">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              <span>Back to Agent Foundations and Architectures</span>
+            </a>
+          </div>
         </article>
       </section>
     </main>

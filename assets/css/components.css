@@ -846,8 +846,35 @@ a.text-link:focus-visible {
 }
 
 .compare-tag--method {
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
+  background: #E6EFF8;
+  color: #1D5C96;
+}
+
+/* Side-by-side comparison table: readable size, columns coloured like the tags */
+table.compare-table {
+  font-size: 0.95rem;
+}
+
+table.compare-table th,
+table.compare-table td {
+  padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+}
+
+table.compare-table thead th {
+  font-size: 0.8rem;
+}
+
+table.compare-table thead th.col-method {
+  color: #1D5C96;
+}
+
+table.compare-table thead th.col-agent {
+  color: var(--color-accent-strong);
+}
+
+table.compare-table tbody th {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
 }
 
 .compare-tag--agent {
@@ -1001,4 +1028,58 @@ article[id^="theme-"],
 article[id^="case-"],
 article[id$="-project"] {
   scroll-margin-top: var(--md-sys-spacing-6);
+}
+
+/* Label for a distinct part within a subpage's Output section */
+p.output-part {
+  margin: var(--md-sys-spacing-2) 0 var(--md-sys-spacing-3);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+}
+
+/* Subtle table variant (subpage Output tables): tighter rows, little bold text */
+table.table-subtle th,
+table.table-subtle td {
+  padding-top: var(--md-sys-spacing-1);
+  padding-bottom: var(--md-sys-spacing-1);
+}
+
+table.table-subtle tbody th {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  white-space: normal;
+  min-width: 9rem;
+}
+
+table.table-subtle thead th {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.table-wrap + .table-source {
+  margin-top: var(--md-sys-spacing-2);
+  font-size: 0.85rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Space between consecutive tables and their titles on subpages */
+.card-section .table-wrap + p {
+  margin-top: var(--md-sys-spacing-6);
+}
+
+.card-section p + .table-wrap {
+  margin-top: var(--md-sys-spacing-3);
+}
+
+.card-section .table-wrap + p.table-source {
+  margin-top: var(--md-sys-spacing-2);
+}
+
+/* Long reference URLs wrap instead of overflowing */
+.card-section a {
+  overflow-wrap: anywhere;
 }
