@@ -1080,6 +1080,7 @@ table.table-subtle thead th {
 }
 
 /* Long reference URLs wrap instead of overflowing */
-.card-section a {
+.card-section a,
+#references a {
   overflow-wrap: anywhere;
 }
