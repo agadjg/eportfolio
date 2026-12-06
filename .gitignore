@@ -2,6 +2,7 @@ assets/.DS_Store
 .DS_Store
 
 # Local secrets, generated reports and temporary files
+.env
 .env.*
 !.env.example
 /reports/
