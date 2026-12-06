@@ -51,7 +51,7 @@
           <section class="card-section" id="mi-output">
             <h4>Output</h4>
 
-            <p><b>Same question, two ways</b></p>
+            <p><b>Best-case scenario</b></p>
             <div class="compare-pair">
               <div class="compare-pair__side">
                 <p class="compare-tag compare-tag--method">Method invocation</p>
@@ -100,14 +100,14 @@ hdmi = inventory.get_hdmi_slots("tv-50-inch")       <span class="code-comment">#
               </div>
             </div>
 
-            <p><b>When the answer is "no"</b></p>
+            <p><b>Worst-case scenario</b></p>
             <div class="compare-pair">
               <div class="compare-pair__side">
                 <p class="compare-tag compare-tag--method">Method invocation</p>
                 <p class="compare-pair__title">The method fails <i>(an exception, handled by the caller)</i></p>
                 <pre class="code-block"><code>try:
-    qty = inventory.get_available_stock("tv-55-inch")
-except ProductNotFound:
+    qty = inventory.get_available_stock("tv-50-inch")
+except PermissionDenied:
     qty = 0   <span class="code-comment"># Alice's code decides what failure means</span></code></pre>
                 <ul>
                   <li>A method can only <b>return a value or raise an exception</b>.</li>
@@ -123,7 +123,7 @@ except ProductNotFound:
                 <pre class="code-block"><code>(<span class="code-kw">sorry</span>
   :sender      agent-Bob
   :receiver    agent-Alice
-  :in-reply-to tv50-check-02)</code></pre>
+  :in-reply-to tv50-check-01)</code></pre>
                 <ul>
                   <li><code>sorry</code>: Bob <b>understood</b> the question but <b>will not or cannot</b> answer, for
                     example because his policy is to share stock figures only with approved buyers.</li>
