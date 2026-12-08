@@ -28,6 +28,32 @@ class Publication(BaseModel):
     retrieved_for_subquestion_ids: list[str] = Field(default_factory=list)
 
 
+class RevisionRecord(BaseModel):
+    """One requery call: what the planner was told and what it returned."""
+    iteration: int
+    target_subquestion_ids: list[str] = Field(default_factory=list)
+    gaps: dict[str, list[str]] = Field(default_factory=dict)
+    old_queries: dict[str, list[str]] = Field(default_factory=dict)
+    new_queries: list[dict[str, Any]] = Field(default_factory=list)
+    reason: str = ""
+
+
+class CallRecord(BaseModel):
+    """One API call. None means the value was not reported (never 0 for unknown)."""
+    stage: str
+    model: str | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+
+
+class DoiCheck(BaseModel):
+    """Crossref lookup counts for cited DOIs."""
+    total_checked: int = 0
+    found: int = 0
+    not_found: int = 0
+    errors: int = 0
+
+
 class ExecutionState(BaseModel):
     iteration: int = 0
     api_calls: int = 0
@@ -35,12 +61,22 @@ class ExecutionState(BaseModel):
     runtime_seconds: float = 0.0
     unresolved_subquestion_ids: list[str] = Field(default_factory=list)
 
+    # Usage split and cost, matching the keys read by baseline.estimate_cost.
+    input_tokens: int = 0
+    output_tokens: int = 0
+    retrieval_calls: int = 0
+    usage_complete: bool = True
+    call_log: list[CallRecord] = Field(default_factory=list)
+    estimated_cost: dict[str, Any] | None = None
+
     status: Literal[
         "not_started",
         "running",
         "evidence_sufficient",
         "coverage_met",
         "operational_limit_reached",
+        "iteration_limit_reached",
+        "budget_exhausted",
         "no_new_queries",
         "failed",
     ] = "not_started"
@@ -87,3 +123,8 @@ class ResearchState(BaseModel):
     )
 
     mapping_assessed_ids: list[str] = Field(default_factory=list)
+
+    # Individual changes: planner prompt version, requery revisions, DOI check.
+    planner_prompt_version: str | None = None
+    revision_log: list[RevisionRecord] = Field(default_factory=list)
+    doi_check: DoiCheck | None = None
