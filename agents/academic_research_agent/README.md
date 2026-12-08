@@ -1,44 +1,58 @@
-# Academic research agent (individual version)
+# Academic Research Agent 
+- Agnieszka's individual version built on Group B proposal
+- The group version is preserved at the Git tag group-baseline
 
 ## 1. Purpose and overview
+The academic research agent supports early-stage literature discovery. It takes a research question and returns a structured report based on the abstracts it finds. This report is intended to guide, not replace, critical reading and independent evaluation. Researchers should validate the agent’s assumptions and check its sources for potential retrieval bias (Weidinger *et al*., 2021). Users remain responsible for their conclusions and should observe applicable licensing restrictions and source-reuse requirements (ACM, 2018; Amershi *et al*., 2019). 
 
-This agent helps with the early stage of a literature search. It takes a research question and returns a short report on the academic evidence it found. The report is a starting point for human reading, not a systematic review, and its sources should be checked by a person.
+## 2. Agent Architecture
+The academic research agent has a modular, single-agent design. 
+-  **Decompose the question.** Inspired by "Plan-and-Solve" approach (Wang *et al*., 2023), the planner breaks the research question into subquestions before searching.
+-  **Refine the queries.** Following a ReAct-inspired observe–reason–act cycle (Yao *et al*., 2023), the agent retrieves and screens results, then sends subquestions with fewer than 2 relevant publications back to the planner for new queries. Unlike ReAct, a fixed rule in the controller decides when to search again, and only if maxium iteration count is above 1.
+- **Coordinate execution.** A Python controller manages the workflow, applies rule-based decisions, and maintains shared state across iterations within each run (Sumers *et al*., 2024).
+-  **Apply LLM judgement.** LLMs support input parsing, planning, screening, and assessment.
+-  **Review the report.** The review report (CSV) is advisory and ready for human review before use.
 
-A run works through these stages:
+## 3. How the Agent works 
+A run works through the following stages:
 
-1. **Input.** The question, plus optional minimum citation count and year range, is read either by an LLM input parser or, with `--structured-input`, exactly as given.
-2. **Plan.** The planner (`agent/planner.py`) splits the question into 2–4 subquestions (`subq1`, `subq2`, …) and writes a search query for each.
-3. **Search.** Each query is sent to OpenAlex (`agent/openalex_retrieval.py`). Only works with an abstract are kept.
-4. **Screen.** An LLM judge (`agent/screening_judge.py`) scores each publication's relevance to the question (score 3 or above counts as relevant). It also records key findings and, for each subquestion, what the paper does not cover.
-5. **Count check.** Plain code in `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 is treated as under-covered.
-6. **Requery.** If some subquestions are under-covered and the iteration limit allows it, the planner writes new queries for those subquestions only, and the search and screening steps repeat. The planner currently receives counts for each target subquestion, not the screening gaps.
-7. **Assess.** After the loop, one LLM call (`agent/assessment_judge.py`) summarises the relevant evidence and decides whether it is sufficient.
-8. **Report.** `agent/report_write.py` writes a text report without any LLM call. The run's state is saved as JSON alongside a CSV for human review.
+1. **Input** The research question, plus optional minimum citation count and year range, is read either by an LLM input parser or, with `--structured-input`, exactly as given.
+2. **Plan** The planner (`agent/planner.py`) splits the question into 2–4 subquestions (e.g. `subq1`, `subq2`) and writes and maps a search query for each subquestion.
+3. **Search** Each query is sent to OpenAlex (`agent/openalex_retrieval.py`). Only publications with an abstract are kept for screening and assessment.
+4. **Screen** An LLM judge (`agent/screening_judge.py`) scores each publication's relevance to the question (score 3 or higher counts as relevant). It also records key findings and, for each subquestion, what the retrieved publication does not cover.
+5. **Count Check** Deterministic `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 relevant publications is treated as under-covered.
+6. **Requery** If some questions are under-covered subquestions and the iteration limit allows it, the planner writes new queries for those subquestions only. This allows for the search and screening steps to be repeated. The planner currently receives counts for each target subquestion, not the screening gaps.
+7. **Assess** After the loop, the assessment judge (`agent/assessment_judge.py`) makes one LLM call that summarises the relevant evidence and decides whether it is sufficient.
+8. **Report** Deterministic report writer `agent/report_write.py` writes a text report. The run's state is saved as JSON alongside a CSV for the final human review.
 
-The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The repository also contains a fixed-search baseline (`agent/baseline.py`) used for comparison. It runs fixed queries and a single synthesis step, without the planner, screening judge or assessment judge.
+**Run Stop**: The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. 
 
-### Planned individual changes (not yet implemented)
+**Simple-Baseline**: The repository also contains a fixed-search baseline (`agent/baseline.py`) used for comparison. This simple agent runs fixed queries and a single synthesis step, without the planner, screening judge or assessment judge.
 
-This list will be updated as each change is built and tested.
+### 3.1. Individual Changes
 
-- [ ] Own planner prompts: separate prompts for initial planning and requery, with a version label saved in the run state.
+NOET: The list will be updated as each change is built and tested.
+
+- [ ] My own planner prompts: separate prompts for initial planning and requery, with a version label saved in the run state.
 - [ ] Gap-driven requery: pass the screening gaps for each under-covered subquestion to the requery step, and keep a revision log (gap, previous queries, new query, reason).
 - [ ] Split stop status: replace the single `operational_limit_reached` outcome with separate iteration-limit and budget outcomes.
 - [ ] Per-call log and cost: record each API call's stage and token use, and estimate cost with the same method as the baseline.
 - [ ] Crossref DOI count: an optional check of how many cited DOIs have a Crossref record. This is a reference check, not a judgement of source quality.
 
-## 2. Install and run
+## 4. Install and Run
 
-### Requirements
+### 4.1. Requirements
 
-- Python 3.11 or 3.12 (as recommended in `requirements.txt`). The commands below were checked with Python 3.12.10.
-- Dependencies: `python -m pip install -r requirements.txt`.
-- pytest is needed for the tests but is not listed in `requirements.txt`. Install it separately with `python -m pip install pytest`. The tests were checked with pytest 9.2.0.
-- An `OPENAI_API_KEY` for live runs. `OPENALEX_API_KEY` is optional. Keys are read from a `.env` file through python-dotenv. Place `.env` in this folder, `agents/academic_research_agent/`: the lookup starts in `agent/` and moves up one folder at a time, so this is the first `.env` it finds. Create it by copying `.env.example`, which sits in the same folder, and fill in your own values. `.env` is listed in the root `.gitignore`; never commit it.
+- **Python** 3.11 or 3.12. Tested with Python 3.12.10.
+- **Python packages:** listed in `requirements.txt`.
+- **pytest:** for the offline tests (tested with 9.2.0). It is installed separately, as shown below.
+- **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both go in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and must never be committed.
 
-### Where to run from
+### 4.2. Installation
 
-Run every command from this folder, `agents/academic_research_agent/`. Running from the top of the `eportfolio` repository fails, because the `agent` package and `tests` folder live here.
+Run every command from this folder, `agents/academic_research_agent/`, not repository root.
+
+Create and activate a virtual environment, install the packages and pytest, and create your `.env` file from the template:
 
 ```bash
 cd agents/academic_research_agent
@@ -49,33 +63,37 @@ python -m pip install pytest
 cp .env.example .env
 ```
 
-### Tests (offline)
+Then open `.env` and add your `OPENAI_API_KEY`.
+
+### 4.3. Tests (offline)
 
 ```bash
 python -m pytest -q tests
 ```
 
-Checked on 8 December 2026 after the import fix (commit `55e5e51`), in a clean shell with no `PYTHONPATH` set: 325 passed. `tests/conftest.py` sets a dummy OpenAI key and blocks network access, so the tests make no API calls and need no real keys. The full output is in `evidence/post_fix_test_output.txt`.
+The tests run offline: `tests/conftest.py` uses a dummy OpenAI key and blocks all network access, so no API calls are made and no real keys are needed.
 
-### Agent
+Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_test_output.txt`. Earlier failures and their fixes are recorded in `evidence/remediation_log.md`.
 
-Live runs call OpenAI and OpenAlex and may cost money.
+### 4.4. Adaptive agent
+
+Each run makes paid OpenAI API calls and queries OpenAlex.
 
 ```bash
 python -m agent.main
 ```
 
-This asks for a research question at the prompt. Checked to start and reach the prompt; no live run was made during the check.
+The agent asks for a research question, optionally with a minimum citation count and a year range; an LLM input parser extracts these.
 
-To skip the LLM input parser and pass the question and filters directly:
+To skip the parser and pass the question and filters exactly as written, use `--structured-input`:
 
 ```bash
-python -m agent.main --structured-input --question "How do bedtime routines affect children's sleep?" --min-citations 5 --year-from 2015 --year-to 2026
+python -m agent.main --structured-input --question "How does circadian rhythm relate to employees' work performance?" --min-citations 5 --year-from 2015 --year-to 2026
 ```
 
 The filter flags (`--min-citations`, `--year-from`, `--year-to`) only work together with `--structured-input`.
 
-Limits and their defaults in `agent/main.py`:
+Settings and their defaults in `agent/main.py`:
 
 | Flag | Default |
 |---|---|
@@ -85,16 +103,18 @@ Limits and their defaults in `agent/main.py`:
 | `--max-results-per-query` | 3 |
 | `--reports-dir` | `reports/` in this folder |
 
+With the default `--max-iterations 1`, the agent does not requery; use 2 or more to enable it.
+
 These limits are checked by the agent between requests; they are not spending caps on your OpenAI account.
 
-### Comparison with the baseline
+### 4.5. Comparison with the baseline agent
 
 ```bash
 python -m evaluation.run_comparison \
-  --question "How does generative AI affect critical thinking among undergraduate students?" \
-  --year-from 2020 --year-to 2026 \
+  --question "How does circadian rhythm relate to employees' work performance?" \
+  --year-from 2015 --year-to 2026 \
   --max-iterations 2 \
-  --output-dir reports/comparison_01
+  --output-dir reports/comparison_circadian_01
 ```
 
 This runs the adaptive agent and then the baseline with the same question, filters and limits (limits apply to each workflow separately). The output directory must not already exist. Only `--help` has been checked for this command since the import fix; it has not yet been run live.
@@ -102,7 +122,7 @@ This runs the adaptive agent and then the baseline with the same question, filte
 For comparison runs:
 
 - **`--max-iterations 2`**: with the default of 1 the requery step never runs, so the comparison would not test adaptation. A value of 2 allows the initial search plus one requery round.
-- **`--structured-input`**: the question is used exactly as written, so both systems receive the same question and filters without an LLM rewording it. `run_comparison` adds this flag to the adaptive run automatically. Pass it yourself if you run `agent.main` separately for a comparison.
+- **`--structured-input`** (added automatically by `run_comparison`): keeps the question exactly as written, so both systems get the same input. When running `agent.main` on its own for a comparison, include this flag.
 
 The baseline can also be run on its own (live API calls; `--help` checked only):
 
@@ -110,43 +130,53 @@ The baseline can also be run on its own (live API calls; `--help` checked only):
 python -m agent.baseline --question "<research question>" --output-dir reports/<new_folder>
 ```
 
-### Where output goes
+### 4.6. Where the output is saved
 
-- Agent state: `research_state_<timestamp>.json` and `human_review_<timestamp>.csv` in `--reports-dir`.
-- Literature report: `reports/literature_report_<timestamp>.txt` in this folder. This location ignores `--reports-dir`.
-- Failed runs: `failed_research_state_<timestamp>.json` and a matching `.txt` report in `--reports-dir`.
-- Comparison runs: `comparison.json`, `adaptive/` and `baseline/` inside `--output-dir`.
-- Run outputs in this folder's `reports/` are git-ignored; runs used as evidence are copied into `evidence/`.
+- **Successful runs:** `research_state_<timestamp>.json` and `human_review_<timestamp>.csv` in `--reports-dir`.
+- **Literature report:** `agents/academic_research_agent/reports/literature_report_<timestamp>.txt`. This location ignores `--reports-dir`.
+- **Failed runs:** `failed_research_state_<timestamp>.json` and a matching `.txt` report in `--reports-dir`.
+- **Comparison runs:** `comparison.json`, plus `adaptive/` and `baseline/` subfolders, inside `--output-dir`.
+- Everything in `agents/academic_research_agent/reports/` is git-ignored, so keep `--reports-dir` and `--output-dir` inside it. Runs used as evidence are copied into `evidence/`.
 
-## 3. Provenance
+## 5. Provenance
 
-The architecture and setup are based on the group version of this agent; the original is kept at the Git tag `group-baseline`.
+The architecture and setup are based on the proposed design report (*Academic Research Assistant - System Design Proposal Report - Group B*) and the group version of this agent kept at the Git tag `group-baseline`.
 
 | Component | Source (group or individual) | What changed and why | Evidence |
 |---|---|---|---|
 | Planner initial prompt | | | |
 | Planner requery mode | | | |
-| OpenAlex retrieval | | | |
-| Screening | | | |
-| Count check | | | |
+| OpenAlex retrieval | Group | Unchanged | `group-baseline` tag |
+| Screening | Group | Unchanged | `group-baseline` tag |
+| Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
 | Controller | | | |
 | Requery logging | | | |
-| Post-loop assessment | | | |
+| Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | | | |
 | Call log and cost | | | |
 | Crossref DOI count | | | |
 | Version label | | | |
 | Report writer | | | |
 | Tests | | | |
+| Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
+| Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`; `evidence/remediation_log.md` |
 
-## 4. Acknowledgements
+## 6. Limitations
+NOTE: to be added.
+
+## 7. Future Work recommendation
+NOTE: to be added.
+
+## 8. Libraries and Tools 
+NOTE: to be expanded with references, tools
 
 - **OpenAI** `gpt-4o-mini`, used through the OpenAI Python SDK for input parsing, planning, screening, assessment and the baseline synthesis.
 - **OpenAlex** (https://openalex.org), the open scholarly database used for all literature searches.
-- **Python libraries** from `requirements.txt`: `openai`, `pydantic`, `python-dotenv`, `requests`, `openpyxl` (workbook evaluation scripts) and `scikit-learn`. TODO: no use of scikit-learn was found in `agent/` or `evaluation/`; confirm whether it is still needed. Tests use `pytest`.
-- **The group members** who built the original agent. TODO: add names if appropriate.
-- **Claude Code** (Anthropic) was used for development assistance: reading and checking the code, running the offline tests, and drafting documentation.
+- **Python libraries** from `requirements.txt`: `openai`, `pydantic`, `python-dotenv`, `requests`, `openpyxl`
+- **Claude Code** (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting intial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
 
-## 5. Limitations
+NOTE: `scikit-learn`- confirm whether it is still needed. Tests use `pytest`.
 
-TODO: to be written.
+## 9. References 
+
+NOTE: to be added
