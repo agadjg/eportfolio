@@ -159,7 +159,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Report writer | | | |
 | Tests | | | |
 | Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
-| Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`; `evidence/remediation_log.md` |
+| Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`, `8546091`; `evidence/remediation_log.md` |
 
 ## 6. Limitations
 NOTE: to be added.
