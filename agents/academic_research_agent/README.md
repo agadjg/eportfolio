@@ -150,6 +150,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Screening | Group | Unchanged | `group-baseline` tag |
 | Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
 | Controller | | | |
+| Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change | Commit `71ca455`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt` |
 | Requery logging | | | |
 | Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | | | |
