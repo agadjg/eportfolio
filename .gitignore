@@ -6,6 +6,7 @@ assets/.DS_Store
 .env.*
 !.env.example
 /reports/
+/agents/academic_research_agent/reports/
 .DS_Store
 *.tmp
 *.temp
