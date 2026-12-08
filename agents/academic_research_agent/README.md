@@ -188,3 +188,24 @@ Actual judge evaluations incur OpenAI API usage. Historical relevance and action
 ## Limitations
 
 The agent relies primarily on metadata and abstracts. Coverage is an operational indicator, not proof of comprehensive evidence. LLM judgements can be inaccurate, and execution limits can stop searches early. Reports require human verification; full synthesis and source verification remain outside the reporting scope.
+
+## Provenance
+
+The group agent is preserved at the Git tag `group-baseline`.
+
+| Component | Source (group or individual) | What changed and why | Evidence |
+|---|---|---|---|
+| Planner initial prompt | | | |
+| Planner requery mode | | | |
+| OpenAlex retrieval | | | |
+| Screening | | | |
+| Count check | | | |
+| Controller | | | |
+| Requery logging | | | |
+| Post-loop assessment | | | |
+| Stop status | | | |
+| Call log and cost | | | |
+| Crossref DOI count | | | |
+| Version label | | | |
+| Report writer | | | |
+| Tests | | | |
