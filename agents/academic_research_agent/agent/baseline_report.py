@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
-from agents.academic_research_agent.agent.fixed_search import work_id, normal_doi
+from agent.fixed_search import work_id, normal_doi
 
 
 class Claim(BaseModel):
