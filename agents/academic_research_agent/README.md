@@ -34,8 +34,7 @@ This list will be updated as each change is built and tested.
 - Python 3.11 or 3.12 (as recommended in `requirements.txt`). The commands below were checked with Python 3.12.10.
 - Dependencies: `python -m pip install -r requirements.txt`.
 - pytest is needed for the tests but is not listed in `requirements.txt`. Install it separately with `python -m pip install pytest`. The tests were checked with pytest 9.2.0.
-- An `OPENAI_API_KEY` for live runs. `OPENALEX_API_KEY` is optional. Keys are read from a `.env` file through python-dotenv, which searches upwards from the code, so a `.env` at the repository root is found. `.env` is listed in the root `.gitignore`; never commit it.
-- TODO: an `.env.example` file does not exist in the repository, although the group README referred to one. Add one or remove this note.
+- An `OPENAI_API_KEY` for live runs. `OPENALEX_API_KEY` is optional. Keys are read from a `.env` file through python-dotenv. Place `.env` in this folder, `agents/academic_research_agent/`: the lookup starts in `agent/` and moves up one folder at a time, so this is the first `.env` it finds. Create it by copying `.env.example`, which sits in the same folder, and fill in your own values. `.env` is listed in the root `.gitignore`; never commit it.
 
 ### Where to run from
 
@@ -47,6 +46,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip install pytest
+cp .env.example .env
 ```
 
 ### Tests (offline)
@@ -116,7 +116,7 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - Literature report: `reports/literature_report_<timestamp>.txt` in this folder. This location ignores `--reports-dir`.
 - Failed runs: `failed_research_state_<timestamp>.json` and a matching `.txt` report in `--reports-dir`.
 - Comparison runs: `comparison.json`, `adaptive/` and `baseline/` inside `--output-dir`.
-- TODO: this folder's `reports/` is not covered by the root `.gitignore` (which only ignores a top-level `/reports/`), so run outputs will show as untracked files. Decide whether to ignore it.
+- Run outputs in this folder's `reports/` are git-ignored; runs used as evidence are copied into `evidence/`.
 
 ## 3. Provenance
 
