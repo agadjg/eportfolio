@@ -29,7 +29,8 @@ class Publication(BaseModel):
 
 
 class RevisionRecord(BaseModel):
-    """One requery call: what the planner was told and what it returned."""
+    """One requery call. Pilot: requery swapped terminology without explaining the link to the
+    question, so each call records the gaps given, old and new queries, and the planner's reason."""
     iteration: int
     target_subquestion_ids: list[str] = Field(default_factory=list)
     gaps: dict[str, list[str]] = Field(default_factory=dict)
@@ -39,7 +40,8 @@ class RevisionRecord(BaseModel):
 
 
 class CallRecord(BaseModel):
-    """One API call. None means the value was not reported (never 0 for unknown)."""
+    """One API call. Pilot: the adaptive agent cost more than the baseline; per-call stage, model
+    and tokens show where. None means not reported, never 0 for unknown."""
     stage: str
     model: str | None = None
     input_tokens: int | None = None
@@ -47,7 +49,8 @@ class CallRecord(BaseModel):
 
 
 class DoiCheck(BaseModel):
-    """Crossref lookup counts for cited DOIs."""
+    """Added after tutor feedback: counts cited DOIs found in Crossref only. It is a reference
+    check, not a judgement of source validity or quality."""
     total_checked: int = 0
     found: int = 0
     not_found: int = 0
@@ -61,12 +64,17 @@ class ExecutionState(BaseModel):
     runtime_seconds: float = 0.0
     unresolved_subquestion_ids: list[str] = Field(default_factory=list)
 
-    # Usage split and cost, matching the keys read by baseline.estimate_cost.
+    # Pilot: adaptive gained coverage at a higher cost than the baseline. Input and output
+    # tokens are kept apart so cost uses the same method as baseline.estimate_cost.
     input_tokens: int = 0
     output_tokens: int = 0
+    # OpenAlex calls counted separately so retrieval cost compares like for like with the baseline.
     retrieval_calls: int = 0
+    # False if any call did not report usage, so cost shows as unknown rather than understated.
     usage_complete: bool = True
+    # One entry per API call, to show which stages drive the higher adaptive cost seen in the pilot.
     call_log: list[CallRecord] = Field(default_factory=list)
+    # Same method as the baseline's estimate_cost, so the pilot's cost gap compares directly.
     estimated_cost: dict[str, Any] | None = None
 
     status: Literal[
@@ -75,6 +83,8 @@ class ExecutionState(BaseModel):
         "evidence_sufficient",
         "coverage_met",
         "operational_limit_reached",
+        # Pilot: both runs ended with insufficient evidence, and operational_limit_reached did not
+        # say whether the iteration limit or the API/token budget stopped the run.
         "iteration_limit_reached",
         "budget_exhausted",
         "no_new_queries",
@@ -124,7 +134,10 @@ class ResearchState(BaseModel):
 
     mapping_assessed_ids: list[str] = Field(default_factory=list)
 
-    # Individual changes: planner prompt version, requery revisions, DOI check.
+    # Pilot: subquestions drifted from the research aim and the planner added assumptions and
+    # favoured positive outcomes; the label ties each run to the prompt wording that produced it.
     planner_prompt_version: str | None = None
+    # Pilot: requery swapped terminology without explaining the connection; one record per call.
     revision_log: list[RevisionRecord] = Field(default_factory=list)
+    # Tutor feedback: counts cited DOIs found in Crossref only; None means the check was not run.
     doi_check: DoiCheck | None = None
