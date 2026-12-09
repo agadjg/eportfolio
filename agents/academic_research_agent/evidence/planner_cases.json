@@ -1,0 +1,11 @@
+{
+  "description": "Planner-only inputs for the three evaluation questions in evidence/requests.md.",
+  "cases": [
+    {"name": "q1_games_creativity",
+     "request": {"original_rq": "How is digital game engagement associated with creative personality traits among teenagers?", "mode": "initial"}},
+    {"name": "q2_language_apps",
+     "request": {"original_rq": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?", "mode": "initial"}},
+    {"name": "q3_household_waste",
+     "request": {"original_rq": "How can households reduce food waste and single-use plastics without driving up grocery costs?", "mode": "initial"}}
+  ]
+}
