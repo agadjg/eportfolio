@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "attempted_cases": 1,
+    "accepted_cases": 0,
+    "acceptance_rate": 0.0,
+    "status_counts": {
+      "service_error": 1
+    },
+    "checks": {},
+    "duplicate_query_rate": null,
+    "queries_in_duplicate_rate": 0,
+    "interpretation": "Structural acceptance is not planning quality. Per-check rates cover only available checks; inspect schema rejections and service errors separately. Human scores remain unassigned.",
+    "selected_cases": 1,
+    "evaluation_complete": true
+  },
+  "outcomes": [
+    {
+      "status": "service_error",
+      "checks": {},
+      "error_type": "BadRequestError",
+      "case": "q1_games_creativity",
+      "mode": "initial",
+      "source": "active_planner_return",
+      "request": {
+        "original_rq": "How is digital game engagement associated with creative personality traits among teenagers?",
+        "mode": "initial",
+        "targets": [],
+        "existing_subquestions": [],
+        "queries_already_run": [],
+        "target_diagnostics": []
+      },
+      "review_focus": [],
+      "human_review": {
+        "reviewer": "",
+        "review_date": "",
+        "criteria": {
+          "rq_alignment": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Does the plan address the original question without adding unsupported assumptions?"
+          },
+          "subquestion_coverage": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Do the subquestions cover the important aspects at a useful level of detail?"
+          },
+          "subquestion_distinctness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are the subquestions complementary rather than redundant?"
+          },
+          "query_usefulness": {
+            "score": null,
+            "rationale": "",
+            "guidance": "Are queries focused, scholarly and appropriate for the intended subquestions?"
+          }
+        },
+        "scale": "1=poor; 2=weak; 3=adequate; 4=good; 5=strong. Unreviewed scores remain null."
+      }
+    }
+  ]
+}
