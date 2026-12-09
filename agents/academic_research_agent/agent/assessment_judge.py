@@ -6,6 +6,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from agent.api_usage import APIUsageTracker
+from agent.model_setting import model_name
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
 
@@ -102,7 +103,7 @@ def evaluate_assessment(
     if tracker is not None:
         tracker.check_budget()
     response = client.responses.parse(
-        model="gpt-4o-mini",
+        model=model_name(),
         input=[
             {"role": "system", "content": ADAPTIVE_ASSESSMENT_INSTRUCTIONS},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},

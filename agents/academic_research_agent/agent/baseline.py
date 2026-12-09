@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
+from agent.model_setting import model_name
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
@@ -33,7 +34,7 @@ def implementation_version():
 
 class BaselineConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
-    model: str = "gpt-4o-mini"
+    model: str = Field(default_factory=model_name)
     max_queries: int = Field(default=4, ge=1, le=20)
     max_results_per_query: int = Field(default=20, ge=1, le=100)
     max_selected: int = Field(default=8, ge=1, le=8)
@@ -196,7 +197,7 @@ def main(argv=None):
     parser.add_argument("--question", required=True)
     parser.add_argument("--query", action="append", help="Repeat for an ordered, predefined query set; default: question")
     parser.add_argument("--output-dir", required=True, help="New directory for this run")
-    parser.add_argument("--model", default="gpt-4o-mini")
+    parser.add_argument("--model", default=model_name())
     for name in ("max_queries", "max_results_per_query", "max_selected", "max_api_calls", "max_tokens", "max_output_tokens", "min_citations", "year_from", "year_to"):
         parser.add_argument("--" + name.replace("_", "-"), type=int, default=BaselineConfig.model_fields[name].default)
     for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):

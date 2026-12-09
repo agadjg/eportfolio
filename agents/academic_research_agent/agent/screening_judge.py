@@ -11,6 +11,7 @@ from openai import OpenAI
 from pydantic import BaseModel, create_model
 
 from agent.api_usage import APIUsageTracker
+from agent.model_setting import model_name
 
 load_dotenv()
 client = OpenAI()
@@ -150,7 +151,7 @@ def evaluate_screening_batch(
         tracker.check_budget()
 
     response = client.responses.parse(
-        model="gpt-4o-mini",
+        model=model_name(),
         input=[
             {"role": "system", "content": SCREENING_INSTRUCTIONS},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},

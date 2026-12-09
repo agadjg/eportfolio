@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 from math import isclose
 
 from agent.api_usage import APIUsageTracker
+from agent.model_setting import model_name
 
 load_dotenv()
 client = OpenAI()
@@ -269,7 +270,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
     if tracker is not None:
         tracker.check_budget()
     response = client.responses.parse(
-        model="gpt-4o-mini",
+        model=model_name(),
         input=[
             {"role": "system", "content": PLANNER_SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(request.model_dump(), ensure_ascii=False)},

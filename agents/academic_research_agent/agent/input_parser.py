@@ -7,6 +7,8 @@ from typing import Optional
 from openai import OpenAI
 from pydantic import BaseModel, Field, model_validator
 
+from agent.model_setting import model_name
+
 
 class ResearchInput(BaseModel):
     research_question: str = Field(
@@ -74,7 +76,7 @@ Rules:
 
 def parse_research_input(
     user_request: str,
-    model: str = "gpt-4o-mini"
+    model: str | None = None
 ) -> ResearchInput:
     """Convert a natural-language research request into structured input."""
 
@@ -84,7 +86,7 @@ def parse_research_input(
     client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
     response = client.beta.chat.completions.parse(
-        model=model,
+        model=model or model_name(),
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {
