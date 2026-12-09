@@ -78,7 +78,7 @@ Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_tes
 
 ### 4.4. Adaptive Agent
 
-Each run makes paid OpenAI API calls and queries OpenAlex.
+Each run makes paid OpenAI API calls and queries OpenAlex. gpt-4o-mini (snapshot gpt-4o-mini-2024-07-18) costs $0.15 per 1M input tokens, $0.60 per 1M output tokens (OpenAI, n.d.b). OpenAlex is free.
 
 ```bash
 python -m agent.main
@@ -161,7 +161,8 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`, `8546091`; `evidence/remediation_log.md` |
 
 ## 6. Limitations
-NOTE: to be added.
+
+- Model changes: OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a). The agent uses it by default, and the optional `OPENAI_MODEL` setting selects another model. A smoke test with gpt-6-luna failed because the agent sends temperature 0 on every model call, which that model does not support (`evidence/smoke_test_gpt6luna/`). Switching to such a model therefore needs code changes, not only the setting. Results from a different model are not directly comparable with the runs reported here.
 
 ## 7. Future Work recommendation
 NOTE: to be added.
@@ -177,5 +178,9 @@ NOTE: to be expanded with references, tools
 NOTE: `scikit-learn`- confirm whether it is still needed. Tests use `pytest`.
 
 ## 9. References 
+NOTE: to be expanded with references
 
-NOTE: to be added
+OpenAI (n.d.a) 'Deprecations'. Available at: https://developers.openai.com/api/docs/deprecations (Accessed: 9 December 2026).
+
+OpenAI (n.d.b) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
+
