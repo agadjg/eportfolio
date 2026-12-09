@@ -1,0 +1,194 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Mobile-assisted language learning (MALL) apps, including Duolingo, can help learners achieve basic and intermediate language skills, particularly through features like offline functions and gamification.",
+      "citation_ids": [
+        "W4398775903"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "The Duolingo app has been shown to improve speaking proficiency in language learners, particularly through its game-based methodology and integration of technological advancements.",
+      "citation_ids": [
+        "W4393118245"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Gamification in language learning apps like Duolingo can enhance user engagement but may also lead to gamification misuse, which distracts users from actual learning.",
+      "citation_ids": [
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Duolingo promotes learner autonomy and motivation, but its effectiveness is enhanced when combined with real-life interactions and other learning strategies.",
+      "citation_ids": [
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "claims",
+      "text": "Using Duolingo-supported instruction significantly improves English language achievement compared to traditional textbook methods in primary education settings.",
+      "citation_ids": [
+        "W7225415795"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "There is limited research on the long-term effectiveness of language learning apps like Duolingo in diverse educational contexts and among different learner demographics.",
+      "citation_ids": [
+        "W7154048132"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The phenomenon of gamification misuse in language learning apps requires further exploration to understand its impact on learning outcomes and user experience.",
+      "citation_ids": [
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The studies primarily focus on specific language outcomes and may not generalize across all language learning contexts or learner types.",
+      "citation_ids": [
+        "W2611876498"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "The effectiveness of Duolingo may vary significantly based on individual learner attributes, which were not comprehensively addressed in the studies reviewed.",
+      "citation_ids": [
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "recommendations",
+      "text": "Future research should explore the long-term impacts of language learning apps on diverse learner populations and educational contexts to better understand their effectiveness.",
+      "citation_ids": [
+        "W7154048132"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "recommendations",
+      "text": "Investigating strategies to mitigate gamification misuse in language learning apps could enhance their educational value and user experience.",
+      "citation_ids": [
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "assessment",
+      "text": "The collected evidence suggests that the use of language learning apps like Duolingo is associated with positive language learning outcomes, particularly in terms of engagement, proficiency, and learner autonomy. However, the presence of gamification misuse and the need for complementary learning strategies indicate that while the evidence is supportive, it is not exhaustive and highlights areas for further investigation.",
+      "citation_ids": [
+        "W7154048132",
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4398775903",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7154048132",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4224330647",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4393118245",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2611876498",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2514897959",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4415829824",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7225415795",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "6154c3d19450cedf048746b5159e079ff7102a22dbb47d8ab8cfe8d5b8662431"
+}

@@ -1,0 +1,191 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Teenagers with higher levels of extraversion and openness to experience are more likely to engage in video games, particularly in eSports contexts.",
+      "citation_ids": [
+        "W3047293568",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Conscientiousness and agreeableness are positively correlated with roles such as 'Defender' in bullying situations, suggesting that these traits may influence social interactions in digital environments.",
+      "citation_ids": [
+        "W4388553721"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Neuroticism is positively correlated with video game addiction, indicating that teenagers with higher neuroticism may be more susceptible to excessive gaming.",
+      "citation_ids": [
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "The representation of disabilities, such as ADHD, in games can influence teenagers' engagement and their social experiences, highlighting the importance of inclusive game design.",
+      "citation_ids": [
+        "W4401543756"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "There is limited research directly linking digital game engagement with specific creative personality traits among teenagers.",
+      "citation_ids": [
+        "W4417033415",
+        "W4417029459"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The impact of different game genres on the relationship between personality traits and gaming behavior remains underexplored.",
+      "citation_ids": [
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "limitations",
+      "text": "The studies primarily focus on personality traits related to gaming addiction and social roles, lacking a direct examination of creative personality traits in relation to game engagement.",
+      "citation_ids": [
+        "W4388553721",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The sample sizes in some studies are small, which may limit the generalizability of the findings regarding personality traits and gaming behavior.",
+      "citation_ids": [
+        "W4388456645"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "recommendations",
+      "text": "Future research should specifically investigate the relationship between creative personality traits and digital game engagement among teenagers.",
+      "citation_ids": [
+        "W4417033415"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "recommendations",
+      "text": "Studies should explore the influence of various game genres on the engagement of teenagers with different personality traits, particularly in relation to creativity.",
+      "citation_ids": [
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "assessment",
+      "text": "The current literature provides some insights into the relationship between personality traits and gaming behavior, but lacks a direct focus on creative personality traits and their association with digital game engagement among teenagers. More targeted research is needed to draw qualified conclusions.",
+      "citation_ids": [
+        "W3047293568",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4388553721",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4417033415",
+      "missing_fields": [
+        "authors"
+      ],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "incomplete"
+    },
+    {
+      "publication_id": "W4417029459",
+      "missing_fields": [
+        "authors"
+      ],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "incomplete"
+    },
+    {
+      "publication_id": "W3047293568",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404542529",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4401543756",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4389050369",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4388456645",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "9939d9087bf71f00e532819169f3d94c3b4d6d201597b0dbd272602e90f546bc"
+}

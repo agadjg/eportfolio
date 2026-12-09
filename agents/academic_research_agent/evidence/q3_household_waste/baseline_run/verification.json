@@ -1,0 +1,197 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Households can reduce food waste by increasing awareness and changing perceptions about food waste, particularly among young adults, who often exhibit a lack of concern and understanding regarding food waste practices.",
+      "citation_ids": [
+        "W2418300836"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Implementing digital platforms for education and awareness can effectively influence consumer behavior towards reducing single-use plastics and food waste by promoting sustainable alternatives and practices.",
+      "citation_ids": [
+        "W4404387285"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Policies that combine market-based instruments and bans on single-use plastics can effectively reduce plastic waste generation, provided that environmentally preferable substitutes are available and enforcement is strong.",
+      "citation_ids": [
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "Households that engage with composting programs, such as using kitchen caddies, can develop strategies to manage food waste more effectively, although these strategies may not lead to significant changes in overall consumption and waste practices.",
+      "citation_ids": [
+        "W2968693728"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "claims",
+      "text": "Financial concerns significantly influence household food waste behavior, indicating that economic factors play a crucial role in waste reduction strategies.",
+      "citation_ids": [
+        "W7208180134"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "There is limited understanding of how specific interventions, such as digital engagement strategies, can be tailored to different demographics to maximize their effectiveness in reducing food waste and single-use plastics.",
+      "citation_ids": [
+        "W4404387285"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The effectiveness of composting programs in changing long-term consumer behavior towards food waste management remains underexplored, particularly in diverse household contexts.",
+      "citation_ids": [
+        "W2968693728"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The studies primarily focus on specific demographics or regions (e.g., young adults in Norway, households in Nova Scotia), which may limit the generalizability of findings to broader populations.",
+      "citation_ids": [
+        "W2418300836",
+        "W7208180134"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "Some publications do not provide empirical data or detailed methodologies, which may hinder the ability to assess the robustness of their conclusions.",
+      "citation_ids": [
+        "W4390851927",
+        "W2968693728"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "recommendations",
+      "text": "Future research should explore the effectiveness of tailored digital engagement strategies across different demographics to enhance consumer behavior towards sustainability.",
+      "citation_ids": [
+        "W4404387285"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "recommendations",
+      "text": "Investigate the long-term impacts of composting programs on household consumption and waste practices to better understand their role in sustainable waste management.",
+      "citation_ids": [
+        "W2968693728"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "assessment",
+      "text": "The sample provides insights into various strategies for reducing food waste and single-use plastics, but the limitations and gaps indicate that further research is needed to establish comprehensive solutions that do not increase grocery costs.",
+      "citation_ids": [
+        "W2418300836",
+        "W4404387285",
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W3131819715",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2418300836",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4366085747",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404387285",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4390851927",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3205242131",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2968693728",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7208180134",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "71f09c9c1f178024edf52e3c5754c78d00b0ec0d087b20b234465210dcea699c"
+}

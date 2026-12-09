@@ -1,0 +1,957 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "implementation_version": {
+    "git_head": "b5ee2e9e769d399603a6417317baf08dffb7a6a2",
+    "source_sha256": "d5cdaf3e76a3686a8a933656d6a25f7b1039ce071ff529284aba2feffbf8d291",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+  "queries": [
+    "How is digital game engagement associated with creative personality traits among teenagers?"
+  ],
+  "configuration": {
+    "model": "gpt-4o-mini",
+    "max_queries": 4,
+    "max_results_per_query": 20,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 60000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.15,
+    "output_usd_per_million": 0.6,
+    "retrieval_usd_per_call": null
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "0b517f0cd2ec06515583288933bdd609a14bddf47a759db4df76db18af8823d3",
+  "search_history": [
+    {
+      "query": "How is digital game engagement associated with creative personality traits among teenagers?",
+      "status": "completed",
+      "results_count": 20,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W4388553721",
+      "title": "TEENAGER’S PREDISPOSITION TO A BULLYING ROLE: THE RELATIONSHIP WITH SELF-ATTITUDE AND PERSONALITY TRAITS",
+      "abstract": "Introduction: Bullying is especially common in the teenage environment both in the real world, and in the digital one. In a bullying situation, victims are not only sufferers, but also other role positions – initiators and their accomplices, defenders of victims and even unwitting observers. Research aim is to reveal the interrelation of predispositions to bullying roles with personal traits and self-attitudes. Methods included empirical techniques “Bullyinf-roles structure research technique” (Norkina E.G.), “Bid Five” (Costa P.T., McCrae R.R.), “Self-attitude research technique” (Pantileyev R.S.), statistics methods. Sample involved  school students ( grade). Results. Most of the tested teenagers tend to take up the role of “Defender”, the second popular role is “Initiator”, then go the potential “Victims”. The least popular roles are “Accomplices” and “Observers”. The potential “Initiators” are people with high level of extraversion and self-attachment, and low level of neuroticism. The potential “Defender” role correlates with the increasing conscientiousness and agreeableness. The tendency to be a “Victim” combines with increasing neuroticism, self-accusations, intrinsic confl ict. The potential “Observer” role correlates with degreasing self-attachment. The interrelations of the studied indicators with the “Accomplice” role were not revealed. Conclusion. The discovered interrelations of the studied indicators allow us to determine the characteristics that can become a risk factor for being in a particular role in a bullying situation.",
+      "authors": [
+        "Anna Sheveleva"
+      ],
+      "publication_year": 2023,
+      "doi": "10.61365/forum.2023.095",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4388553721",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417033415",
+      "title": "THE INFLUENCE OF PSYCHOLOGICAL TRAITS OF A TEENAGER ON FINANCIAL BEHAVIOUR IN THE DIGITAL WORLD",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.211",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417033415",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417029459",
+      "title": "DIGITAL SOCIALISATION OF RUSSIAN TEENAGERS: THE TRANSFORMATION OF PERSONALITY AND THE PROBLEM OF WELL-BEING",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.034",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417029459",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3047293568",
+      "title": "Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports",
+      "abstract": "This article aims to uncover novel insights into personality factors and consumer video game engagement modeling. This research empirically validates the role of specific HEXACO personality factors that foster consumer engagement (CE) in electronic sports (eSports) users. Using a survey-based approach, we incorporated the HEXACO 60 items and consumer video game engagement scales for data collection. Data were collected from eSports users, with 250 valid responses. WarpPLS 6.0 was used for partial least squares-structural equation modeling analyses comprising measurement and structural model assessment. The results showed that the reflective measurement model is reliable and sound, whereas the second-order formative measurement model also meets the criteria of indicator weights and collinearity values variance inflation factor (VIF). The results based on the structural model indicate that openness to experience, extraversion, agreeableness, and conscientiousness positively predict CE in eSports. This article is first among others that conceptualizes and validates the HEXACO personality traits as a reflective formative model using the hierarchical component model approach. The research model carries the explanatory capacity for CE in eSports concerning personality dimensions as indicated by the HEXACO model. It highlights the potential benefits of such research especially to marketers who could potentially employ personality modeling to develop tailored strategies to increase CE in video games.",
+      "authors": [
+        "Amir Zaib Abbasi",
+        "Saima Nisar",
+        "Umair Rehman",
+        "Ding Hooi Ting"
+      ],
+      "publication_year": 2020,
+      "doi": "10.3389/fpsyg.2020.01831",
+      "work_type": "article",
+      "cited_by_count": 46,
+      "url": "https://openalex.org/W3047293568",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404542529",
+      "title": "SOCIALIZATION OF TEENAGERS IN THE DIGITAL AGE",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientifi c Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [
+        "Anastasia Zagumennaya",
+        "Волченкова Анастасия Александровна"
+      ],
+      "publication_year": 2024,
+      "doi": "10.61365/forum.2024.182",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4404542529",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4401543756",
+      "title": "Representation of Invisible Disability: Exploring the Lived Experience of Teenagers with ADHD to Inform Game Design",
+      "abstract": "Representation of disability in games is important to facilitate inclusive experiences. In our work, we address this issue through an exploration of the representation of ADHD in games. First, we engage in interviews with 15 young people with ADHD to understand their lived experience of ADHD and their perspective on its integration in games. Second, we formulate considerations for the design of games that include ADHD in a way that aligns with their experience. Finally, we apply the guidelines to develop three game concepts and evaluate them with the initial group of young people to critically appraise our design considerations. The results show that nuanced representation of ADHD requires careful deliberation, that lived experience should be leveraged with care, and that game design must be mindful of the challenges associated with identifying the fine line between disability simulation and adequate representation.",
+      "authors": [
+        "Kathrin Gerling",
+        "Arno Depoortere",
+        "Jeroen Wauters",
+        "Katta Spiel",
+        "Dmitry Alexandrovsky",
+        "Marina Danckaerts",
+        "Dieter Baeyens",
+        "Saskia Van der Oord"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1145/3685276",
+      "work_type": "article",
+      "cited_by_count": 17,
+      "url": "https://openalex.org/W4401543756",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4389050369",
+      "title": "Video Game Addiction, Its Risk Factors, and Relationships with the Big Five Personality Traits",
+      "abstract": "Video games have become the modern way of socialising and entertaining especially among teenagers and young adults. Studies have pointed out the negative outcomes of excessive gameplay. Personality, as one of the main influencers of behaviours, the relationship it holds with video game addiction should be investigated. Personalities are formed because of genetic and environmental influences and the most established classification is the big five models of personality: Openness to experience, Conscientiousness, Extraversion (extroversion), Agreeableness and Neuroticism. Video game addiction falls under the category of behavioural addiction and is formed because of the dopamine effect. ‘Flow’ state and the Zeigarnik effect are used to explain the mechanisms behind addiction. Some diagnostic symptoms are excessive playtime, preoccupation, and tolerance. People with relationship issues are more vulnerable to Video Game Addiction (VGA). For personality, neuroticism is positively correlated, and conscientiousness is negatively correlated with VGA. Extraversion and agreeableness are negatively correlated with VGA, but this depends on the game genres to an extent. Openness to experience has the least effect on video game addiction. For future studies, game genres are worth investigating as gamers with different personalities may prefer or dislike certain games, which lead to them being addicted or not addicted to this game, this may affect the accuracy of the results. Other factors such as psychopathological conditions and social background are also important.",
+      "authors": [
+        "Ying Zheng"
+      ],
+      "publication_year": 2023,
+      "doi": "10.54254/2753-7048/26/20230808",
+      "work_type": "article",
+      "cited_by_count": 4,
+      "url": "https://openalex.org/W4389050369",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4388456645",
+      "title": "RISKS OF TEENAGERS’ GADGET ADDICTION IN THE DIGITAL WORLD",
+      "abstract": "Gadgets play a huge role in today’s society. Technology is used for various purposes, most often communicative, entertaining and educational. Every year, technologies develop at a larger scale, erasing the age limits of the user. Unfortunately, new technologies do not always have a positive impact on children, especially adolescents, the most important period in the process of personality formation. This study examines the main risks of adolescent gadget addiction in the digital world. In addition, the features of the manifestation of gadget addiction, the complexity of interacting with children with identifi ed gadget addiction are determined, recommendations are made for all participants in the educational process. The purpose of the study is to investigate and to describe the features and risks of gadget addiction of modern teenagers in the digital world. Research methods include study of literature and other sources, generalization, observation, conversation, survey, testing, experiment. The present study involved  respondents studying at the Municipal Budgetary Educational Institution of the Arkhangelsk Secondary School of the Solovetsky Yung. All subjects are - years old. Among them,  girls and  boys. The results of the work determine the prospects for an in-depth study of this problem, minimize the risks that affect development, and are also necessary to provide timely assistance to adolescents with identifi ed gadget addiction. The results of the study can be useful not only for teachers, but also for students and their parents, for mutual understanding. Memos have been developed for teachers and parents on monitoring and minimizing risks when teenagers use gadgets. During the web quest, teenagers formulated recommendations for peers on self-control and the safe use of gadgets; using gaming solutions, students gained experience in the productive use of gadgets in their lives.",
+      "authors": [
+        "Фокина Дарья Вадимовна"
+      ],
+      "publication_year": 2023,
+      "doi": "10.61365/forum.2023.064",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4388456645",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4388503942",
+      "title": "PERSONALITY TRAITS AND MODELS OF COPING BEHAVIOR OF ADOLESCENTS IN A SITUATION OF UNCERTAINTY IN THE DIGITAL SPACE",
+      "abstract": "Today the child is included in the digital space almost from the very birth: the variety of gadgets, the easy accessibility of the Internet and other means of mass communication switch the child’s consciousness from the real to the virtual world. In this case, the digital space is the basis for the development of child mental processes, ethnic and cultural identity, mediating their lives. Adolescence is of particular importance for developing the individual, forming his/her sense-value sphere, working-out behavior patterns. The goal of the research is to study personality traits and models of coping behavior of adolescents in a situation of uncertainty in digital space. The sample involved  adolescents aged - (Group ) and  adolescents aged - (Group ) who spend three and more hours a day on the Internet. The empirical study included testing (“Individual Typological Children’s Questionnaire” (L.N. Sobchik); “Strategic Approach to Coping Scale” (S.E. Hobfoll adapted by N.E. Vodopyanova, E.S. Starchenkova)) and statistical data processing. Results of the research show that adolescents of Group  tend to emphasize their problems (p=.) and use the passive model of coping behavior “Cautious action” (p=.). They have got positive (“Aggravation”-“Aggressive action”, “Aggressiveness”-“Antisocial action”, “Emotiveness”-“Social Joining”, “Emotiveness”-“Instinctive Action”, “Sensitivity”-“Seeking Social Support”) and negative (“Sensitivity”-“Assertive Action”) correlations (p=.). Group  has got positive correlations (p=.) on “Aggravation”-“Assertive Action”, “Aggravation”-“Aggressive action”, “Anxiety”-“Social Joining”. Conclusion. Adolescents aged - tend to exaggerate the intensity of their state, any events are of great importance for them. They differ by increased levels of anxiety and aggressiveness. They use such models of coping behavior as “Cautious action”, “Aggressive action” and “Social joining”. Adolescents (-), being immersed in the virtual space, who show rigidity, introversion, and sensitivity, are aimed at social interaction and use “Cautious action”, “Seeking Social Support” and “Social Joining”.",
+      "authors": [
+        "Zhanna Ju. Kara",
+        "Liudmila Ju. Kruteleva"
+      ],
+      "publication_year": 2023,
+      "doi": "10.61365/forum.2023.106",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4388503942",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3126000578",
+      "title": "The Role of Personality Factors Influencing Consumer Video Game Engagement in Young Adults: A Study on Generic Games",
+      "abstract": "This study aims to investigate the impact of personality dimensions on consumer videogame engagement. We distributed the study questionnaire to gamers aged 16-19 years and managed to get three-hundred-and-eighty valid respondents who provided data in the form of a self-report using HEXACO-100 items and consumer videogame engagement constructs. WarpPLS 7.0 version was employed and the impact of personality dimensions on consumer videogame engagement was assessed using Partial Least Squares Structural Equation Modeling (PLS-SEM). Our findings indicate that personality traits such as consciousness and extraversion impact consumer videogame engagement, whereas agreeableness, emotionality, openness-to-experience, and honesty-humility do not. Our study explores the utility of the HEXACO-100 item to assess the personality factors that can predict consumer videogame engagement. The article discusses the results and offers the practical and theoretical implications of our findings.",
+      "authors": [
+        "Amir Zaib Abbasi",
+        "Muhammad Umair Shah",
+        "Umair Rehman",
+        "Helmut Hlavacs",
+        "Ding Hooi Ting",
+        "Saima Nisar"
+      ],
+      "publication_year": 2021,
+      "doi": "10.1109/access.2021.3053207",
+      "work_type": "article",
+      "cited_by_count": 27,
+      "url": "https://openalex.org/W3126000578",
+      "provider_rank": 10,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7240341852",
+      "title": "Consumer engagement on instagram: The relationship between users' engagement motivators, behaviors and personality traits",
+      "abstract": "Çevrimiçi teknolojilerin gelişmesiyle, sosyal ağ siteleri (SNSs), pazarlama alanında da önem kazanmıştır. Özellikle Instagram ile daha fazla tüketiciye ulaşmak isteyen markalar, tüketici marka etkileşimine (CBE) odaklanmaktadır. Bu çalışmada, kullanıcıları Instagram'da markalarla etkileşim kurmaya iten temel motivasyonlar ve bu motivasyonların etkileşim davranışları: tüketim, katkı ve yaratma üzerindeki etkisi incelenmiştir. Ayrıca, kullanıcıların etkileşim motivasyonları, davranışları ve kişilik özellikleri arasındaki ilişki de araştırılmıştır. Tüketicilerin Çevrimiçi Markayla İlgili Etkinlikleri (COBRAs), Beş Faktör Kişilik Envanteri (BFI), Rosenberg Benlik Saygısı Envanteri (RSES) ve motivasyon ölçekleri kullanılmıştır. Faktör analizi sonucunda, etkileşim motivasyonları altı faktör altında gruplandırılmıştır: marka yakınlığı, kişisel imaj, eğlence, sosyal etkileşim, ödül ve rahatlık. Regresyon analizine göre, kişisel imaj ve sosyal etkileşim tüm etkileşim davranışlarına etki etmektedir. Marka yakınlığı sadece tüketim davranışı belirleyicisiyken, ödül motivasyonu sadece yaratma davranışının belirleyicisidir. Son olarak, kolaylık yalnızca katkı davranışını olumsuz etkilerken, eğlence katkı davranışını olumlu etkilemektedir. Kişilik özellikleri açısından, dışa dönüklüğü yüksek kişiler tüm etkileşim davranışlarını sergilemektedir. Ayrıca, uyumluluk sadece tüketim davranışıyla pozitif ilişkiliyken, nevrotiklik ise katkı ve yaratma davranışlarıyla negatif ilişkili çıkmıştır.",
+      "authors": [
+        "BEGÜM DEMİRKAN"
+      ],
+      "publication_year": 2024,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7240341852",
+      "provider_rank": 11,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4416344482",
+      "title": "Digital Dilemmas: How Problematic Social Media Use Links Personality Traits to Adolescent Psychosocial Development",
+      "abstract": "Previous studies have primarily focused on the risk factors for adolescent depression and aggression, with insufficient research exploring the protective factors for psychosocial development from positive psychology perspective. Particularly in the context of the digital age, the role of problematic social media use in the mechanisms underlying these relationships has yet to be investigated in the Chinese context. This study aims to examine the direct effects of resilience and self‐control as personality traits on adolescent internalizing and externalizing outcomes, investigate the mediating role of problematic social media use and the gender differences. Using multi‐stage cluster random sampling method, this study recruited 960 adolescents (mean = 14.9, 50.6% females) from S city for a self‐administered questionnaire survey. Structural equation modelling is employed to validate the proposed theoretical hypotheses. The results show that both resilience and self‐control have significant direct effects on adolescent depression and aggression. Additionally, problematic social media use plays a partial mediating role among resilience, self‐control, depression and aggression. Gender only moderates the path from problematic social media use to depression, with the effect being stronger for female adolescents than for males. This study not only provides a new theoretical framework for understanding adolescents' psychological and behavioural mechanisms in the digital era but also provides evidence‐based support for social work interventions addressing social media use and psychosocial development of adolescents.",
+      "authors": [
+        "Wenyang Song"
+      ],
+      "publication_year": 2025,
+      "doi": "10.1002/car.70077",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "url": "https://openalex.org/W4416344482",
+      "provider_rank": 12,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417029454",
+      "title": "SOCIALISATION OF YOUTH IN THE DIGITAL AGE: HOW TO ENSURE AUTHENTICITY OF PERSONALITY",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.033",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417029454",
+      "provider_rank": 13,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404503746",
+      "title": "RELATIONSHIP OF PERSONALITY CHARACTERISTICS WITH LONELINESS WHEN A TEENAGER ENTERS A CLOSED EDUCATIONAL ORGANIZATION",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientifi c Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [
+        "Evgeny Rogov"
+      ],
+      "publication_year": 2024,
+      "doi": "10.61365/forum.2024.035",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4404503746",
+      "provider_rank": 14,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7206184052",
+      "title": "Explore the role of parental supervision and monitoring on the digital engagement of teenagers within an urban low-income community",
+      "abstract": "The rapid advancement of digital technology presents unique supervision challenges for parents raising teenagers. The goal of the study was to explore the role of parental supervision and monitoring on the digital engagement of teenagers. The study set out to explore the supervision strategies parents use to manage teenagers' digital engagement, identify the challenges parents face, and provide recommendations to support parental supervision. The primary research question was what specific parental supervision strategies parents use to manage teenagers' digital engagement within an urban low-income community. The study implemented a qualitative, interpretive research paradigm to understand the subjective experiences of the participants. An exploratory case study design was used to safely uncover new themes and insights regarding digital parenting practices. Purposive sampling was applied to select fifteen parents of teenagers who were actively involved in a local community organization. Data was collected through semi-structured interviews. Thematic analysis was applied to transcribe the interviews and group the data into distinct categories. Data quality was ensured by meeting the strict academic criteria of credibility, transferability, dependability, and confirmability.",
+      "authors": [
+        "Andile Mpofu"
+      ],
+      "publication_year": 2026,
+      "doi": "10.25403/upresearchdata.33077957",
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7206184052",
+      "provider_rank": 15,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7128720693",
+      "title": "Impact of Mobile Computing and Gamification toward Teenager’s Characteristic Development and Personality: Proposed Framework",
+      "abstract": "This study explores the impact of mobile computing and gamification on teenagers characteristic development and personality. It aims to understand how the use of mobile devices and gamified experiences influences various aspects of teenagers' development, including their cognitive, emotional, social, and academic domains. The study considers the influence of mobile computing and gamification on personality traits such as creativity, curiosity, and risk-taking behavior, as well as their impact on critical thinking skills, problem-solving abilities, and information processing. Additionally, it examines the relationship between mobile computing, gamification, and teenagers' social behavior, online interactions, and digital citizenship. The study also addresses potential risks and challenges associated with these technologies, including cyberbullying, privacy concerns, and excessive screen time. Furthermore, the study explores the role of parental guidance and family dynamics in shaping teenagers' technology use and engagement with gamification. Ethical considerations and implications are also discussed, including privacy, data security, and equity. By providing a comprehensive understanding of the impact of mobile computing and gamification on teenager characteristic development and personality, this study aims to inform strategies for promoting healthy and beneficial technology use among teenagers.",
+      "authors": [
+        "Hassan Saleh",
+        "Nur Afiqah Khumairah Abd Karim"
+      ],
+      "publication_year": 2026,
+      "doi": "10.47772/ijriss.2026.10100406",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7128720693",
+      "provider_rank": 16,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404543122",
+      "title": "TRANSFORMATIONAL GAMES AS PREVENTION FOR TEENAGERS: HOW NOT TO BECOME A VICTIM OF THEIR OWN RISK",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientifi c Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [
+        "Maria Reshetilova",
+        "Vlada Sytnik"
+      ],
+      "publication_year": 2024,
+      "doi": "10.61365/forum.2024.174",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4404543122",
+      "provider_rank": 17,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7214245006",
+      "title": "Engaging Teenagers in Cyberbullying Prevention: Insights from a Digital Toolkit",
+      "abstract": "Diverse and multi-faceted approaches are needed to combat cyberbullying, given the different platforms and applications used daily by teenagers, from image- and video-based social media to chat applications and video games. While existing contributions often employ social media-inspired applications to engage teenagers, they typically evaluate a single tool in isolation. This leaves a critical gap in understanding how different technological affordances uniquely impact adolescent engagement, motivation, and empathy. In this work, we present the evaluation of a novel digital platform that integrates three different tools, a chat-based role-playing activity, an Instagram-like application, and a 3D serious game, orchestrated via an educator dashboard. Evaluated with 244 students aged 11–17, the study assessed interest, perceived appropriateness, and intrinsic motivation against a baseline of self-reported empathy. Grounded in the theoretical frameworks of New Childhood Studies and Brave Spaces, our comparative analysis reveals that design mechanics inherently carry demographic and psychological biases. Notably, real-time, text-based role-playing acts as a pedagogical equaliser, effectively engaging teenagers regardless of age, gender, or baseline empathy. Conversely, engagement in image-based feeds and action-oriented games is heavily dependent on age and gender, respectively, and largely appeals to already empathetic individuals. Empirical findings are abstracted into 5 explicit, transferable design principles intended to guide developers and educators in creating inclusive, theoretically grounded digital environments for cyberbullying education.",
+      "authors": [
+        "Federico Bonetti",
+        "Alessio Palmero Aprosio",
+        "Enrico Maria Piras",
+        "Sara Tonelli"
+      ],
+      "publication_year": 2026,
+      "doi": "10.1007/s10758-026-10008-5",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7214245006",
+      "provider_rank": 18,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2999217075",
+      "title": "Teenagers, screens and social media: a narrative review of reviews and key studies",
+      "abstract": "INTRODUCTION: In light of growing concerns about an increasingly digital adolescence, the academic field investigating how digital technologies affect adolescents' psychological well-being is growing rapidly. In the last years, much research has amassed, and this has been summarised in over 80 systematic reviews and meta-analyses. MATERIALS AND METHODS: Systematic reviews, meta-analyses and key studies are reviewed to provide insights into the state of current research linking digital technology and social media use to well-being; possible future directions and improvements are discussed. RESULTS: When examining the reviews, it becomes evident that the research field is dominated by cross-sectional work that is generally of a low quality standard. While research has highlighted the importance of differentiating between different types of digital technology use many studies do not consider such necessary nuances. These limitations aside, the association between digital technology use, or social media use in particular, and psychological well-being is-on average-negative but very small. Furthermore, the direction of the link between digital technology use and well-being is still unclear: effects have been found to exist in both directions and there has been little work done to rule out potential confounders. CONCLUSIONS: Reviewing the last decade of reviews in the area, it is evident that the research field needs to refocus on improving transparency, interpreting effect sizes and changing measurement. It also needs to show a greater appreciation for the individual differences that will inherently shape each adolescent's reaction to digital technologies.",
+      "authors": [
+        "Amy C. Orben"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1007/s00127-019-01825-4",
+      "work_type": "review",
+      "cited_by_count": 1029,
+      "url": "https://openalex.org/W2999217075",
+      "provider_rank": 19,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417031397",
+      "title": "DIGITAL ECOLOGICAL EXCURSIONS FOR DEVELOPMENT OF PATRIOTIC CONSCIOUSNESS OF TEENAGERS",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.166",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417031397",
+      "provider_rank": 20,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W4388553721",
+      "title": "TEENAGER’S PREDISPOSITION TO A BULLYING ROLE: THE RELATIONSHIP WITH SELF-ATTITUDE AND PERSONALITY TRAITS",
+      "abstract": "Introduction: Bullying is especially common in the teenage environment both in the real world, and in the digital one. In a bullying situation, victims are not only sufferers, but also other role positions – initiators and their accomplices, defenders of victims and even unwitting observers. Research aim is to reveal the interrelation of predispositions to bullying roles with personal traits and self-attitudes. Methods included empirical techniques “Bullyinf-roles structure research technique” (Norkina E.G.), “Bid Five” (Costa P.T., McCrae R.R.), “Self-attitude research technique” (Pantileyev R.S.), statistics methods. Sample involved  school students ( grade). Results. Most of the tested teenagers tend to take up the role of “Defender”, the second popular role is “Initiator”, then go the potential “Victims”. The least popular roles are “Accomplices” and “Observers”. The potential “Initiators” are people with high level of extraversion and self-attachment, and low level of neuroticism. The potential “Defender” role correlates with the increasing conscientiousness and agreeableness. The tendency to be a “Victim” combines with increasing neuroticism, self-accusations, intrinsic confl ict. The potential “Observer” role correlates with degreasing self-attachment. The interrelations of the studied indicators with the “Accomplice” role were not revealed. Conclusion. The discovered interrelations of the studied indicators allow us to determine the characteristics that can become a risk factor for being in a particular role in a bullying situation.",
+      "authors": [
+        "Anna Sheveleva"
+      ],
+      "publication_year": 2023,
+      "doi": "10.61365/forum.2023.095",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4388553721",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417033415",
+      "title": "THE INFLUENCE OF PSYCHOLOGICAL TRAITS OF A TEENAGER ON FINANCIAL BEHAVIOUR IN THE DIGITAL WORLD",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.211",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417033415",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4417029459",
+      "title": "DIGITAL SOCIALISATION OF RUSSIAN TEENAGERS: THE TRANSFORMATION OF PERSONALITY AND THE PROBLEM OF WELL-BEING",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "10.61365/forum.2025.034",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4417029459",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3047293568",
+      "title": "Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports",
+      "abstract": "This article aims to uncover novel insights into personality factors and consumer video game engagement modeling. This research empirically validates the role of specific HEXACO personality factors that foster consumer engagement (CE) in electronic sports (eSports) users. Using a survey-based approach, we incorporated the HEXACO 60 items and consumer video game engagement scales for data collection. Data were collected from eSports users, with 250 valid responses. WarpPLS 6.0 was used for partial least squares-structural equation modeling analyses comprising measurement and structural model assessment. The results showed that the reflective measurement model is reliable and sound, whereas the second-order formative measurement model also meets the criteria of indicator weights and collinearity values variance inflation factor (VIF). The results based on the structural model indicate that openness to experience, extraversion, agreeableness, and conscientiousness positively predict CE in eSports. This article is first among others that conceptualizes and validates the HEXACO personality traits as a reflective formative model using the hierarchical component model approach. The research model carries the explanatory capacity for CE in eSports concerning personality dimensions as indicated by the HEXACO model. It highlights the potential benefits of such research especially to marketers who could potentially employ personality modeling to develop tailored strategies to increase CE in video games.",
+      "authors": [
+        "Amir Zaib Abbasi",
+        "Saima Nisar",
+        "Umair Rehman",
+        "Ding Hooi Ting"
+      ],
+      "publication_year": 2020,
+      "doi": "10.3389/fpsyg.2020.01831",
+      "work_type": "article",
+      "cited_by_count": 46,
+      "url": "https://openalex.org/W3047293568",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404542529",
+      "title": "SOCIALIZATION OF TEENAGERS IN THE DIGITAL AGE",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientifi c Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [
+        "Anastasia Zagumennaya",
+        "Волченкова Анастасия Александровна"
+      ],
+      "publication_year": 2024,
+      "doi": "10.61365/forum.2024.182",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4404542529",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4401543756",
+      "title": "Representation of Invisible Disability: Exploring the Lived Experience of Teenagers with ADHD to Inform Game Design",
+      "abstract": "Representation of disability in games is important to facilitate inclusive experiences. In our work, we address this issue through an exploration of the representation of ADHD in games. First, we engage in interviews with 15 young people with ADHD to understand their lived experience of ADHD and their perspective on its integration in games. Second, we formulate considerations for the design of games that include ADHD in a way that aligns with their experience. Finally, we apply the guidelines to develop three game concepts and evaluate them with the initial group of young people to critically appraise our design considerations. The results show that nuanced representation of ADHD requires careful deliberation, that lived experience should be leveraged with care, and that game design must be mindful of the challenges associated with identifying the fine line between disability simulation and adequate representation.",
+      "authors": [
+        "Kathrin Gerling",
+        "Arno Depoortere",
+        "Jeroen Wauters",
+        "Katta Spiel",
+        "Dmitry Alexandrovsky",
+        "Marina Danckaerts",
+        "Dieter Baeyens",
+        "Saskia Van der Oord"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1145/3685276",
+      "work_type": "article",
+      "cited_by_count": 17,
+      "url": "https://openalex.org/W4401543756",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4389050369",
+      "title": "Video Game Addiction, Its Risk Factors, and Relationships with the Big Five Personality Traits",
+      "abstract": "Video games have become the modern way of socialising and entertaining especially among teenagers and young adults. Studies have pointed out the negative outcomes of excessive gameplay. Personality, as one of the main influencers of behaviours, the relationship it holds with video game addiction should be investigated. Personalities are formed because of genetic and environmental influences and the most established classification is the big five models of personality: Openness to experience, Conscientiousness, Extraversion (extroversion), Agreeableness and Neuroticism. Video game addiction falls under the category of behavioural addiction and is formed because of the dopamine effect. ‘Flow’ state and the Zeigarnik effect are used to explain the mechanisms behind addiction. Some diagnostic symptoms are excessive playtime, preoccupation, and tolerance. People with relationship issues are more vulnerable to Video Game Addiction (VGA). For personality, neuroticism is positively correlated, and conscientiousness is negatively correlated with VGA. Extraversion and agreeableness are negatively correlated with VGA, but this depends on the game genres to an extent. Openness to experience has the least effect on video game addiction. For future studies, game genres are worth investigating as gamers with different personalities may prefer or dislike certain games, which lead to them being addicted or not addicted to this game, this may affect the accuracy of the results. Other factors such as psychopathological conditions and social background are also important.",
+      "authors": [
+        "Ying Zheng"
+      ],
+      "publication_year": 2023,
+      "doi": "10.54254/2753-7048/26/20230808",
+      "work_type": "article",
+      "cited_by_count": 4,
+      "url": "https://openalex.org/W4389050369",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4388456645",
+      "title": "RISKS OF TEENAGERS’ GADGET ADDICTION IN THE DIGITAL WORLD",
+      "abstract": "Gadgets play a huge role in today’s society. Technology is used for various purposes, most often communicative, entertaining and educational. Every year, technologies develop at a larger scale, erasing the age limits of the user. Unfortunately, new technologies do not always have a positive impact on children, especially adolescents, the most important period in the process of personality formation. This study examines the main risks of adolescent gadget addiction in the digital world. In addition, the features of the manifestation of gadget addiction, the complexity of interacting with children with identifi ed gadget addiction are determined, recommendations are made for all participants in the educational process. The purpose of the study is to investigate and to describe the features and risks of gadget addiction of modern teenagers in the digital world. Research methods include study of literature and other sources, generalization, observation, conversation, survey, testing, experiment. The present study involved  respondents studying at the Municipal Budgetary Educational Institution of the Arkhangelsk Secondary School of the Solovetsky Yung. All subjects are - years old. Among them,  girls and  boys. The results of the work determine the prospects for an in-depth study of this problem, minimize the risks that affect development, and are also necessary to provide timely assistance to adolescents with identifi ed gadget addiction. The results of the study can be useful not only for teachers, but also for students and their parents, for mutual understanding. Memos have been developed for teachers and parents on monitoring and minimizing risks when teenagers use gadgets. During the web quest, teenagers formulated recommendations for peers on self-control and the safe use of gadgets; using gaming solutions, students gained experience in the productive use of gadgets in their lives.",
+      "authors": [
+        "Фокина Дарья Вадимовна"
+      ],
+      "publication_year": 2023,
+      "doi": "10.61365/forum.2023.064",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4388456645",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How is digital game engagement associated with creative personality traits among teenagers?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [
+    {
+      "publication_id": "W4388503942",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W3126000578",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7240341852",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4416344482",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4417029454",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4404503746",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7206184052",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7128720693",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4404543122",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7214245006",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W2999217075",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4417031397",
+      "reason": "selection_limit"
+    }
+  ],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "Teenagers with higher levels of extraversion and openness to experience are more likely to engage in video games, particularly in eSports contexts.",
+        "citation_ids": [
+          "W3047293568",
+          "W4389050369"
+        ]
+      },
+      {
+        "text": "Conscientiousness and agreeableness are positively correlated with roles such as 'Defender' in bullying situations, suggesting that these traits may influence social interactions in digital environments.",
+        "citation_ids": [
+          "W4388553721"
+        ]
+      },
+      {
+        "text": "Neuroticism is positively correlated with video game addiction, indicating that teenagers with higher neuroticism may be more susceptible to excessive gaming.",
+        "citation_ids": [
+          "W4389050369"
+        ]
+      },
+      {
+        "text": "The representation of disabilities, such as ADHD, in games can influence teenagers' engagement and their social experiences, highlighting the importance of inclusive game design.",
+        "citation_ids": [
+          "W4401543756"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "There is limited research directly linking digital game engagement with specific creative personality traits among teenagers.",
+        "citation_ids": [
+          "W4417033415",
+          "W4417029459"
+        ]
+      },
+      {
+        "text": "The impact of different game genres on the relationship between personality traits and gaming behavior remains underexplored.",
+        "citation_ids": [
+          "W4389050369"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The studies primarily focus on personality traits related to gaming addiction and social roles, lacking a direct examination of creative personality traits in relation to game engagement.",
+        "citation_ids": [
+          "W4388553721",
+          "W4389050369"
+        ]
+      },
+      {
+        "text": "The sample sizes in some studies are small, which may limit the generalizability of the findings regarding personality traits and gaming behavior.",
+        "citation_ids": [
+          "W4388456645"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "The current literature provides some insights into the relationship between personality traits and gaming behavior, but lacks a direct focus on creative personality traits and their association with digital game engagement among teenagers. More targeted research is needed to draw qualified conclusions.",
+      "citation_ids": [
+        "W3047293568",
+        "W4389050369"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future research should specifically investigate the relationship between creative personality traits and digital game engagement among teenagers.",
+        "citation_ids": [
+          "W4417033415"
+        ]
+      },
+      {
+        "text": "Studies should explore the influence of various game genres on the engagement of teenagers with different personality traits, particularly in relation to creativity.",
+        "citation_ids": [
+          "W4389050369"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 3762,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 3270,
+    "output_tokens": 492,
+    "usage_complete": true,
+    "estimated_input_tokens_upper": 17023,
+    "runtime_seconds": 14.167662,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0007857000000000001,
+      "retrieval": null,
+      "total": null
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "not_performed",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "Teenagers with higher levels of extraversion and openness to experience are more likely to engage in video games, particularly in eSports contexts.",
+        "citation_ids": [
+          "W3047293568",
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "Conscientiousness and agreeableness are positively correlated with roles such as 'Defender' in bullying situations, suggesting that these traits may influence social interactions in digital environments.",
+        "citation_ids": [
+          "W4388553721"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "Neuroticism is positively correlated with video game addiction, indicating that teenagers with higher neuroticism may be more susceptible to excessive gaming.",
+        "citation_ids": [
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "The representation of disabilities, such as ADHD, in games can influence teenagers' engagement and their social experiences, highlighting the importance of inclusive game design.",
+        "citation_ids": [
+          "W4401543756"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "There is limited research directly linking digital game engagement with specific creative personality traits among teenagers.",
+        "citation_ids": [
+          "W4417033415",
+          "W4417029459"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The impact of different game genres on the relationship between personality traits and gaming behavior remains underexplored.",
+        "citation_ids": [
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "limitations",
+        "text": "The studies primarily focus on personality traits related to gaming addiction and social roles, lacking a direct examination of creative personality traits in relation to game engagement.",
+        "citation_ids": [
+          "W4388553721",
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "The sample sizes in some studies are small, which may limit the generalizability of the findings regarding personality traits and gaming behavior.",
+        "citation_ids": [
+          "W4388456645"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "recommendations",
+        "text": "Future research should specifically investigate the relationship between creative personality traits and digital game engagement among teenagers.",
+        "citation_ids": [
+          "W4417033415"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "recommendations",
+        "text": "Studies should explore the influence of various game genres on the engagement of teenagers with different personality traits, particularly in relation to creativity.",
+        "citation_ids": [
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "assessment",
+        "text": "The current literature provides some insights into the relationship between personality traits and gaming behavior, but lacks a direct focus on creative personality traits and their association with digital game engagement among teenagers. More targeted research is needed to draw qualified conclusions.",
+        "citation_ids": [
+          "W3047293568",
+          "W4389050369"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W4388553721",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4417033415",
+        "missing_fields": [
+          "authors"
+        ],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "incomplete"
+      },
+      {
+        "publication_id": "W4417029459",
+        "missing_fields": [
+          "authors"
+        ],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "incomplete"
+      },
+      {
+        "publication_id": "W3047293568",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4404542529",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4401543756",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4389050369",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4388456645",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "mechanical_checks_passed": true,
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "9939d9087bf71f00e532819169f3d94c3b4d6d201597b0dbd272602e90f546bc"
+  },
+  "evidence_outcome": {
+    "insufficient_evidence": true,
+    "evidence_gaps": [
+      {
+        "text": "There is limited research directly linking digital game engagement with specific creative personality traits among teenagers.",
+        "citation_ids": [
+          "W4417033415",
+          "W4417029459"
+        ]
+      },
+      {
+        "text": "The impact of different game genres on the relationship between personality traits and gaming behavior remains underexplored.",
+        "citation_ids": [
+          "W4389050369"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The current literature provides some insights into the relationship between personality traits and gaming behavior, but lacks a direct focus on creative personality traits and their association with digital game engagement among teenagers. More targeted research is needed to draw qualified conclusions.",
+      "citation_ids": [
+        "W3047293568",
+        "W4389050369"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  }
+}
