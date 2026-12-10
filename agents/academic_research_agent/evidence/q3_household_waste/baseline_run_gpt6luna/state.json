@@ -1,0 +1,1043 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "implementation_version": {
+    "git_head": "1d025d3b4f7ce4e6c7df2f505012bacc158acd61",
+    "source_sha256": "365de1a39c537346c9fc29d5a0fe39ae26388d0ee8a75482fb83de0aa57d33cb",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+  "queries": [
+    "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+  ],
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 20,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 60000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "retrieval_usd_per_call": null
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "0b517f0cd2ec06515583288933bdd609a14bddf47a759db4df76db18af8823d3",
+  "search_history": [
+    {
+      "query": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+      "status": "completed",
+      "results_count": 20,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W3131819715",
+      "title": "An Overview of Plastic Waste Generation and Management in Food Packaging Industries",
+      "abstract": "Over the years, the world was not paying strict attention to the impact of rapid growth in plastic use. This has led to unprecedented amounts of mixed types of plastic waste entering the environment unmanaged. Packaging plastics account for half of the global total plastic waste. This paper seeks to give an overview of the use, disposal, and regulation of food packaging plastics. Demand for food packaging is on the rise as a result of increasing global demand for food due to population growth. Most of the food packaging are used on-the-go and are single use plastics that are disposed of within a short space of time. The bulk of this plastic waste has found its way into the environment contaminating land, water and the food chain. The food industry is encouraged to reduce, reuse and recycle packaging materials. A wholistic approach to waste management will need to involve all stakeholders working to achieve a circular economy. A robust approach to prevent pollution today rather than handling the waste in the future should be adopted especially in Africa where there is high population growth.",
+      "authors": [
+        "Lindani Koketso Ncube",
+        "Albert Uchenna Ude",
+        "Enoch Nifise Ogunmuyiwa",
+        "Rozli Zulkifli",
+        "Isaac Nongwe Beas"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/recycling6010012",
+      "work_type": "article",
+      "cited_by_count": 845,
+      "url": "https://openalex.org/W3131819715",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2418300836",
+      "title": "Taste or Waste: An Analysis of Barriers to Reducing Household Food Waste among Young Adults in Fredrikstad, Norway",
+      "abstract": "This thesis sets out to investigate the factors that challenge a reduction of food waste within households of young adults in Norway. Food wastage is one of the biggest barriers to ensuring a sustainable food system, with massive implications for the environment, food security and economy. In Norway, national mappings reveal that young adults are the least concerned about food waste, and have also reduced their levels of food waste less than other age groups. By examining the factors challenging a reduction of household food waste, this thesis seeks to bring about an understanding of the structures and motivations driving food waste practices and perceptions within this group of consumers. The research question for this study was: What are the barriers to reducing household food waste among young adults? To support this main question I ask two guiding sub-questions: i: How do young adults perceive food waste and the argumentation used to reduce it? ii: What are the structures driving food waste perceptions and practices among young adults? The data for this study was collected through a qualitative research approach including a combination of conversations and semi-structured interviews, participant observation and self-reporting of food waste related practices in 20 households of families, couples and singles between 20 – 40 years of age in Fredrikstad, Norway. Findings are analyzed and discussed within the framework of modernity, social practice and cultural meanings. The barriers to reduce food waste among these consumers are connected to structural and contextual elements, knowledge and alienation, control mechanisms, modern expectations, and cultural meanings of food. Important constraints for food waste reduction within this group proved to be co-existing mentalities, a need for order, as well as deficient recognition of food waste as a conscious consumer effort and structures facilitating the habit of overconsumption. These constraints diminish the [Truncated]",
+      "authors": [
+        "Elisabeth Jenssen"
+      ],
+      "publication_year": 2016,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W2418300836",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4366085747",
+      "title": "The end of plastic? The EU’s directive on single-use plastics and its implementation in Poland",
+      "abstract": "We are drowning in a sea of plastic. Not only do marine animals ingest or get entangled in (micro) plastic, but it also ends up in the food chain, including in humans. This plastic comes from mainly single-use products. “Directive (EU) 2019/904 of the European Parliament and of the Council of 5 June 2019 on the reduction of the impact of certain plastic products on the environment” introduced numerous restrictions on their production. However, its effectiveness depends on national implementations that are delayed due to, inter alia, the objections of manufacturers. In this article, we present research conducted on Polish companies producing single-use plastic products, on sellers (retail outlets and food service establishments) and consumers. The results show that all study groups agree on the need to reduce the production of disposable plastics. The most frequently indicated solution is the introduction of reusable products to the market (in line with the circular economy notion), which would still be synthetic polymers. Manufacturers emphasize that promising chemical recycling technologies are emerging for all plastic waste. In addition, both consumers and producers are increasingly focused on products made of alternative materials, as consumers (especially from large cities) are increasingly averse to plastic in general, which was also pointed out by sellers. Consumers surveyed believe that the “Plastics Directive” is needed and blame the producers of disposable plastics for the condition of the environment, while manufacturers highlight irresponsible consumer behaviour and the need for more education in this regard.",
+      "authors": [
+        "Dominika Kasznik",
+        "Zofia Łapniewska"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1016/j.envsci.2023.04.005",
+      "work_type": "article",
+      "cited_by_count": 79,
+      "url": "https://openalex.org/W4366085747",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404387285",
+      "title": "Harnessing Digital Platforms for Sustainable Marketing: Strategies to Reduce Single-Use Plastics in Consumer Behaviour",
+      "abstract": "In light of rising environmental concerns, reducing single-use plastics has become an imperative goal in sustainable marketing, particularly within consumerdriven sectors. This study explores the strategic use of digital platforms to influence consumer behaviour toward minimizing single-use plastic consumption. Digital platforms offer a unique opportunity for brands to engage consumers through education, awareness campaigns, and interactive experiences that promote sustainable alternatives. By examining successful campaigns and digital strategies, this research identifies key methods for leveraging social media, e-commerce sites, and mobile applications to foster eco-friendly practices among consumers.A significant focus is placed on the role of digital storytelling, influencer partnerships, and gamification in encouraging behavioural change. Additionally, this study evaluates how transparency in digital communication regarding product materials, environmental impacts, and responsible disposal methods enhances consumer trust and loyalty toward brands committed to sustainability. The findings reveal that digital engagement, combined with educational content and incentives, can significantly reduce single-use plastic reliance by encouraging the adoption of reusable, recyclable, or compostable alternatives. By utilizing digital platforms effectively, brands can lead a shift toward more sustainable consumer habits while reinforcing their own environmental responsibility. This study provides practical recommendations for marketers to implement sustainable digital strategies, aiming to contribute to a broader environmental impact by driving substantial changes in consumer behaviour.",
+      "authors": [
+        "Adedeji Adesoye"
+      ],
+      "publication_year": 2024,
+      "doi": "10.55248/gengpi.5.1124.3102",
+      "work_type": "article",
+      "cited_by_count": 28,
+      "url": "https://openalex.org/W4404387285",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4390851927",
+      "title": "Reducing consumer food waste using green and digital technologies",
+      "abstract": "The views expressed in this publication are those of the authors and do not necessarily reflect the views of UNEP DTU Partnership or the United Nations Environment Programme. Trademark names and symbols are used in an editorial fashion with no intention on infringement of trademark or copyright laws. Mention of a commercial company or product in this document does not imply endorsement by UNEP DTU Partnership or the United Nations Environment Programme or the authors. We regret any errors or omissions that may have been unwittingly made. The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of the Secretariat of the United Nations concerning the legal status of any country, territory, city or area or of its authorities, nor concerning the delimitation of its frontiers or boundaries. Moreover, the views expressed do not necessarily represent the decision or the stated policy of the United Nations Environment Programme, nor does the citing of trade names or commercial processes constitute endorsement. CITATION UNEP DTU Partnership and United Nations Environment Programme (2021). Reducing Consumer Food Waste Using Green and Digital Technologies. Copenhagen and Nairobi.",
+      "authors": [
+        "Simon Bolwig",
+        "Anne Nygaard Tanner",
+        "Paul Riemann",
+        "Barbara Redlingshöfer"
+      ],
+      "publication_year": 2021,
+      "doi": null,
+      "work_type": "report",
+      "cited_by_count": 31,
+      "url": "https://openalex.org/W4390851927",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3205242131",
+      "title": "Preventing single-use plastic waste: Implications of different policy approaches",
+      "abstract": "Single-use plastics constitute approximately half of global plastic waste generation. Their use in consumer goods and packaging has been the focus of recent waste prevention policy due to the importance of the volumes of waste generated and the frequency with which these materials are littered. To address several externalities that emerge across the life-cycle of single-use plastics, multiple policies can be combined to constitute an effective policy mix. In several markets, market-based policy instruments and policy bans have helped to curb waste generation and littering of single-use plastics. However, the effectiveness of these interventions depends to an important extent on whether environmentally preferable substitute materials or products are available, and on whether the measures are effectively enforced. Effective policy intervention requires a policy mix that covers single-use plastics, as well as their substitutes, and that includes an emphasis on monitoring and enforcement, in order to help minimise burden-shifting of environmental impacts.",
+      "authors": [
+        "Elisabetta Cornago",
+        "Peter Börkey",
+        "Andrew Brown"
+      ],
+      "publication_year": 2021,
+      "doi": "10.1787/c62069e7-en",
+      "work_type": "report",
+      "cited_by_count": 53,
+      "url": "https://openalex.org/W3205242131",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2968693728",
+      "title": "Visceral Geographies of Household Sustainability: How Kitchen Caddies Construct (and are Constructed by) Meanings and Practices of Food Waste and Consumption",
+      "abstract": "Confronted with the economic and environmental costs of food waste, municipal-composting programs have proliferated. Some programs, (like Kiama Municipal Council’s ‘Ok Organics’), provide households with a ‘kitchen caddy’ to separate food waste that is to be collected by the council and composted. Such strategies bring residents face-to-face with food waste as they separate this food from other waste streams. Embodied research methods suggest encounters with both bins and waste, although ‘ordinary’ objects, can move people to re-consider their relationship to waste (Hawkins, 2005; Waitt & Phillips, 2016). Despite this, we have little sense of how the caddy, and contact with food waste, shapes such reflection and/or triggers new environmental subjectivities (Evans, 2012b; Metcalfe et al., 2012). Drawing on the case of Kiama Council’s waste program, this project addresses this gap. Through analysis of 15 semi-structured interviews, the research shows that the caddy’s presence including its sight, smell and decay, disrupted households, causing participants to develop strategies to regain control over their home space. While the caddy triggered slight changes towards more sustainable behaviour and alleviated the widely-felt pressures to be ‘environmental’, close encounters with food waste have not led to the revision of consumption and waste practices in more sustainable ways. Although, notably it is understanding pre-caddy histories that we can see participants had already formed, or were forming, insights into how they relate to waste, therefore already minimising waste in numerous innovative ways (e.g. composting and repurposing). This study suggests future waste minimisation policies support households in further managing of the inevitable visceralities of food waste.",
+      "authors": [
+        "Elloise R Ames"
+      ],
+      "publication_year": 2018,
+      "doi": null,
+      "work_type": "article",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W2968693728",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7208180134",
+      "title": "Determinants of Household Food Waste and Packaging Reduction Behaviour in Nova Scotia",
+      "abstract": "This research examines household food and packaging waste reduction behaviours in Nova Scotia using survey data from 750 households. The study applies the Theory of Planned Behaviour and Structural Equation Modelling to assess how financial concerns influence household food waste behaviour, investigates the role of food packaging characteristics in packaging waste management, and uses an ordinal logit model to analyze how packaging attributes relate to the magnitude of household food waste.",
+      "authors": [
+        "Prosper Kaangmenpuo Kayelle"
+      ],
+      "publication_year": 2026,
+      "doi": null,
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7208180134",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2758439376",
+      "title": "Unpacking the sustainability of Meal Kit Delivery : a comparative analysis of energy use, carbon emissions, and related costs for Meal Kit services and grocery stores",
+      "abstract": "According to the EPA, food waste represents the largest single share of landfilled municipal solid waste in the United States, followed closely by plastics and paper products (EPA, 2016). These materials are a staple of the food distribution industry. Their use, recycling, and disposal all contribute to energy waste and carbon emissions. Meal Kit Delivery (MK) services claim to play a role in reducing food waste by delivering pre-portioned ingredients for home-cooked meals to residential customers, who then use recipe cards to prepare meals in their own homes (Peters, 2016). However, smaller food portions and direct-to-door delivery may increase the overall packaging used per meal, and other components of the supply chain may also impact the environmental footprint of MK services. This study seeks to quantify the differences in energy use and emissions—and their related costs— between MK services and traditional grocery stores. An average MK service meal is compared to a meal prepared using the same ingredients purchased from a grocery outlet. Energy use and emissions are evaluated in five categories: building, last mile transportation, product packaging, food waste, and end of life material management. The economic impact of each model is evaluated based on estimated energy and emissions costs. Each variable is quantified using a combination of meta-analysis, direct measurement, and probabilistic analysis. On average the MK service scenario used 20% less energy and generated 4% less emissions than the grocery-equivalent scenario. These savings amounted to an energy and emission cost savings of around 33%. In addition, MK services generated around 3.7 more pounds of packaging material per meal. These findings suggest that companies in both industries have opportunities to reduce environmental impacts and costs by improving the efficiency of their supply chains and developing creative solutions to address top energy use and emission sources.",
+      "authors": [
+        "Kayla Lenay Fenton"
+      ],
+      "publication_year": 2017,
+      "doi": "10.15781/t21n7z35x",
+      "work_type": "dissertation",
+      "cited_by_count": 9,
+      "url": "https://openalex.org/W2758439376",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3099746232",
+      "title": "Corporate Environmental Responsibility: A Study of Single-Use Plastics in Canada",
+      "abstract": "Globally, millions of people are beginning to acknowledge that a wide-scale environmental crisis is occurring with the deforestation of rainforests, severe weather events, marine plastic pollution, and rising global temperatures and ocean levels. This is prompting many to look at the unsustainable practices of large transnational corporations with their extensive supply chains, high emission rates and excessive packaging. In light of public concern, many of these corporations are making voluntary commitments to become more sustainable as a form of corporate environmental responsibility (CER). This paper explores the motivating factors behind CER through the case study of single-use plastics in Canada to understand whether policies and products are genuine in supporting the environment or a form of greenwashing to deflect government regulations, gain legitimacy in the eyes of the public and increase market share. For the purposes of this research, greenwashing is defined as “the phenomena of socially and environmentally destructive corporations attempting to preserve and expand their markets or power by posing as friends of the environment” (CorpWatch, 2001). Literature reviews are used to provide a brief summary of the history of environmental policy in Canada as well as the history and benefits of single-use plastics, the environmental, human health and economic impacts of plastic pollution, and recent changes in public perceptions. With this background knowledge, case studies of corporate commitments are analyzed to highlight differences between CER and greenwashing and how to discern between the two. In order to provide more insight into the Canadian context, stakeholder interviews were conducted with industry, consulting firms and environmental NGOs. Interviews explored sentiments around single-use plastics, potential motives behind voluntary corporate plastic commitments and areas for improvement in terms of government regulations and corporate practices. This paper concludes with recommendations for corporations and governments on how to more effectively manage CER and [Truncated]",
+      "authors": [
+        "Kelsey Morden"
+      ],
+      "publication_year": 2019,
+      "doi": null,
+      "work_type": "article",
+      "cited_by_count": 2,
+      "url": "https://openalex.org/W3099746232",
+      "provider_rank": 10,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4312635355",
+      "title": "Waste in Zero-Waste Households: The Power of Materials and Norms in Everyday Consumption",
+      "abstract": "This research examines the challenges of everyday waste minimization of ‘zero waste’ practitioners in Chinese cities. Drawing on 45 in-depth interviews and virtual ethnography of a zero-waste community, this article details the processes during which different types of waste were ‘inevitably’ produced in everyday practices, such as those related to shopping and gifting, food provisioning and eating, binning and composting. Using theories of social practice, this article turns away from focusing on individual awareness, behavior, and choice, and instead seeks to explain how practices that people come to perform can be reproduced and reinforced despite individuals’ commitments to change. The findings illuminate how waste generation is subject to culturally and collectively constructed norms and rules, key social relations of love and care, and is embedded in the material arrangements that make up everyday life. The research sheds light on the importance of paying attention to both the more routinized and reflexive aspects of everyday life, and the power of diverse actors in affecting and shaping daily activities of consumption and waste.",
+      "authors": [
+        "Mallory Xinyu Zhan"
+      ],
+      "publication_year": 2022,
+      "doi": "10.5334/wwwj.85",
+      "work_type": "article",
+      "cited_by_count": 15,
+      "url": "https://openalex.org/W4312635355",
+      "provider_rank": 11,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3113372391",
+      "title": "Perception and practice of household waste disposal: a participatory household survey in Calamba City, Philippines",
+      "abstract": "This report describes the household survey of practices and perceptions about waste management in the Philippines. The survey employs a participatory approach involving community members. It was found that a household holds, on the average, 2.69 kg of various wastes at any day. The prominent wastes include plastics, recyclables, and food residues. Despite well-established legal and administrative structures, most people do not know the location of facilities, and the majority do not understand the collection schedule. Respondents support the idea of better waste management and state voluntary contributions well above the environmental fee proposed by the local government.",
+      "authors": [
+        "Dalton Erick Baltazar",
+        "Erika Seki"
+      ],
+      "publication_year": 2020,
+      "doi": "10.21203/rs.3.rs-119597/v1",
+      "work_type": "preprint",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W3113372391",
+      "provider_rank": 12,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7164936039",
+      "title": "Public Demand for Single-Use Hemp Plastics: A Sustainable Packaging Solution in Canada",
+      "abstract": "Plastics present two main environmental issues: plastic waste and greenhouse gas emissions associated with the primary ingredient used in the manufacture of plastics. In response, many countries, including Canada, introduced bans on specific categories of single-use plastics (SUPs), but legal setbacks have created uncertainty for manufacturers and retailers. This thesis explores Canadian demand for hemp single-use plastic beverage (water) bottles (500ml) used in food service and retail, with particular focus on attributes that influence decision-making. An online choice experiment was conducted with 1,050 Canadian residents in June 2024. Respondents evaluated hypothetical water bottles with varying attributes and stated-preference data were analyzed using conditional logit and random parameters logit regressions. Ordinary Least Squares (OLS) regressions were used to identify attitudes and beliefs related to willingness to pay (WTP) for GHG-emission and disposal attributes. Additionally, ordered probit regression was used to identify attitudes and beliefs related to the public perceptions towards hemp-based bioplastics. Results from the preferred model (RPL with interaction) for the choice experiment results show a strong public preference for bottles with lower greenhouse gas emissions (28.75 kg CO₂ eq., associated with hemp-based plastic production), and this was preferred over both corn-based (32.15 kg CO₂ eq.) and fossil-fuel-based (46.55 kg CO₂ eq.) plastics. Recyclable disposal options were preferred over biodegradable, home composter and industrial composter options; this suggests confusion or a lack of confidence in composting systems for plastics in Canada. Clear bottles were preferred over opaque ones, and heavyweight bottles did not significantly affect choices. Higher prices were found to significantly reduce the probability of choosing a bottle attribute. Preferences varied among individuals and factors such as age, male, presence of children in household, income, myths of nature, knowledge about environmental problems, environmental self-identity, the frequency with which the respondent uses single-use beverage containers, consequentiality of completing the survey [Truncated]",
+      "authors": [
+        "Abigail D Boahemaa"
+      ],
+      "publication_year": 2026,
+      "doi": "10.7939/84571",
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7164936039",
+      "provider_rank": 13,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4408004818",
+      "title": "Food packaging use and post-consumer plastic waste management: a comprehensive review",
+      "abstract": "In 2021, the packaging sector emerged as the largest source of plastic waste in Europe, accounting for about 40% of the total demand for plastics. On average, an EU citizen produced 35.9 kg of waste from plastic packaging, with a 27% increase over the last 10 years. Despite advances in material efficiency and sustainability efforts, the average recycling rate of plastic packaging in the EU was around 40% in 2022, significantly lower than that of paper and cardboard packaging (83.2%) and metals (76.9%). The Food and Beverage (F&B) sector is an extensive user of packaging, driving the demand for innovative solutions to maintain food quality and safety while minimizing environmental impact. In light of these challenges, this comprehensive review examines the expanding use of packaging within the F&B sector and the management of post-consumer plastic waste at the EU level. It scrutinizes the technical, economic, and regulatory trade-offs in packaging deployment and disposal, emphasizing the need for supply chain collaboration to devise effective solutions. The study provides an overview of EU regulations on health and safety, sustainability, and labeling requirements for F&B packaging materials and products. It also explores the optimization of packaging for food business operators and supply chain management practices as well as current waste management strategies for post-consumer plastic waste, focusing on mechanical and chemical recycling and adherence to regulatory targets. Additionally, it identifies barriers to adopting sustainable packaging alternatives and discusses the impact of packaging design on recyclability and consumer acceptance. The study concludes with future research and industry opportunities, highlighting innovative packaging solutions that balance health and safety, sustainability, and cost-effectiveness.",
+      "authors": [
+        "Luigi Operato",
+        "Alberto Panzeri",
+        "Gaia Masoero",
+        "Andrea Gallo",
+        "Leonardo Corrêa Gomes",
+        "Wael S. Hamd"
+      ],
+      "publication_year": 2025,
+      "doi": "10.3389/frfst.2025.1520532",
+      "work_type": "review",
+      "cited_by_count": 53,
+      "url": "https://openalex.org/W4408004818",
+      "provider_rank": 14,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3182236247",
+      "title": "Supply Chain Responsiveness to a (Post)-Pandemic Grocery and Food Service E-Commerce Economy: An Exploratory Canadian Case Study",
+      "abstract": "The focus of this study looks at the motivations and rationale from a national survey of over 7200 Canadians in November 2020 into why they use online services to purchase food. As a result of the global COVID-19 pandemic, food supply chains have been significantly altered. Consumers are purchasing foods with different dynamics, including when they buy in-person at groceries, at restaurants or at food service establishments. Elements of the food supply chain will be permanently altered post-pandemic. The study looks at a specific set of factors, captured in the survey, namely, consumer price sensitivity to the costs of online food purchasing, growing sustainability-related concerns over food packaging and waste, and product sensory experience related to how online purchasing changes from in-person food selection. The end goal, emerging from a case study, is insight into the strategies and preparedness with which CPGs, food services, and retailers can better manage the supply chain in their food product offerings in the post-pandemic era.",
+      "authors": [
+        "Sylvain Charlebois",
+        "Mark Juhasz",
+        "Janet Music"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/businesses1020006",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "url": "https://openalex.org/W3182236247",
+      "provider_rank": 15,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4405040231",
+      "title": "Dirty, difficult and dangerous: Establishing a plastics waste upcycling system in Nepal",
+      "abstract": "In large parts of the global South, conventional methods of treating plastic waste including: recycling, banning of single use plastics, extended producer responsibility systems, and attempts to reuse plastic waste have largely failed to reduce increasing volumes of untreated waste in the face of limited policy resources and capacity. This article explores the potential for creating plastic upcycling markets that would be financially self-sustaining through using plastic waste to develop valuable new products. The methodology is to explore a case study, the Plastic to Ghar project in Nepal, which seeks to incubate new upcycling businesses, with a focus on rural areas that lack proper waste management. The project proves the viability of creating customizable useful products for secondary markets from plastic waste. The lessons center around the need to pay attention to developing sustainable business models and more robust policy support to complement technological solutions.",
+      "authors": [
+        "Curie Park",
+        "Andy Hira",
+        "Padmakshi Rana",
+        "Henrique Pacini",
+        "Steve Evans"
+      ],
+      "publication_year": 2024,
+      "doi": "10.1016/j.clwas.2024.100190",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4405040231",
+      "provider_rank": 16,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2748120862",
+      "title": "Food waste opportunities within the food wholesale and retail sectors",
+      "abstract": "The aim of this research project is to provide the NSW Environment Protection Authority (NSW EPA) with a better understanding of the opportunities and barriers to reduce the amount of food waste going to landfill from the wholesale, logistics and retail sector. This report presents the research findings and provides a series of recommendations as to how NSW EPA can most effectively engage with these sectors within the food supply chain to maximise performance while minimising disruption and costs",
+      "authors": [
+        "Helen Lewis",
+        "J Downes",
+        "Karli Verghese",
+        "Gordon Young"
+      ],
+      "publication_year": 2024,
+      "doi": "10.25439/rmt.27353781",
+      "work_type": "report",
+      "cited_by_count": 2,
+      "url": "https://openalex.org/W2748120862",
+      "provider_rank": 17,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4392004910",
+      "title": "The Impact of Climate Action on the Financial Performance of Food, Grocery, and Supermarket Retailers in the UK",
+      "abstract": "We examined the impact of climate action on the financial performance of eleven food, grocery, and supermarket retailers listed on the London Stock Exchange from 2013 to 2022. Our findings reveal a positive association between the climate mitigation efforts of these businesses and financial performance, particularly in terms of returns on assets (ROA). Through Ordinary Least Squares estimation, we identified that climate action practices such as renewable energy usage, waste reduction, adoption of energy-efficient technologies, eco-friendly packaging, and optimized transportation are significantly associated with the ROA of UK-based food, grocery, and supermarket retailers. This study is significant as these retailers often have extensive operations and supply chains that contribute to greenhouse gas emissions. It demonstrates that engaging in climate mitigation measures can still lead to a positive ROA.",
+      "authors": [
+        "Tolu Ifedapo Adebayo Olarewaju",
+        "Samir Dani",
+        "Collins Obeng-Fosu",
+        "Tayo Olarewaju",
+        "Abdul Jabbar"
+      ],
+      "publication_year": 2024,
+      "doi": "10.3390/su16051785",
+      "work_type": "article",
+      "cited_by_count": 15,
+      "url": "https://openalex.org/W4392004910",
+      "provider_rank": 18,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2997960836",
+      "title": "Towards a Sustainable Circular Economy – Remarks on plastics and wood-waste sector",
+      "abstract": "Aim: As the traditional approach towards entering a path of sustainabe development based on a „efficiency, consistency, sufficiency aproach“ is questionable, This article discusses opportunities and challenges for the circular economy to become a „last chance“ fort he current capitaist system to become more sustainable. Design / Research methods: Two case studies of material (waste) streams of plastics and wood-waste are presented in order to identify challenges in the development and functioning of the circular economy. Conclusions / findings: While the circular economy can deal with threats to sustainability embraced in an efficiency and sufficiency approach, it refers to a technology-driven consistency approach, not questioning the consumption and production patterns in the capitalist economy, and the functioning of the market economy as such.",
+      "authors": [
+        "Markus Will"
+      ],
+      "publication_year": 2019,
+      "doi": "10.29015/cerem.862",
+      "work_type": "article",
+      "cited_by_count": 10,
+      "url": "https://openalex.org/W2997960836",
+      "provider_rank": 19,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4396733552",
+      "title": "How Indonesia’s Cities Are Grappling with Plastic Waste: An Integrated Approach towards Sustainable Plastic Waste Management",
+      "abstract": "In Indonesia, plastic constitutes the second largest component of municipal solid waste; however, 58% remains uncollected. Most plastic recycling depends on informal sectors, accounting for only 10% of the total, leaving the remainder to potentially harm the environment. This paper analyzes how cities in Indonesia have tackled their plastic waste problems from the perspective of the integrated sustainable waste management framework. This study focuses on plastic waste management (PWM) in three cities: Bandung, Yogyakarta, and Magelang. Data were collected from 41 semi-structured interviews, a plastic waste composition data analysis, and site visits. The research outcomes include a comprehensive analysis of stakeholder roles, plastic waste flow, plastic waste composition data, and various challenges in PWM. This study identifies three main stakeholders in collecting plastic wastes: the Department of Environment as the main local government body, community-based waste banks, and private waste management companies. Most recyclable plastic waste is recovered through waste banks and private collection services. In 2022, the predominant types of plastic waste in Bandung, Yogyakarta, and Magelang City were soft plastics, thick plastics, and hard plastics, respectively. The challenges for the PWM stem from various aspects in political, legal, and institutional; environmental; financial and technical; and socio-cultural spheres. Positive trends towards an integrated system are observed, although full integration has not yet been achieved. The research recommends a multi-stakeholder cooperative approach involving municipal authorities, waste banks, and private collectors, responsive to local conditions and emphasizing sustainability aspects throughout waste management stages for a sustainable resource recycling in developing countries.",
+      "authors": [
+        "Yunisa Zahrah",
+        "Jeongsoo Yu",
+        "Xiaoyue Liu"
+      ],
+      "publication_year": 2024,
+      "doi": "10.3390/su16103921",
+      "work_type": "article",
+      "cited_by_count": 127,
+      "url": "https://openalex.org/W4396733552",
+      "provider_rank": 20,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W3131819715",
+      "title": "An Overview of Plastic Waste Generation and Management in Food Packaging Industries",
+      "abstract": "Over the years, the world was not paying strict attention to the impact of rapid growth in plastic use. This has led to unprecedented amounts of mixed types of plastic waste entering the environment unmanaged. Packaging plastics account for half of the global total plastic waste. This paper seeks to give an overview of the use, disposal, and regulation of food packaging plastics. Demand for food packaging is on the rise as a result of increasing global demand for food due to population growth. Most of the food packaging are used on-the-go and are single use plastics that are disposed of within a short space of time. The bulk of this plastic waste has found its way into the environment contaminating land, water and the food chain. The food industry is encouraged to reduce, reuse and recycle packaging materials. A wholistic approach to waste management will need to involve all stakeholders working to achieve a circular economy. A robust approach to prevent pollution today rather than handling the waste in the future should be adopted especially in Africa where there is high population growth.",
+      "authors": [
+        "Lindani Koketso Ncube",
+        "Albert Uchenna Ude",
+        "Enoch Nifise Ogunmuyiwa",
+        "Rozli Zulkifli",
+        "Isaac Nongwe Beas"
+      ],
+      "publication_year": 2021,
+      "doi": "10.3390/recycling6010012",
+      "work_type": "article",
+      "cited_by_count": 845,
+      "url": "https://openalex.org/W3131819715",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2418300836",
+      "title": "Taste or Waste: An Analysis of Barriers to Reducing Household Food Waste among Young Adults in Fredrikstad, Norway",
+      "abstract": "This thesis sets out to investigate the factors that challenge a reduction of food waste within households of young adults in Norway. Food wastage is one of the biggest barriers to ensuring a sustainable food system, with massive implications for the environment, food security and economy. In Norway, national mappings reveal that young adults are the least concerned about food waste, and have also reduced their levels of food waste less than other age groups. By examining the factors challenging a reduction of household food waste, this thesis seeks to bring about an understanding of the structures and motivations driving food waste practices and perceptions within this group of consumers. The research question for this study was: What are the barriers to reducing household food waste among young adults? To support this main question I ask two guiding sub-questions: i: How do young adults perceive food waste and the argumentation used to reduce it? ii: What are the structures driving food waste perceptions and practices among young adults? The data for this study was collected through a qualitative research approach including a combination of conversations and semi-structured interviews, participant observation and self-reporting of food waste related practices in 20 households of families, couples and singles between 20 – 40 years of age in Fredrikstad, Norway. Findings are analyzed and discussed within the framework of modernity, social practice and cultural meanings. The barriers to reduce food waste among these consumers are connected to structural and contextual elements, knowledge and alienation, control mechanisms, modern expectations, and cultural meanings of food. Important constraints for food waste reduction within this group proved to be co-existing mentalities, a need for order, as well as deficient recognition of food waste as a conscious consumer effort and structures facilitating the habit of overconsumption. These constraints diminish the [Truncated]",
+      "authors": [
+        "Elisabeth Jenssen"
+      ],
+      "publication_year": 2016,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W2418300836",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4366085747",
+      "title": "The end of plastic? The EU’s directive on single-use plastics and its implementation in Poland",
+      "abstract": "We are drowning in a sea of plastic. Not only do marine animals ingest or get entangled in (micro) plastic, but it also ends up in the food chain, including in humans. This plastic comes from mainly single-use products. “Directive (EU) 2019/904 of the European Parliament and of the Council of 5 June 2019 on the reduction of the impact of certain plastic products on the environment” introduced numerous restrictions on their production. However, its effectiveness depends on national implementations that are delayed due to, inter alia, the objections of manufacturers. In this article, we present research conducted on Polish companies producing single-use plastic products, on sellers (retail outlets and food service establishments) and consumers. The results show that all study groups agree on the need to reduce the production of disposable plastics. The most frequently indicated solution is the introduction of reusable products to the market (in line with the circular economy notion), which would still be synthetic polymers. Manufacturers emphasize that promising chemical recycling technologies are emerging for all plastic waste. In addition, both consumers and producers are increasingly focused on products made of alternative materials, as consumers (especially from large cities) are increasingly averse to plastic in general, which was also pointed out by sellers. Consumers surveyed believe that the “Plastics Directive” is needed and blame the producers of disposable plastics for the condition of the environment, while manufacturers highlight irresponsible consumer behaviour and the need for more education in this regard.",
+      "authors": [
+        "Dominika Kasznik",
+        "Zofia Łapniewska"
+      ],
+      "publication_year": 2023,
+      "doi": "10.1016/j.envsci.2023.04.005",
+      "work_type": "article",
+      "cited_by_count": 79,
+      "url": "https://openalex.org/W4366085747",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4404387285",
+      "title": "Harnessing Digital Platforms for Sustainable Marketing: Strategies to Reduce Single-Use Plastics in Consumer Behaviour",
+      "abstract": "In light of rising environmental concerns, reducing single-use plastics has become an imperative goal in sustainable marketing, particularly within consumerdriven sectors. This study explores the strategic use of digital platforms to influence consumer behaviour toward minimizing single-use plastic consumption. Digital platforms offer a unique opportunity for brands to engage consumers through education, awareness campaigns, and interactive experiences that promote sustainable alternatives. By examining successful campaigns and digital strategies, this research identifies key methods for leveraging social media, e-commerce sites, and mobile applications to foster eco-friendly practices among consumers.A significant focus is placed on the role of digital storytelling, influencer partnerships, and gamification in encouraging behavioural change. Additionally, this study evaluates how transparency in digital communication regarding product materials, environmental impacts, and responsible disposal methods enhances consumer trust and loyalty toward brands committed to sustainability. The findings reveal that digital engagement, combined with educational content and incentives, can significantly reduce single-use plastic reliance by encouraging the adoption of reusable, recyclable, or compostable alternatives. By utilizing digital platforms effectively, brands can lead a shift toward more sustainable consumer habits while reinforcing their own environmental responsibility. This study provides practical recommendations for marketers to implement sustainable digital strategies, aiming to contribute to a broader environmental impact by driving substantial changes in consumer behaviour.",
+      "authors": [
+        "Adedeji Adesoye"
+      ],
+      "publication_year": 2024,
+      "doi": "10.55248/gengpi.5.1124.3102",
+      "work_type": "article",
+      "cited_by_count": 28,
+      "url": "https://openalex.org/W4404387285",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4390851927",
+      "title": "Reducing consumer food waste using green and digital technologies",
+      "abstract": "The views expressed in this publication are those of the authors and do not necessarily reflect the views of UNEP DTU Partnership or the United Nations Environment Programme. Trademark names and symbols are used in an editorial fashion with no intention on infringement of trademark or copyright laws. Mention of a commercial company or product in this document does not imply endorsement by UNEP DTU Partnership or the United Nations Environment Programme or the authors. We regret any errors or omissions that may have been unwittingly made. The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of the Secretariat of the United Nations concerning the legal status of any country, territory, city or area or of its authorities, nor concerning the delimitation of its frontiers or boundaries. Moreover, the views expressed do not necessarily represent the decision or the stated policy of the United Nations Environment Programme, nor does the citing of trade names or commercial processes constitute endorsement. CITATION UNEP DTU Partnership and United Nations Environment Programme (2021). Reducing Consumer Food Waste Using Green and Digital Technologies. Copenhagen and Nairobi.",
+      "authors": [
+        "Simon Bolwig",
+        "Anne Nygaard Tanner",
+        "Paul Riemann",
+        "Barbara Redlingshöfer"
+      ],
+      "publication_year": 2021,
+      "doi": null,
+      "work_type": "report",
+      "cited_by_count": 31,
+      "url": "https://openalex.org/W4390851927",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3205242131",
+      "title": "Preventing single-use plastic waste: Implications of different policy approaches",
+      "abstract": "Single-use plastics constitute approximately half of global plastic waste generation. Their use in consumer goods and packaging has been the focus of recent waste prevention policy due to the importance of the volumes of waste generated and the frequency with which these materials are littered. To address several externalities that emerge across the life-cycle of single-use plastics, multiple policies can be combined to constitute an effective policy mix. In several markets, market-based policy instruments and policy bans have helped to curb waste generation and littering of single-use plastics. However, the effectiveness of these interventions depends to an important extent on whether environmentally preferable substitute materials or products are available, and on whether the measures are effectively enforced. Effective policy intervention requires a policy mix that covers single-use plastics, as well as their substitutes, and that includes an emphasis on monitoring and enforcement, in order to help minimise burden-shifting of environmental impacts.",
+      "authors": [
+        "Elisabetta Cornago",
+        "Peter Börkey",
+        "Andrew Brown"
+      ],
+      "publication_year": 2021,
+      "doi": "10.1787/c62069e7-en",
+      "work_type": "report",
+      "cited_by_count": 53,
+      "url": "https://openalex.org/W3205242131",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2968693728",
+      "title": "Visceral Geographies of Household Sustainability: How Kitchen Caddies Construct (and are Constructed by) Meanings and Practices of Food Waste and Consumption",
+      "abstract": "Confronted with the economic and environmental costs of food waste, municipal-composting programs have proliferated. Some programs, (like Kiama Municipal Council’s ‘Ok Organics’), provide households with a ‘kitchen caddy’ to separate food waste that is to be collected by the council and composted. Such strategies bring residents face-to-face with food waste as they separate this food from other waste streams. Embodied research methods suggest encounters with both bins and waste, although ‘ordinary’ objects, can move people to re-consider their relationship to waste (Hawkins, 2005; Waitt & Phillips, 2016). Despite this, we have little sense of how the caddy, and contact with food waste, shapes such reflection and/or triggers new environmental subjectivities (Evans, 2012b; Metcalfe et al., 2012). Drawing on the case of Kiama Council’s waste program, this project addresses this gap. Through analysis of 15 semi-structured interviews, the research shows that the caddy’s presence including its sight, smell and decay, disrupted households, causing participants to develop strategies to regain control over their home space. While the caddy triggered slight changes towards more sustainable behaviour and alleviated the widely-felt pressures to be ‘environmental’, close encounters with food waste have not led to the revision of consumption and waste practices in more sustainable ways. Although, notably it is understanding pre-caddy histories that we can see participants had already formed, or were forming, insights into how they relate to waste, therefore already minimising waste in numerous innovative ways (e.g. composting and repurposing). This study suggests future waste minimisation policies support households in further managing of the inevitable visceralities of food waste.",
+      "authors": [
+        "Elloise R Ames"
+      ],
+      "publication_year": 2018,
+      "doi": null,
+      "work_type": "article",
+      "cited_by_count": 3,
+      "url": "https://openalex.org/W2968693728",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7208180134",
+      "title": "Determinants of Household Food Waste and Packaging Reduction Behaviour in Nova Scotia",
+      "abstract": "This research examines household food and packaging waste reduction behaviours in Nova Scotia using survey data from 750 households. The study applies the Theory of Planned Behaviour and Structural Equation Modelling to assess how financial concerns influence household food waste behaviour, investigates the role of food packaging characteristics in packaging waste management, and uses an ordinal logit model to analyze how packaging attributes relate to the magnitude of household food waste.",
+      "authors": [
+        "Prosper Kaangmenpuo Kayelle"
+      ],
+      "publication_year": 2026,
+      "doi": null,
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7208180134",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [
+    {
+      "publication_id": "W2758439376",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W3099746232",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4312635355",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W3113372391",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7164936039",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4408004818",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W3182236247",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4405040231",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W2748120862",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4392004910",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W2997960836",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4396733552",
+      "reason": "selection_limit"
+    }
+  ],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "For household food-waste reduction, the supplied evidence points to addressing everyday routines and constraints—not just raising awareness. A qualitative study of 20 young-adult households in Fredrikstad identified overconsumption habits, a need for order, co-existing mentalities, and limited recognition of food-waste reduction as a consumer effort as barriers. It does not establish which interventions reduce waste or grocery costs.",
+        "citation_ids": [
+          "W2418300836"
+        ]
+      },
+      {
+        "text": "Composting and repurposing are reported household practices for managing or minimizing food waste, but the Kiama study found that providing a kitchen caddy prompted only slight sustainable-behaviour changes and did not itself lead participants to revise consumption and waste practices. These findings do not show that caddies reduce grocery spending.",
+        "citation_ids": [
+          "W2968693728"
+        ]
+      },
+      {
+        "text": "For reducing single-use plastics, the supplied publications identify reusable products as a commonly indicated alternative and describe education, digital engagement, and incentives as possible ways to encourage adoption. They do not establish that these approaches lower household grocery costs.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285"
+        ]
+      },
+      {
+        "text": "The policy overview reports that bans and market-based instruments have curbed single-use-plastic waste or littering in some markets, while emphasizing that effectiveness depends on enforcement and the availability of preferable substitutes. This is evidence about policy outcomes, not evidence that household choices reduce costs.",
+        "citation_ids": [
+          "W3205242131"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not directly evaluate household strategies that reduce both food waste and single-use plastics while measuring grocery costs or affordability. The Nova Scotia study is described as examining financial concerns and food and packaging reduction behaviours, but its abstract gives no results or cost findings.",
+        "citation_ids": [
+          "W7208180134",
+          "W2418300836",
+          "W4366085747"
+        ]
+      },
+      {
+        "text": "The abstract on green and digital technologies for reducing consumer food waste provides publication and disclaimer information but no methods, findings, or specific interventions to assess.",
+        "citation_ids": [
+          "W4390851927"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not compare the grocery-cost effects of reusable packaging, alternative materials, or digital incentives with those of single-use products.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285",
+          "W3205242131"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "This is a preliminary synthesis of the supplied titles, metadata, and abstracts only; it is not a full-text review. The retrieved sample spans different populations and settings, and several abstracts do not report results relevant to household grocery costs.",
+        "citation_ids": [
+          "W2418300836",
+          "W2968693728",
+          "W3205242131",
+          "W7208180134",
+          "W4390851927"
+        ]
+      },
+      {
+        "text": "The young-adult household findings come from a qualitative study of 20 households in Fredrikstad, Norway, so they should not be treated as evidence that the same barriers or solutions apply to all households.",
+        "citation_ids": [
+          "W2418300836"
+        ]
+      },
+      {
+        "text": "The digital-marketing abstract reports that engagement and incentives can reduce reliance on single-use plastics, but supplies no study design, effect sizes, or cost outcomes in the abstract; the strength and affordability of the reported effects therefore cannot be assessed here.",
+        "citation_ids": [
+          "W4404387285"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "The sample supports a qualified answer about possible directions—address food-waste routines and consider reusable alternatives for plastics—but does not support a reliable answer to how households can do both without increasing grocery costs. The supplied abstracts do not report the needed combined household and cost outcomes.",
+      "citation_ids": [
+        "W2418300836",
+        "W2968693728",
+        "W4366085747",
+        "W4404387285",
+        "W7208180134"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies could evaluate household food-waste and plastic-reduction practices together and report grocery spending alongside waste outcomes, addressing the combined outcome not reported in the supplied abstracts.",
+        "citation_ids": [
+          "W2418300836",
+          "W4366085747",
+          "W7208180134"
+        ]
+      },
+      {
+        "text": "Future evaluations of reusable products and digital incentives could report household costs and compare outcomes across alternatives, since the supplied abstracts discuss adoption or waste reduction without establishing affordability.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285",
+          "W3205242131"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 4344,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 3292,
+    "output_tokens": 1052,
+    "usage_complete": true,
+    "estimated_input_tokens_upper": 18186,
+    "runtime_seconds": 8.842238,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0008552000000000001,
+      "retrieval": null,
+      "total": null
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "not_performed",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "For household food-waste reduction, the supplied evidence points to addressing everyday routines and constraints—not just raising awareness. A qualitative study of 20 young-adult households in Fredrikstad identified overconsumption habits, a need for order, co-existing mentalities, and limited recognition of food-waste reduction as a consumer effort as barriers. It does not establish which interventions reduce waste or grocery costs.",
+        "citation_ids": [
+          "W2418300836"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "Composting and repurposing are reported household practices for managing or minimizing food waste, but the Kiama study found that providing a kitchen caddy prompted only slight sustainable-behaviour changes and did not itself lead participants to revise consumption and waste practices. These findings do not show that caddies reduce grocery spending.",
+        "citation_ids": [
+          "W2968693728"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "For reducing single-use plastics, the supplied publications identify reusable products as a commonly indicated alternative and describe education, digital engagement, and incentives as possible ways to encourage adoption. They do not establish that these approaches lower household grocery costs.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "The policy overview reports that bans and market-based instruments have curbed single-use-plastic waste or littering in some markets, while emphasizing that effectiveness depends on enforcement and the availability of preferable substitutes. This is evidence about policy outcomes, not evidence that household choices reduce costs.",
+        "citation_ids": [
+          "W3205242131"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not directly evaluate household strategies that reduce both food waste and single-use plastics while measuring grocery costs or affordability. The Nova Scotia study is described as examining financial concerns and food and packaging reduction behaviours, but its abstract gives no results or cost findings.",
+        "citation_ids": [
+          "W7208180134",
+          "W2418300836",
+          "W4366085747"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The abstract on green and digital technologies for reducing consumer food waste provides publication and disclaimer information but no methods, findings, or specific interventions to assess.",
+        "citation_ids": [
+          "W4390851927"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not compare the grocery-cost effects of reusable packaging, alternative materials, or digital incentives with those of single-use products.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285",
+          "W3205242131"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "This is a preliminary synthesis of the supplied titles, metadata, and abstracts only; it is not a full-text review. The retrieved sample spans different populations and settings, and several abstracts do not report results relevant to household grocery costs.",
+        "citation_ids": [
+          "W2418300836",
+          "W2968693728",
+          "W3205242131",
+          "W7208180134",
+          "W4390851927"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "limitations",
+        "text": "The young-adult household findings come from a qualitative study of 20 households in Fredrikstad, Norway, so they should not be treated as evidence that the same barriers or solutions apply to all households.",
+        "citation_ids": [
+          "W2418300836"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "limitations",
+        "text": "The digital-marketing abstract reports that engagement and incentives can reduce reliance on single-use plastics, but supplies no study design, effect sizes, or cost outcomes in the abstract; the strength and affordability of the reported effects therefore cannot be assessed here.",
+        "citation_ids": [
+          "W4404387285"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "recommendations",
+        "text": "Future studies could evaluate household food-waste and plastic-reduction practices together and report grocery spending alongside waste outcomes, addressing the combined outcome not reported in the supplied abstracts.",
+        "citation_ids": [
+          "W2418300836",
+          "W4366085747",
+          "W7208180134"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C12",
+        "kind": "recommendations",
+        "text": "Future evaluations of reusable products and digital incentives could report household costs and compare outcomes across alternatives, since the supplied abstracts discuss adoption or waste reduction without establishing affordability.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285",
+          "W3205242131"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C13",
+        "kind": "assessment",
+        "text": "The sample supports a qualified answer about possible directions—address food-waste routines and consider reusable alternatives for plastics—but does not support a reliable answer to how households can do both without increasing grocery costs. The supplied abstracts do not report the needed combined household and cost outcomes.",
+        "citation_ids": [
+          "W2418300836",
+          "W2968693728",
+          "W4366085747",
+          "W4404387285",
+          "W7208180134"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W3131819715",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2418300836",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4366085747",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4404387285",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4390851927",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3205242131",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2968693728",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W7208180134",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "mechanical_checks_passed": true,
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "965b0b21d8e439e331d34c21a1f0bc32b3ebc727190670537c8daca556c93cbd"
+  },
+  "evidence_outcome": {
+    "insufficient_evidence": true,
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not directly evaluate household strategies that reduce both food waste and single-use plastics while measuring grocery costs or affordability. The Nova Scotia study is described as examining financial concerns and food and packaging reduction behaviours, but its abstract gives no results or cost findings.",
+        "citation_ids": [
+          "W7208180134",
+          "W2418300836",
+          "W4366085747"
+        ]
+      },
+      {
+        "text": "The abstract on green and digital technologies for reducing consumer food waste provides publication and disclaimer information but no methods, findings, or specific interventions to assess.",
+        "citation_ids": [
+          "W4390851927"
+        ]
+      },
+      {
+        "text": "The supplied abstracts do not compare the grocery-cost effects of reusable packaging, alternative materials, or digital incentives with those of single-use products.",
+        "citation_ids": [
+          "W4366085747",
+          "W4404387285",
+          "W3205242131"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The sample supports a qualified answer about possible directions—address food-waste routines and consider reusable alternatives for plastics—but does not support a reliable answer to how households can do both without increasing grocery costs. The supplied abstracts do not report the needed combined household and cost outcomes.",
+      "citation_ids": [
+        "W2418300836",
+        "W2968693728",
+        "W4366085747",
+        "W4404387285",
+        "W7208180134"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  }
+}

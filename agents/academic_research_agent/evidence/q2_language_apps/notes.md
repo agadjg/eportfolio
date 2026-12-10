@@ -1,19 +1,21 @@
 # Run notes
 
-## Old-prompt plan
+# Original model: gpt-4o-mini
+
+## Old-prompt plan run on gpt-4o-mini
 - Date: 9/12/2026
 - Commit: 70cbfd1
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q2_language_apps --output evidence/q2_language_apps/old_prompt_plan.json 
 - Result status (accepted / rejected): accepted
 - Tokens / cost: not recorded by the planner evaluation script; one gpt-4o-mini call
 
-Notes: The initial planner generated 3 subquestions.
+**Notes:** The initial planner generated 3 subquestions.
 Overall, a good basis. The questions are distinct and useful and capture the important aspects of the research question. However, they are narrowing to Duolingo only, as predicted. Other apps and mobile-assisted language learning terms do not appear. Does not cover learner groups and specific skills such as vocabulary, listening or speaking. Also, engagement is used as a cause of proficiency, but it is not an outcome. Positive bias: "successful language learning outcomes" and "contribute most significantly" assume the app works.
 Each query is just the subquestion turned into search words, and the reasoning repeats the subquestions rather than justifying the choices. Plan lean positive. 
 
 Q2 Duolingo-only and positive assumption confirmed
 
-## Baseline run
+## Baseline run on gpt-4o-mini
 - Date: 9/12/2026
 - Commit: d8678fb
 - Command (all flags): python -m agent.baseline --question "How is the use of language learning apps such as Duolingo associated with language learning outcomes?" --output-dir evidence/q2_language_apps/baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.15 --output-usd-per-million 0.60
@@ -23,17 +25,47 @@ Q2 Duolingo-only and positive assumption confirmed
 - Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.b, accessed 9 December 2026)
 - Estimated cost: LLM $0.00078; retrieval and total not computed (OpenAlex is free)
 - Runtime: 13.1 s
-- Verification: claim support not checked and human review required
 
-Notes: 20 publications found, 8 were selected. All 8 papers are related to the language learning apps. 
-5 centre on Duolingo, 1 compares Babbel, Memrise and Duolingo, and 1 evaluates language apps in general. 
-However, one is Duolingo's spaced repetition model (an algorithm paper) and one reports a negative case (gamification misuse). 
-The synthesis judged the evidence sufficient, concluding the apps are "associated with positive language learning outcomes, particularly in terms of engagement, proficiency, and learner autonomy". 
-5 claims, 2 evidence gaps, 2 limitations, 0 contradictions.
+**Notes:** 20 publications found, 8 were selected. All 8 papers are related to the language learning apps. 
+5 centre on Duolingo, 1 compares Babbel, Memrise and Duolingo, and 1 evaluates language apps in general. However, one is Duolingo's spaced repetition model (an algorithm paper) and one reports a negative case (gamification misuse). 
+The synthesis judged the evidence sufficient, concluding the apps are "associated with positive language learning outcomes, particularly in terms of engagement, proficiency, and learner autonomy". 5 claims, 2 evidence gaps, 2 limitations, 0 contradictions.
 
 Baseline: evidence judged sufficient, leans positive and counts engagement and autonomy as outcomes
 
+# New models: gpt-6-luna, reasoning effort none
 
-## Adaptive run (later)
+## Baseline run NEW MODEL gpt-6-luna
+- Date: 10/12/2026
+- Commit: 1d025d3
+- Command (all flags): python -m agent.baseline --question "How is the use of language learning apps such as Duolingo associated with language learning outcomes?" --output-dir evidence/q2_language_apps/baseline_run_gpt6luna --year-from 2015 --year-to 2026 --input-usd-per-million 0.10 --output-usd-per-million 0.50
+- Stop status: completed
+- API calls / retrieval calls: 2 / 1
+- Input / output tokens: 3,047 / 1,349 (usage complete)
+- Price rates used and source: $0.10 / $0.50 per 1M input / output tokens (OpenAI, n.d.b)
+- Estimated cost: LLM $0.00098, retrieval and total not computed (OpenAlex is free)
+- Runtime: 12.7 s
 
-## New-prompt plan (later)
+**Evidence found**: The same 8 papers were selected as in the gpt-4o-mini baseline, and input tokens are almost identical (3,047 vs 3,049), so the differences come from the model and reasoning setting only.
+**Results**: gpt-6-luna gives a more qualified answer: favourable outcomes are reported in some studies, real-life interaction matters, and gamification can distract. It states limitation of the abstracts to conclude that Duolingo use generally improves learning. Interestingly, it also separates the outcomes from non-outcomes. The earlier mentioned  spaced-repetition paper is treated as a model and engagement study, and the app-evaluation paper as design, not learner outcomes.
+**Comparison**: Both models judged the evidence sufficient. gpt-6-luna: 5 claims, 3 evidence gaps, 4 limitations, 3 recommendations (gpt-4o-mini: 5, 2, 2, 0).
+
+Baseline: Overall, gpt-6-luna has sufficient and qualified evidence. The initial positivity bias and engagement-as-outcome was not repeated. 
+
+
+## Adaptive run on gpt-6-luna
+- Date: 10/12/2026
+- Commit: 1d025d3
+- Command: python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is the use of language learning apps such as Duolingo associated with language learning outcomes?" --reports-dir evidence/q2_language_apps/adaptive_run_gpt6luna
+- Stop status: coverage_met after iteration 1 (no requery needed)
+- API calls / tokens: 6 / 9,920 (limit 15,000)
+- Estimated cost: not computed by the adaptive agent; at $0.10 / $0.50 between $0.0010 and $0.0050 (only total tokens recorded)
+- Runtime: 21.9 s
+- Output files: research_state_20261210_140534_086492.json, human_review_20261210_140534_086492.csv
+
+**Evidence found**: 2 subquestions which reported associations; how studies measure app use and outcomes. Also queries added "mobile assisted language learning" beyond Duolingo. Also, the plan differs from the Q2 planner-only run with the same settings (evidence/smoke_test_gpt6luna/q2_planner_effort_none.json).
+
+**Results**: 5 publications, all 2022–2024 and 3 of 3 screened relevant for each subquestion. Direct outcome evidence is one 3-month Duolingo study (48 learners, Spanish) with gains across skills. A 1-year MALL programme measured attitudes and self-regulation, and a qualitative study reports gamification misuse. The assessment was judged as sufficient with a qualified answer, stating that it does not establish causal effects and that how app use is measured is poorly reported. 3 claims, 3 evidence gaps, 3 limitations, 2 recommendations.
+
+Adaptive gpt-6-luna: Overall, sufficient evidence with qualifications, more than only Duolingo but subquestion 2 regarding measurement is answered mostly by gaps.
+
+## New-prompt plan NEW MODEL gpt-6-luna

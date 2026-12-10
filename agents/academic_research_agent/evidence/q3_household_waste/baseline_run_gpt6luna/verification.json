@@ -1,0 +1,220 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "For household food-waste reduction, the supplied evidence points to addressing everyday routines and constraints—not just raising awareness. A qualitative study of 20 young-adult households in Fredrikstad identified overconsumption habits, a need for order, co-existing mentalities, and limited recognition of food-waste reduction as a consumer effort as barriers. It does not establish which interventions reduce waste or grocery costs.",
+      "citation_ids": [
+        "W2418300836"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Composting and repurposing are reported household practices for managing or minimizing food waste, but the Kiama study found that providing a kitchen caddy prompted only slight sustainable-behaviour changes and did not itself lead participants to revise consumption and waste practices. These findings do not show that caddies reduce grocery spending.",
+      "citation_ids": [
+        "W2968693728"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "For reducing single-use plastics, the supplied publications identify reusable products as a commonly indicated alternative and describe education, digital engagement, and incentives as possible ways to encourage adoption. They do not establish that these approaches lower household grocery costs.",
+      "citation_ids": [
+        "W4366085747",
+        "W4404387285"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "The policy overview reports that bans and market-based instruments have curbed single-use-plastic waste or littering in some markets, while emphasizing that effectiveness depends on enforcement and the availability of preferable substitutes. This is evidence about policy outcomes, not evidence that household choices reduce costs.",
+      "citation_ids": [
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not directly evaluate household strategies that reduce both food waste and single-use plastics while measuring grocery costs or affordability. The Nova Scotia study is described as examining financial concerns and food and packaging reduction behaviours, but its abstract gives no results or cost findings.",
+      "citation_ids": [
+        "W7208180134",
+        "W2418300836",
+        "W4366085747"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "The abstract on green and digital technologies for reducing consumer food waste provides publication and disclaimer information but no methods, findings, or specific interventions to assess.",
+      "citation_ids": [
+        "W4390851927"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not compare the grocery-cost effects of reusable packaging, alternative materials, or digital incentives with those of single-use products.",
+      "citation_ids": [
+        "W4366085747",
+        "W4404387285",
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "This is a preliminary synthesis of the supplied titles, metadata, and abstracts only; it is not a full-text review. The retrieved sample spans different populations and settings, and several abstracts do not report results relevant to household grocery costs.",
+      "citation_ids": [
+        "W2418300836",
+        "W2968693728",
+        "W3205242131",
+        "W7208180134",
+        "W4390851927"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "The young-adult household findings come from a qualitative study of 20 households in Fredrikstad, Norway, so they should not be treated as evidence that the same barriers or solutions apply to all households.",
+      "citation_ids": [
+        "W2418300836"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "The digital-marketing abstract reports that engagement and incentives can reduce reliance on single-use plastics, but supplies no study design, effect sizes, or cost outcomes in the abstract; the strength and affordability of the reported effects therefore cannot be assessed here.",
+      "citation_ids": [
+        "W4404387285"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "recommendations",
+      "text": "Future studies could evaluate household food-waste and plastic-reduction practices together and report grocery spending alongside waste outcomes, addressing the combined outcome not reported in the supplied abstracts.",
+      "citation_ids": [
+        "W2418300836",
+        "W4366085747",
+        "W7208180134"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "recommendations",
+      "text": "Future evaluations of reusable products and digital incentives could report household costs and compare outcomes across alternatives, since the supplied abstracts discuss adoption or waste reduction without establishing affordability.",
+      "citation_ids": [
+        "W4366085747",
+        "W4404387285",
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "assessment",
+      "text": "The sample supports a qualified answer about possible directions—address food-waste routines and consider reusable alternatives for plastics—but does not support a reliable answer to how households can do both without increasing grocery costs. The supplied abstracts do not report the needed combined household and cost outcomes.",
+      "citation_ids": [
+        "W2418300836",
+        "W2968693728",
+        "W4366085747",
+        "W4404387285",
+        "W7208180134"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W3131819715",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2418300836",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4366085747",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404387285",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4390851927",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3205242131",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2968693728",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7208180134",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "965b0b21d8e439e331d34c21a1f0bc32b3ebc727190670537c8daca556c93cbd"
+}

@@ -1,5 +1,8 @@
 # Run notes
 
+# Original model: gpt-4o-mini
+
+## Old-prompt plan run on gpt-4o-mini
 - Date: 9/12/2026
 - Commit: 70cbfd1
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q3_household_waste --output evidence/q3_household_waste/old_prompt_plan.json
@@ -12,7 +15,7 @@ Each query is just the subquestion turned into search words, and the reasoning r
 
 Q3 cost-neutral assumption, drift to one topic.
 
-## Baseline run
+## Baseline run on gpt-4o-mini
 - Date: 9/12/2026
 - Commit: d8678fb
 - Command (all flags): python -m agent.baseline --question "How can households reduce food waste and single-use plastics without driving up grocery costs?" --output-dir evidence/q3_household_waste/baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.15 --output-usd-per-million 0.60
@@ -33,6 +36,42 @@ The synthesis judged the evidence insufficient and stating that further research
 
 Baseline: evidence insufficient, cost aspect is missing, half the papers drift to industry and policy
 
-## Adaptive run (later)
+# New Model: gpt-6-luna, reasoning effort none
 
-## New-prompt plan (later)
+## Baseline run NEW MODEL gpt-6-luna, reasoning effort none
+- Date: 10/12/2026
+- Commit: 1d025d3
+- Command (all flags): python -m agent.baseline --question "How can households reduce food waste and single-use plastics without driving up grocery costs?" --output-dir evidence/q3_household_waste/baseline_run_gpt6luna --year-from 2015 --year-to 2026 --input-usd-per-million 0.10 --output-usd-per-million 0.50
+- Stop status: completed
+- API calls / retrieval calls: 2 / 1
+- Input / output tokens: 3,292 / 1,052 (usage complete)
+- Price rates used and source: $0.10 / $0.50 per 1M input / output tokens (OpenAI, n.d.b)
+- Estimated cost: LLM $0.00086; retrieval and total not computed (OpenAlex is free)
+- Runtime: 8.8 s
+
+**Evidence found**: The same 8 papers were selected as in the gpt-4o-mini baseline (3,292 vs 3,294 input tokens).
+**Results**: gpt-6-luna names the missing aspects such as no abstract evaluates household strategies for both goals while measuring grocery costs, and none compares the cost of reusable and single-use options. It also flags one abstract as containing no findings (green and digital technologies). The policy paper is used for bans and market instruments, not household practice. 4 claims, 3 evidence gaps, 3 limitations, 2 recommendations. 
+**Comparison**: Both models judged the evidence insufficient. Output about 1.9 times longer than gpt-4o-mini (1,052 vs 568 tokens).
+
+Baseline gpt-6-luna: evidence insufficient, cost gap named explicitly, the paper sample still drifts to industry and policy
+
+## Adaptive run: gpt-6-luna
+- Date: 10/12/2026
+- Commit: 1d025d3
+- Model: gpt-6-luna, reasoning effort none (code defaults; not recorded in the state file)
+- Command: python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How can households reduce food waste and single-use plastics without driving up grocery costs?" --reports-dir evidence/q3_household_waste/adaptive_run_gpt6luna
+- Stop status: coverage_met after iteration 1 (no requery needed)
+- API calls / tokens: 6 / 10,526 (limit 15,000)
+- Estimated cost: not computed by the adaptive agent; at $0.10 / $0.50 between $0.0011 and $0.0053 (only total tokens recorded)
+- Runtime: 21.6 s
+- Output files: research_state_20261210_140630_289324.json, human_review_20261210_140630_289324.csv
+
+**Results**: 2 subquestions, one per goal, each with the cost condition built in ("while keeping grocery costs from increasing"). The plan differs from the Q3 planner-only run with the same settings.
+**Evidence found**: 6 publications, 2022–2024, related to household, consumption, and reusable-packaging review. Less drift to industry and policy than in the baseline. 3 of 3 screened relevant for each subquestion. Supported by data on proactive food management, a smart-fridge proposal, plastic-free shopping interviews, and a Canadian survey showing interest in reusable bulk products but little willingness to pay more.
+
+**Comparison and Inconsistency:** the assessment marks the evidence sufficient, but its own text says the abstracts do not establish the cost condition, and all 3 gaps say no study measures actual grocery costs. The baseline calls the same question insufficient.
+5 claims, 3 evidence gaps, 4 limitations, 2 recommendations.
+
+Adaptive gpt-6-luna: better-targeted papers than the baseline, but "sufficient" conflicts with its own gaps on cost
+
+## New-prompt plan NEW MODEL gpt-6-luna

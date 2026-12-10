@@ -1,0 +1,249 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "Some supplied studies report favorable language-learning outcomes associated with Duolingo use: a quasi-experimental study of fifth-grade English learners found higher achievement-test scores in Duolingo-supported, teacher-guided instruction than in textbook-based instruction, and a mixed-methods study reports examining speaking proficiency with pre-, post-, and attainment tests and a control group, with findings described positively. These results are promising but do not establish that app use alone caused the outcomes.",
+      "citation_ids": [
+        "W7225415795",
+        "W4393118245"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "A qualitative study of language experts learning a third language reports that participants who supplemented Duolingo with real-life interaction made more progress than those relying solely on the app. This suggests outcomes may depend on how the app is combined with other learning activities; the abstract does not establish a causal effect.",
+      "citation_ids": [
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "The supplied evidence also describes possible downsides: a qualitative study of Duolingo users reports that fixation on gamification can distract from learning and negatively affect learning performance. This is a reported risk, not an estimate of how often it occurs or a causal effect measured across learners.",
+      "citation_ids": [
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "claims",
+      "text": "A study using Duolingo data reports that a spaced-repetition model improved prediction of student recall rates and increased daily engagement in an operational user study. These findings concern a model and engagement, respectively; they do not directly demonstrate improved language-learning outcomes from app use.",
+      "citation_ids": [
+        "W2514897959"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "claims",
+      "text": "An app-evaluation study concludes that Duolingo and two other apps can help with basic and intermediate learning, but evaluates app design, content, and pedagogy rather than measuring learner outcomes. It therefore offers contextual support, not direct evidence of effectiveness.",
+      "citation_ids": [
+        "W4398775903"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "evidence_gaps",
+      "text": "Several supplied abstracts do not report outcome results or effect estimates: the Arabic study says it compares outcomes, motivation, and activity with traditional teaching but gives no results in the abstract; the speaking study describes its design and positive conclusions without numerical results; and the expert-perception study gives no quantified outcome measures.",
+      "citation_ids": [
+        "W7154048132",
+        "W4393118245",
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "evidence_gaps",
+      "text": "The abstracts provide limited information for comparing outcomes across learner ages, languages, proficiency levels, app-use intensity, and follow-up periods. The speaking study itself calls for longitudinal and comparative research, while the primary-school study concerns one school context.",
+      "citation_ids": [
+        "W4393118245",
+        "W7225415795"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not establish whether reported gains persist over time or generalize to comprehensive language proficiency beyond the specific outcomes described, such as achievement-test scores or speaking proficiency.",
+      "citation_ids": [
+        "W7225415795",
+        "W4393118245"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "limitations",
+      "text": "This is a preliminary synthesis of the supplied titles, metadata, and abstracts only; it is not a systematic review or full-text assessment. The retrieved sample includes app evaluations, qualitative studies, a model-development study, and a small number of outcome comparisons, so its findings should not be treated as a comprehensive estimate of app effectiveness.",
+      "citation_ids": [
+        "W4398775903",
+        "W4224330647",
+        "W2514897959",
+        "W7225415795"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "limitations",
+      "text": "The primary-school comparison is quasi-experimental and uses a researcher-designed achievement test in one semi-urban school; the abstract does not describe random assignment or longer-term follow-up. Its result may not generalize to other learners or settings.",
+      "citation_ids": [
+        "W7225415795"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "limitations",
+      "text": "The gamification-misuse study draws on forum content and interviews with 15 users, and the third-language study explores perceptions and practices of 19 language experts. These qualitative samples illuminate experiences but do not quantify population-level outcome effects.",
+      "citation_ids": [
+        "W4224330647",
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C12",
+      "kind": "limitations",
+      "text": "The spaced-repetition study reports improved recall prediction and daily engagement, not a direct comparison of language proficiency outcomes attributable to using Duolingo.",
+      "citation_ids": [
+        "W2514897959"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C13",
+      "kind": "recommendations",
+      "text": "Future studies could report fuller outcome statistics and use clearly described comparison designs, including follow-up measures, to assess whether gains persist and how they vary by language skill and learner context; these needs are reflected in the limited outcome reporting and the stated call for longitudinal and comparative work.",
+      "citation_ids": [
+        "W7154048132",
+        "W4393118245",
+        "W7225415795"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C14",
+      "kind": "recommendations",
+      "text": "Future evaluations could distinguish app-only use from app-supported instruction and from use supplemented by real-life interaction, since the supplied studies describe teacher-guided classroom use and greater progress among learners who added real-life interaction.",
+      "citation_ids": [
+        "W7225415795",
+        "W4415829824"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C15",
+      "kind": "recommendations",
+      "text": "Future outcome studies could measure whether gamification-related distraction affects learning performance alongside engagement, because the supplied qualitative study identifies this as a potential risk but does not quantify its prevalence or effect.",
+      "citation_ids": [
+        "W4224330647"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C16",
+      "kind": "assessment",
+      "text": "The sample supports a qualified answer: some supplied studies report favorable outcomes for Duolingo-supported learning, while qualitative evidence points to the importance of complementary interaction and a possible distraction risk from gamification. However, the abstracts provide too little consistent, quantified, and long-term evidence to conclude that Duolingo use generally improves language outcomes or to estimate the size of any effect.",
+      "citation_ids": [
+        "W7225415795",
+        "W4393118245",
+        "W4415829824",
+        "W4224330647",
+        "W7154048132"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4398775903",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7154048132",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4224330647",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4393118245",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2611876498",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2514897959",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4415829824",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W7225415795",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "106b28f06ae8602f772ec2e6d4f76901fd78b25de76cee41ca0dc4e49a0fda0a"
+}

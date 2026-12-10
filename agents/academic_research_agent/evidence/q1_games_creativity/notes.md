@@ -1,6 +1,8 @@
 # Run notes
 
-## Old-prompt plan
+# Original model: gpt-4o-mini
+
+## Old-prompt plan run on gpt-4o-mini
 - Date: 9/12/2026
 - Commit: 70cbfd1 
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q1_games_creativity --output evidence/q1_games_creativity/old_prompt_plan.json
@@ -13,7 +15,7 @@ Each query is just the subquestion turned into search words, and the reasoning r
 
 Q1 positivity predicted and confirmed
 
-## Baseline run
+## Baseline run on gpt-4o-mini
 - Date:  9/12/2026
 - Commit: b5ee2e9
 - Command (all flags): python -m agent.baseline --question "How is digital game engagement associated with creative personality traits among teenagers?" --output-dir evidence/q1_games_creativity/baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.15 --output-usd-per-million 0.60 
@@ -30,6 +32,56 @@ The synthesis judged the evidence insufficient stating that the literature "lack
 
 Baseline: evidence insufficient. It drifts into addiction and general digital life. 
 
-## Adaptive run (later)
+# New Model: gpt-6-luna, reasoning effort none
 
-## New-prompt plan (later)
+## Adaptive run based on the smoke_test NEW MODEL gpt-6-luna
+
+- Date: 2026-12-10
+- Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is digital game engagement associated with creative personality traits among teenagers?" --reports-dir evidence/smoke_test_gpt6luna/q1_adaptive_run
+- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
+- Cost estimate: Cost range $0.0013-$0.0067 
+- API calls / tokens: 9 / 13,321 (limit 15,000)
+- Result: finished, status operational_limit_reached (iteration limit, 2 of 2), subq1 unresolved
+- Output files: evidence/smoke_test_gpt6luna/q1_adaptive_run/research_state_20261210_094909_647338.json and human_review_20261210_094909_647338.csv; literature report in reports/literature_report_20261210_094909.txt
+
+**Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
+**Evidence found**: 8 publications
+**Results**:
+One requery ran for subq1 added "correlational study", but resulted in one relevant paper, while subq2 had 3 relevant papers. Most papers center around gaming disorder, general personality, streaming or mindfulness but none covers on creative traits. Also, there is a record duplication that was not merged. The title is the same "Does video game playing stimulate mindfulness?" but it has different OpenAlex IDs (W7117548651, W7118985357) linking to different publication pages. 
+**Comparison**: The assessment judge concluded that evidence is insufficient "none of the abstracts reports the requested association", which is consistent with gpt-4o-mini Q1 baseline.
+
+## Q1 baseline run
+- Date: 2026-12-10
+- Commit: 525e396
+- Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.baseline --question "How is digital game engagement associated with creative personality traits among teenagers?" --output-dir evidence/smoke_test_gpt6luna/q1_baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.10 --output-usd-per-million 0.50
+- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
+- Calls / tokens: 2 (1 retrieval, 1 synthesis) / 3,268 in, 678 out
+- Cost estimate: $0.00067 (LLM only, total null, no retrieval rate given)
+- Result: completed
+- Stages exercised: OpenAlex retrieval, synthesis (Responses API)
+- Output folder: evidence/smoke_test_gpt6luna/q1_baseline_run/
+
+**Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
+**Evidence found**: 8 publications
+**Results**: gpt-6-luna is more specific in naming the missing aspects such as no teenage sample, no creativity measures. It also labels the addiction study as "not the requested outcome" vs focusing wrongly on addiction. It also warns that the eSports survey does not show causation.
+**Comparison**: The same 8 selected papers were retrieved as in the gpt-4o-mini Q1 baseline results. The input tokens are also almost identical (3,268 vs 3,270), so the differences come from the model itself and reasoning setting only. The evidence was judged as insufficient on both cases.
+
+## Q1 adaptive run with input parser
+- Date: 2026-12-10
+- Commit: 525e396
+- Parser output printed in terminal only:
+Interpreted research request: "research_question": "How is digital game engagement associated with creative personality traits among teenagers?", "min_citations": 0, "year_from": 2015, "year_to": 2026
+- Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.main --max-iterations 2 --question "How is digital game engagement associated with creative personality traits among teenagers? Only publications from 2015 to 2026." --reports-dir evidence/smoke_test_gpt6luna/q1_parser_run
+- API calls / tokens: 9 / 13,757 recorded; the input parser call is not counted in the state, so 10 calls in total
+- Cost estimate: $0.0014–$0.0069 (only total tokens recorded, parser call excluded)
+- Result: status coverage_met after 2 iterations: coverage subq1: 3, subq2: 2
+- Output files: evidence/smoke_test_gpt6luna/q1_parser_run/research_state_20261210_111844_296262.json and human_review_20261210_111844_296262.csv
+
+**Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers? Only publications from 2015 to 2026."
+**Evidence found**: 8 publications from 2018–2023.
+**Results**: The parser separated the year range from the question. The planner received the same question as in the structured-input run, however, it generated different subquestions and queries. 
+Interestingly, the new model did not provide the same plan twice. Only 4 of 8 publications overlap with that run. There are 3 qualified claims focused on broad personality traits in teenage samples (aged 16–19 and 12–17) and gaps stating that no study measures creative personality directly.
+**Comparison**: The evidence was still insufficient.
+
+
+## New-prompt plan with gpt-6-luna

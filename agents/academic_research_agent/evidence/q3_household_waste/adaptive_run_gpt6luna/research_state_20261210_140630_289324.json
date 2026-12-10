@@ -1,0 +1,411 @@
+{
+  "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+  "plan": {
+    "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "Which household practices reduce food waste while keeping grocery costs from increasing?"
+      },
+      {
+        "id": "subq2",
+        "question": "Which household practices reduce single-use plastic consumption while keeping grocery costs from increasing?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "household food waste prevention practices grocery expenditure cost savings",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "household single-use plastic reduction practices grocery costs reusable packaging",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The RQ asks how households can reduce two distinct forms of waste without increasing grocery costs. Subq1 focuses on food-waste-reduction practices and their cost implications; subq2 separately addresses single-use plastics and grocery costs. Keeping the facets distinct avoids conflating interventions while preserving the household setting and the cost constraint."
+  },
+  "plan_history": [
+    {
+      "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "Which household practices reduce food waste while keeping grocery costs from increasing?"
+        },
+        {
+          "id": "subq2",
+          "question": "Which household practices reduce single-use plastic consumption while keeping grocery costs from increasing?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "household food waste prevention practices grocery expenditure cost savings",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "household single-use plastic reduction practices grocery costs reusable packaging",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The RQ asks how households can reduce two distinct forms of waste without increasing grocery costs. Subq1 focuses on food-waste-reduction practices and their cost implications; subq2 separately addresses single-use plastics and grocery costs. Keeping the facets distinct avoids conflating interventions while preserving the household setting and the cost constraint."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "household food waste prevention practices grocery expenditure cost savings",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "household single-use plastic reduction practices grocery costs reusable packaging",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4387580364",
+      "title": "Does household food waste prevention and reduction depend on bundled motivation and food management practices?",
+      "abstract": "The paper categorises households based on their motivations and management practices towards reducing food waste, examines the factors that differentiate households that use specific food management practices and motivation bundles, and evaluates the effect of motivations and food management practices on household food waste. Using data from households in the United Kingdom, three bundles of motivation (saving, environmental considerations and emotions) and management practices (plan, inspect and proactive) are elicited. The results show that the single predominant management practice is “inspect” while “environmental considerations” was the most common motivation. We find evidence that different motivation bundles, as well as management bundles are used in a complementary manner. The results show that of the three management bundles, being proactive is more likely to result in reducing food waste. On the other hand, considerations for the environment and negative emotion that arise after food is wasted increases the desire to reduce waste. This study highlights the interdependent nature of motivations and practices and could guide public policy and awareness campaigns for more targeted and effective waste reduction strategies. Targeted public awareness campaigns emphasising the environmental impact of food waste and educational programs integrated into existing initiatives could effectively reduce household food waste in the UK.",
+      "authors": [
+        "Toritseju Begho",
+        "Olusegun Fadare"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.clrc.2023.100142",
+      "work_type": "article",
+      "cited_by_count": 33,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines household food-waste reduction practices and motivations, including saving as a motivation, making it relevant to reducing waste without increasing grocery costs. It does not report whether the practices actually lower or maintain grocery spending.",
+      "key_findings": [
+        "Using UK household data, the study finds that proactive food-management practices are more likely to reduce food waste, and that motivations and management practices operate in complementary bundles.",
+        "Saving, environmental considerations, and emotions are identified as motivation bundles; the abstract does not report effects on grocery costs."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not establish whether proactive practices reduce food waste while keeping grocery costs from increasing."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4226128008",
+      "title": "Smart strategies for household food waste management",
+      "abstract": "The total quantity of food waste in the European Union has been estimated at around 88 million tons per year. 53% of waste is thrown out by households; among this, up to 45,8% is avoidable and strictly related to users’ awareness and behavior. In this context, the present research work aims to develop an integrated system able to reduce household food waste. It consists of a smart fridge able to track the stocks, a web application, and a set of services aimed at guiding the user in the food-related daily activities (proper food storage, purchase planning, etc.). Expiration date traceability and proper information management are the cornerstones of the proposed system. The system usability has been evaluated by a group of potential users; their feedback were also the basis of the environmental and economic analysis of the innovative system; the results show great potentialities in both fields.",
+      "authors": [
+        "Federica Cappelletti",
+        "Alessandra Papetti",
+        "Marta Rossi",
+        "Michele Germani"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.1016/j.procs.2022.01.286",
+      "work_type": "conference-paper",
+      "cited_by_count": 39,
+      "relevance_score": 4,
+      "relevance_justification": "Directly proposes a household food-waste management system involving stock tracking, purchase planning, and storage guidance, and reports an economic analysis. This bears on both waste reduction and grocery costs, although the abstract gives no specific cost results.",
+      "key_findings": [
+        "The proposed system combines a stock-tracking smart fridge, web application, and services for activities such as proper storage and purchase planning.",
+        "Potential users evaluated usability, and their feedback informed environmental and economic analyses; the abstract reports potential in both fields but provides no specific outcomes."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not specify whether the system reduces grocery spending or prevents costs from increasing."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4392199292",
+      "title": "Household food waste—the origin, level, structure and methods of prevention",
+      "abstract": "Food waste is one of the major problems that humanity needs to solve. The gargantuan amount of food wasted each year, estimated at around 1 billion tonnes, creates a range of environmental, economic and ethical problems. Unfortunately, food is wasted to the greatest extent by households. To a Lesser extent, food is wasted by producers or intermediaries. Therefore, the aim of this article is first and foremost to identify the causes of food waste by households. To do this, a conceptual framework has been adopted. It assumes that household food waste originates in three predictable stages—when shopping, storing and serving. In other words, households waste food because they do not prepare the food they purchase, they do not serve the food they prepare, and they do not consume the food they serve. The considerations in the paper are based on the available literature and secondary data.",
+      "authors": [
+        "Bartłomiej Pierański",
+        "Ľuboš Smutka"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18559/978-83-8211-209-2/11",
+      "work_type": "book-chapter",
+      "cited_by_count": 0,
+      "relevance_score": 3,
+      "relevance_justification": "Provides a framework for understanding household food waste across shopping, storage, and serving, which can inform prevention practices. It does not directly evaluate which practices reduce waste or their effect on grocery costs.",
+      "key_findings": [
+        "Based on literature and secondary data, the article frames household food waste as arising at three stages: shopping, storing, and serving.",
+        "It attributes waste to food being purchased but not prepared, prepared but not served, or served but not consumed."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract identifies stages and causes of waste but does not evaluate specific practices for reducing it or their effects on grocery costs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388065387",
+      "title": "The emergence of plastic-free grocery shopping: Understanding opportunities for practice transformation",
+      "abstract": "Despite consumer concern for sustainability, avoiding plastic packaging, particularly in food shopping, is difficult due to its pervasiveness and usefulness. Yet achieving changes in consumer behaviour is an important part of environmental management approaches towards a circular economy and plastic reduction. This research explores how everyday food shopping practices might adapt and evolve to become more sustainable through consumers avoiding, reducing, or replacing plastic packaging in their grocery shopping. This qualitative research, based on eighteen semi-structured interviews with sustainably-oriented consumers, finds that plastic-free shopping practices are challenging for even committed practitioners. However, we illuminate four mechanisms representing 'bright spots' (i.e., points of optimism) that offer specific opportunities for environmental management. We define these as destabilisation, envisioning, emotional connection and adaptation. Destabilisation and envisioning help with recruitment of practitioners to plastic-free shopping, and emotional connection and adaptation help support practitioner loyalty and commitment. Further, consumer reflexivity and habituated sustainable-orientation supports practice recruitment, stabilisation and transition. We discuss the implications of our findings for environmental management approaches to 'behaviour change', focusing on the role of policymakers, social marketers, retailers, and manufacturers in fostering competitive, stable plastic-free grocery shopping.",
+      "authors": [
+        "Joya A. Kemper",
+        "Fiona Spotswood",
+        "Samantha K. White"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.jenvman.2023.119290",
+      "work_type": "article",
+      "cited_by_count": 28,
+      "relevance_score": 4,
+      "relevance_justification": "Directly investigates how consumers adapt grocery-shopping practices to avoid, reduce, or replace plastic packaging, a central part of the overall question. It does not address grocery costs.",
+      "key_findings": [
+        "Interviews with 18 sustainability-oriented consumers found that plastic-free grocery shopping is challenging even for committed practitioners.",
+        "The study identifies destabilisation, envisioning, emotional connection, and adaptation as mechanisms that can support recruitment to and continued practice of plastic-free shopping."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not assess whether plastic-reducing shopping practices keep grocery costs from increasing."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4321368297",
+      "title": "A literature review and analytical framework of the sustainability of reusable packaging",
+      "abstract": "Over 161 million tonnes of plastic packaging is produced annually, yet only a small fraction of plastic packaging is recycled. To help eliminate unnecessary plastic packaging and its associated pollution, interest is growing in reusable packaging systems, such as returnable and refillable packaging. However, it cannot be assumed that reusable packaging systems will be more sustainable than single-use alternatives. This article conducts a literature review of 107 articles on reusable packaging to develop an analytical framework that identifies 22 major factors which influence the sustainability of reusable packaging systems. This framework helps readers to better understand the complex interplay between the environmental, economic, social and technical aspects which affect the implementation and scale-up of reusable packaging solutions. The findings highlight that customer acceptance and retention is key to unlocking long-term sustainability. In addition, improving the return rate of reusable packaging, shortening the supply chain and increasing system standardisation are important factors for enabling sustainability. Switching from single-use to reusable packaging systems involves a complex systems change that requires greater collaboration between industry stakeholders, as well as greater academic collaboration between different disciplines. To progress the field, the authors call for future research to incorporate more multidisciplinary perspectives, which may include perspectives from product-service system design, circular design and policy roadmapping.",
+      "authors": [
+        "Charles G. Bradley",
+        "Lucia Corsini"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.spc.2023.02.009",
+      "work_type": "article",
+      "cited_by_count": 160,
+      "relevance_score": 3,
+      "relevance_justification": "The review offers transferable evidence on the environmental and economic factors that affect reusable packaging systems, a relevant approach to reducing single-use plastics. It does not directly assess household grocery costs or identify specific household practices that keep them from rising.",
+      "key_findings": [
+        "A review of 107 articles identifies 22 factors shaping reusable packaging sustainability across environmental, economic, social, and technical dimensions.",
+        "The review highlights customer acceptance and retention, higher return rates, shorter supply chains, and standardisation as important to long-term sustainability."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not establish whether reusable packaging lowers or maintains household grocery costs.",
+          "It identifies system-level sustainability factors rather than specific household practices for reducing single-use plastics."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4385298779",
+      "title": "Consumer interest and willingness to pay for in-bulk products with reusable packaging options",
+      "abstract": "Consumers are looking for solutions to reduce waste at source, especially plastic waste from single-use packaging. Simply recycling packaging will not be enough and reduction at the source must be emphasized as part of a sustainable circular economy. Selling products in bulk using reusable containers is one of the emerging paths of the zero waste movement. To achieve this, it is necessary to change consumption patterns and behaviors. Our goal is to better understand how source reduction of plastic packaging can be an asset in a zero waste objective. Using a contingent valuation method, we conducted a large pan-Canadian survey on the purchasing preferences of 2002 Canadian households to analyze the willingness to pay (WTP) for different food and household products. Results indicate that most consumers do not appear to be willing to pay more for bulk products with reusable packaging even if they are interested in buying more bulk products. Different socio-demographic and attitudinal parameters, such as age, gender, sense of convenience, and pro-environmental behaviors, influence willingness to buy and pay. The originality of this work is to provide an economic perspective on the reduction of single-use containers and changes in consumption practices in the context of the zero waste movement and the circular economy.",
+      "authors": [
+        "Valérie Patreau",
+        "Sophie Bernard",
+        "Justin Leroux",
+        "Marie Bellemare",
+        "J. Morissette"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.3389/frsus.2023.1228917",
+      "work_type": "article",
+      "cited_by_count": 49,
+      "relevance_score": 4,
+      "relevance_justification": "This study directly examines household interest in bulk products with reusable packaging and willingness to pay, addressing both plastic reduction and whether consumers would pay more.",
+      "key_findings": [
+        "A survey of 2,002 Canadian households using contingent valuation found that most respondents were interested in buying more bulk products but did not appear willing to pay more for bulk products with reusable packaging.",
+        "Willingness to buy and pay varied with factors including age, gender, convenience perceptions, and pro-environmental behaviors."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract reports willingness to pay and purchase interest, but does not establish actual grocery spending or whether household costs remain unchanged in practice.",
+          "It does not specify which particular household practices reduce single-use plastic consumption."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 3,
+      "subq2": 3
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "For food-waste reduction, UK household data indicate that proactive food-management practices are more likely to reduce waste; the study also reports that motivations and practices operate in complementary bundles. It does not establish whether these practices keep grocery costs from increasing.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364"
+        ]
+      },
+      {
+        "text": "A proposed smart-fridge and web-service system supports stock tracking, storage, and purchase planning, and its evaluation suggests environmental and economic potential. The abstract does not report measured household food-waste reductions or grocery-cost outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4226128008"
+        ]
+      },
+      {
+        "text": "For plastic reduction, interviews with 18 sustainability-oriented consumers describe plastic-free grocery shopping as challenging, even for committed practitioners. The study identifies mechanisms that may support adoption and continued practice, but does not assess grocery costs.",
+        "citation_ids": [
+          "https://openalex.org/W4388065387"
+        ]
+      },
+      {
+        "text": "A survey of 2,002 Canadian households found interest in buying more bulk products with reusable packaging, while most respondents did not appear willing to pay more for them. This is evidence about stated interest and willingness to pay, not actual household spending or whether costs remain unchanged in practice.",
+        "citation_ids": [
+          "https://openalex.org/W4385298779"
+        ]
+      },
+      {
+        "text": "A review of 107 articles identifies economic, environmental, social, and technical factors affecting reusable-packaging sustainability, including customer retention, return rates, supply-chain length, and standardisation. These system-level factors do not establish which household practices reduce single-use plastics without increasing grocery costs.",
+        "citation_ids": [
+          "https://openalex.org/W4321368297"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "Within this retrieved sample, no abstract establishes that a household food-waste-reduction practice reduces waste while keeping grocery costs from increasing; the food-management study does not report cost outcomes, and the smart-system abstract reports potential rather than specific household cost or waste results.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W4226128008"
+        ]
+      },
+      {
+        "text": "Within this retrieved sample, no abstract establishes actual household grocery-cost outcomes from plastic-reducing practices. The bulk-products study measures stated interest and willingness to pay, while the plastic-free shopping study does not assess costs.",
+        "citation_ids": [
+          "https://openalex.org/W4385298779",
+          "https://openalex.org/W4388065387"
+        ]
+      },
+      {
+        "text": "The retrieved abstracts provide limited direct evidence on specific household practices that reduce single-use plastic consumption while maintaining grocery costs; the reusable-packaging review focuses on system-level sustainability factors rather than household cost outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4321368297",
+          "https://openalex.org/W4385298779"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The food-waste practice finding is based on UK household data, and the abstract does not provide details sufficient to assess the size or robustness of the reported effect or its applicability to other settings.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364"
+        ]
+      },
+      {
+        "text": "The plastic-free shopping study uses qualitative interviews with 18 sustainably oriented consumers, limiting what its abstract can establish about households more broadly or about prevalence of the described practices.",
+        "citation_ids": [
+          "https://openalex.org/W4388065387"
+        ]
+      },
+      {
+        "text": "The bulk-products evidence is based on stated preferences and contingent valuation among Canadian households, not observed purchases or realized grocery expenditures.",
+        "citation_ids": [
+          "https://openalex.org/W4385298779"
+        ]
+      },
+      {
+        "text": "The smart-system abstract reports usability evaluation with potential users and economic analysis informed by their feedback, but gives no specific measured cost or waste outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4226128008"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": true,
+    "assessment": {
+      "text": "This sample supports a qualified answer: proactive food management is associated with greater likelihood of reducing household food waste, and plastic-free shopping and bulk products with reusable packaging are described as possible approaches. However, the abstracts do not establish that either set of practices achieves the requested cost condition in actual household spending. The evidence therefore supports identifying candidate practices and the central cost uncertainty, not a definitive recommendation that costs will not rise.",
+      "citation_ids": [
+        "https://openalex.org/W4387580364",
+        "https://openalex.org/W4226128008",
+        "https://openalex.org/W4388065387",
+        "https://openalex.org/W4385298779"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future evaluations of food-management practices and food-waste tools should report both measured waste outcomes and household grocery expenditures, since the supplied abstracts describe waste-reduction practices or economic potential without establishing the requested cost condition.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W4226128008"
+        ]
+      },
+      {
+        "text": "Future evaluations of plastic-reducing shopping practices should measure actual purchases and household costs alongside plastic use, because the supplied evidence includes qualitative practice accounts and stated willingness to pay rather than realized spending.",
+        "citation_ids": [
+          "https://openalex.org/W4388065387",
+          "https://openalex.org/W4385298779"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow can households reduce food waste and single-use plastics without driving up grocery costs?\n\n## 2. Research Plan\n\n- **subq1:** Which household practices reduce food waste while keeping grocery costs from increasing?\n- **subq2:** Which household practices reduce single-use plastic consumption while keeping grocery costs from increasing?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 3 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- For food-waste reduction, UK household data indicate that proactive food-management practices are more likely to reduce waste; the study also reports that motivations and practices operate in complementary bundles. It does not establish whether these practices keep grocery costs from increasing. [https://openalex.org/W4387580364]\n- A proposed smart-fridge and web-service system supports stock tracking, storage, and purchase planning, and its evaluation suggests environmental and economic potential. The abstract does not report measured household food-waste reductions or grocery-cost outcomes. [https://openalex.org/W4226128008]\n- For plastic reduction, interviews with 18 sustainability-oriented consumers describe plastic-free grocery shopping as challenging, even for committed practitioners. The study identifies mechanisms that may support adoption and continued practice, but does not assess grocery costs. [https://openalex.org/W4388065387]\n- A survey of 2,002 Canadian households found interest in buying more bulk products with reusable packaging, while most respondents did not appear willing to pay more for them. This is evidence about stated interest and willingness to pay, not actual household spending or whether costs remain unchanged in practice. [https://openalex.org/W4385298779]\n- A review of 107 articles identifies economic, environmental, social, and technical factors affecting reusable-packaging sustainability, including customer retention, return rates, supply-chain length, and standardisation. These system-level factors do not establish which household practices reduce single-use plastics without increasing grocery costs. [https://openalex.org/W4321368297]\n\n### Evidence gaps\n\n- Within this retrieved sample, no abstract establishes that a household food-waste-reduction practice reduces waste while keeping grocery costs from increasing; the food-management study does not report cost outcomes, and the smart-system abstract reports potential rather than specific household cost or waste results. [https://openalex.org/W4387580364, https://openalex.org/W4226128008]\n- Within this retrieved sample, no abstract establishes actual household grocery-cost outcomes from plastic-reducing practices. The bulk-products study measures stated interest and willingness to pay, while the plastic-free shopping study does not assess costs. [https://openalex.org/W4385298779, https://openalex.org/W4388065387]\n- The retrieved abstracts provide limited direct evidence on specific household practices that reduce single-use plastic consumption while maintaining grocery costs; the reusable-packaging review focuses on system-level sustainability factors rather than household cost outcomes. [https://openalex.org/W4321368297, https://openalex.org/W4385298779]\n\n### Evidence limitations\n\n- The food-waste practice finding is based on UK household data, and the abstract does not provide details sufficient to assess the size or robustness of the reported effect or its applicability to other settings. [https://openalex.org/W4387580364]\n- The plastic-free shopping study uses qualitative interviews with 18 sustainably oriented consumers, limiting what its abstract can establish about households more broadly or about prevalence of the described practices. [https://openalex.org/W4388065387]\n- The bulk-products evidence is based on stated preferences and contingent valuation among Canadian households, not observed purchases or realized grocery expenditures. [https://openalex.org/W4385298779]\n- The smart-system abstract reports usability evaluation with potential users and economic analysis informed by their feedback, but gives no specific measured cost or waste outcomes. [https://openalex.org/W4226128008]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future evaluations of food-management practices and food-waste tools should report both measured waste outcomes and household grocery expenditures, since the supplied abstracts describe waste-reduction practices or economic potential without establishing the requested cost condition. [https://openalex.org/W4387580364, https://openalex.org/W4226128008]\n- Future evaluations of plastic-reducing shopping practices should measure actual purchases and household costs alongside plastic use, because the supplied evidence includes qualitative practice accounts and stated willingness to pay rather than realized spending. [https://openalex.org/W4388065387, https://openalex.org/W4385298779]\n\n### Evidence sufficiency\n\nSufficient for a qualified preliminary answer\n- This sample supports a qualified answer: proactive food management is associated with greater likelihood of reducing household food waste, and plastic-free shopping and bulk products with reusable packaging are described as possible approaches. However, the abstracts do not establish that either set of practices achieves the requested cost condition in actual household spending. The evidence therefore supports identifying candidate practices and the central cost uncertainty, not a definitive recommendation that costs will not rise. [https://openalex.org/W4387580364, https://openalex.org/W4226128008, https://openalex.org/W4388065387, https://openalex.org/W4385298779]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Does household food waste prevention and reduction depend on bundled motivation and food management practices?** — Toritseju Begho, Olusegun Fadare; 2023  \nOpenAlex ID: https://openalex.org/W4387580364 | DOI: https://doi.org/10.1016/j.clrc.2023.100142\n- **Smart strategies for household food waste management** — Federica Cappelletti, Alessandra Papetti, Marta Rossi, Michele Germani; 2022  \nOpenAlex ID: https://openalex.org/W4226128008 | DOI: https://doi.org/10.1016/j.procs.2022.01.286\n- **Household food waste—the origin, level, structure and methods of prevention** — Bartłomiej Pierański, Ľuboš Smutka; 2024  \nOpenAlex ID: https://openalex.org/W4392199292 | DOI: https://doi.org/10.18559/978-83-8211-209-2/11\n- **The emergence of plastic-free grocery shopping: Understanding opportunities for practice transformation** — Joya A. Kemper, Fiona Spotswood, Samantha K. White; 2023  \nOpenAlex ID: https://openalex.org/W4388065387 | DOI: https://doi.org/10.1016/j.jenvman.2023.119290\n- **A literature review and analytical framework of the sustainability of reusable packaging** — Charles G. Bradley, Lucia Corsini; 2023  \nOpenAlex ID: https://openalex.org/W4321368297 | DOI: https://doi.org/10.1016/j.spc.2023.02.009\n- **Consumer interest and willingness to pay for in-bulk products with reusable packaging options** — Valérie Patreau, Sophie Bernard, Justin Leroux, Marie Bellemare, J. Morissette; 2023  \nOpenAlex ID: https://openalex.org/W4385298779 | DOI: https://doi.org/10.3389/frsus.2023.1228917\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q3_household_waste/adaptive_run_gpt6luna/human_review_20261210_140630_289324.csv",
+  "execution": {
+    "iteration": 1,
+    "api_calls": 6,
+    "tokens_used": 10526,
+    "runtime_seconds": 21.56,
+    "unresolved_subquestion_ids": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retrieval_calls": 0,
+    "usage_complete": true,
+    "call_log": [],
+    "estimated_cost": null,
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": null,
+  "revision_log": [],
+  "doi_check": null
+}
