@@ -84,7 +84,7 @@ One requery ran for subq1 added "correlational study", but resulted in one relev
 **Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
 **Evidence found**: 8 publications
 **Results**: gpt-6-luna is more specific in naming the missing aspects such as no teenage sample, no creativity measures. It also labels the addiction study as "not the requested outcome" vs focusing wrongly on addiction. It also warns that the eSports survey does not show causation.
-**Comparison**: The same 8 selected papers were retrieved as in the gpt-4o-mini Q1 baseline results. The input tokens are also almost identical (3,268 vs 3,270), so the differences come from the model itself and reasoning setting only. The evidence was judged as insufficient on both cases.
+**Comparison**: The same 8 selected papers were retrieved as in the gpt-4o-mini Q1 baseline results. The input tokens are also almost identical (3,268 vs 3,270). The evidence was judged as insufficient in both cases.
 
 ## Q1 adaptive run with input parser
 - Date: 2026-12-10

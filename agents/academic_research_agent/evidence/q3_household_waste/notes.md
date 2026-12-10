@@ -53,7 +53,7 @@ Baseline: evidence insufficient, cost aspect is missing, half the papers drift t
 **Results**: gpt-6-luna names the missing aspects such as no abstract evaluates household strategies for both goals while measuring grocery costs, and none compares the cost of reusable and single-use options. It also flags one abstract as containing no findings (green and digital technologies). The policy paper is used for bans and market instruments, not household practice. 4 claims, 3 evidence gaps, 3 limitations, 2 recommendations. 
 **Comparison**: Both models judged the evidence insufficient. Output about 1.9 times longer than gpt-4o-mini (1,052 vs 568 tokens).
 
-Baseline gpt-6-luna: evidence insufficient, cost gap named explicitly, the paper sample still drifts to industry and policy
+**Observations**: Baseline gpt-6-luna: evidence insufficient, cost gap named explicitly, the paper sample still drifts to industry and policy
 
 ## Adaptive run: gpt-6-luna
 - Date: 10/12/2026
@@ -67,11 +67,13 @@ Baseline gpt-6-luna: evidence insufficient, cost gap named explicitly, the paper
 - Output files: research_state_20261210_140630_289324.json, human_review_20261210_140630_289324.csv
 
 **Results**: 2 subquestions, one per goal, each with the cost condition built in ("while keeping grocery costs from increasing"). The plan differs from the Q3 planner-only run with the same settings.
+
 **Evidence found**: 6 publications, 2022–2024, related to household, consumption, and reusable-packaging review. Less drift to industry and policy than in the baseline. 3 of 3 screened relevant for each subquestion. Supported by data on proactive food management, a smart-fridge proposal, plastic-free shopping interviews, and a Canadian survey showing interest in reusable bulk products but little willingness to pay more.
 
-**Comparison and Inconsistency:** the assessment marks the evidence sufficient, but its own text says the abstracts do not establish the cost condition, and all 3 gaps say no study measures actual grocery costs. The baseline calls the same question insufficient.
-5 claims, 3 evidence gaps, 4 limitations, 2 recommendations.
+**Inconsistency:** the assessment marks the evidence sufficient, but its own text says the abstracts do not establish the cost condition, and all 3 gaps say no study measures actual grocery costs. 5 claims, 3 evidence gaps, 4 limitations, 2 recommendations.
 
-Adaptive gpt-6-luna: better-targeted papers than the baseline, but "sufficient" conflicts with its own gaps on cost
+**Comparison:** The baseline calls the same question insufficient
+
+**Observations**: Adaptive gpt-6-luna: "sufficient" conflicts with its own gaps
 
 ## New-prompt plan NEW MODEL gpt-6-luna

@@ -1,6 +1,6 @@
 # Run notes
 
-# Original model: gpt-4o-mini
+# Original model: gpt-4o-mini, OPENAI_REASONING_EFFORT=off
 
 ## Old-prompt plan run on gpt-4o-mini
 - Date: 9/12/2026
@@ -13,7 +13,7 @@
 Overall, a good basis; the questions are distinct and useful and capture the important aspects of the research question, but do not mention specific trait examples (e.g. openness, divergent thinking) or specific engagement metrics (e.g. types of games and time played). While subq1 is neutral, subq2 assumes a positive developmental effect ("influence the development of creative personality traits"), not allowing for negative or null findings. It matches the predicted assumption of positivity bias as per initial pilot testing.
 Each query is just the subquestion turned into search words, and the reasoning repeats the subquestions rather than justifying the choices. Plan lean positive. 
 
-Q1 positivity predicted and confirmed
+**Observations:** Q1 positivity predicted and confirmed
 
 ## Baseline run on gpt-4o-mini
 - Date:  9/12/2026
@@ -30,7 +30,7 @@ Q1 positivity predicted and confirmed
 The synthesis judged the evidence insufficient stating that the literature "lacks a direct focus on creative personality traits". 
 4 claims, 2 evidence gaps, 2 limitations, 0 contradictions. 
 
-Baseline: evidence insufficient. It drifts into addiction and general digital life. 
+**Observations**: Baseline: evidence insufficient. It drifts into addiction and general digital life. 
 
 # New Model: gpt-6-luna, reasoning effort none
 
@@ -46,8 +46,7 @@ Baseline: evidence insufficient. It drifts into addiction and general digital li
 
 **Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
 **Evidence found**: 8 publications
-**Results**:
-One requery ran for subq1 added "correlational study", but resulted in one relevant paper, while subq2 had 3 relevant papers. Most papers center around gaming disorder, general personality, streaming or mindfulness but none covers on creative traits. Also, there is a record duplication that was not merged. The title is the same "Does video game playing stimulate mindfulness?" but it has different OpenAlex IDs (W7117548651, W7118985357) linking to different publication pages. 
+**Results**: One requery ran for subq1 added "correlational study", but resulted in one relevant paper, while subq2 had 3 relevant papers. Most papers center around gaming disorder, general personality, streaming or mindfulness but none covers on creative traits. Also, there is a record duplication that was not merged. The title is the same "Does video game playing stimulate mindfulness?" but it has different OpenAlex IDs (W7117548651, W7118985357) linking to different publication pages. 
 **Comparison**: The assessment judge concluded that evidence is insufficient "none of the abstracts reports the requested association", which is consistent with gpt-4o-mini Q1 baseline.
 
 ## Q1 baseline run
