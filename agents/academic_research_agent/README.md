@@ -78,7 +78,9 @@ Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_tes
 
 ### 4.4. Adaptive Agent
 
-Each run makes paid OpenAI API calls and queries OpenAlex. gpt-4o-mini (snapshot gpt-4o-mini-2024-07-18) costs $0.15 per 1M input tokens, $0.60 per 1M output tokens (OpenAI, n.d.b). OpenAlex is free.
+Each run makes paid OpenAI API calls and queries OpenAlex for free. The default model, gpt-6-luna, costs $0.10 per 1M input tokens and $0.50 per 1M output tokens. The earlier gpt-4o-mini runs cost $0.15 and $0.60 respectively (OpenAI, n.d.b).
+
+The model and reasoning effort can be changed in `.env` with `OPENAI_MODEL` and `OPENAI_REASONING_EFFORT` (see `.env.example`); leave both empty to use gpt-6-luna with effort "none".
 
 ```bash
 python -m agent.main
@@ -148,7 +150,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
 | Controller | | | |
 | Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change | Commit `71ca455`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt` |
-| Model setting | Group, adapted | The model name, previously written in four places, now comes from one helper that reads the optional OPENAI_MODEL setting, with the default defined in the code | Commit `499360f`; `evidence/model_setting_test_output.txt` |
+| Model setting | Group, adapted | The model name was previously hard-coded in 5 places and is now read by one helper that reads the optional OPENAI_MODEL setting. gpt-6-luna initially rejected temperature 0 on its own, therefore an optional OPENAI_REASONING_EFFORT setting was introduced. This allowed for successful completions of every LLM stage in smoke tests. The default model is now gpt-6-luna with reasoning effort set to "none", and "off" sends no reasoning parameter, for gpt-4o-mini. Temperature stays 0 | Commits `499360f`, `525e396`, `b4e2d47`; `evidence/model_setting_test_output.txt`, `evidence/reasoning_setting_test_output.txt`, `evidence/default_switch_test_output.txt`; `evidence/smoke_test_gpt6luna/` |
 | Requery logging | | | |
 | Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | | | |
@@ -162,7 +164,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 
 ## 6. Limitations
 
-- Model changes: OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a). The agent uses it by default, and the optional `OPENAI_MODEL` setting selects another model. A smoke test with gpt-6-luna failed because the agent sends temperature 0 on every model call, which that model does not support (`evidence/smoke_test_gpt6luna/`). Switching to such a model therefore needs code changes, not only the setting. Results from a different model are not directly comparable with the runs reported here.
+- **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan.
 
 ## 7. Future Work recommendation
 NOTE: to be added.
@@ -170,8 +172,9 @@ NOTE: to be added.
 ## 8. Libraries and Tools 
 NOTE: to be expanded with references, tools
 
-- **OpenAI** `gpt-4o-mini`, used through the OpenAI Python SDK for input parsing, planning, screening, assessment and the baseline synthesis.
-- **OpenAlex** (https://openalex.org), the open scholarly database used for all literature searches.
+- **OpenAI** `gpt-6-luna` (default, reasoning effort "none") through the OpenAI Python SDK for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/`.
+
+- **OpenAlex**, the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022)
 - **Python libraries** from `requirements.txt`: `openai`, `pydantic`, `python-dotenv`, `requests`, `openpyxl`
 - **Claude Code** (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting intial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
 
@@ -184,3 +187,6 @@ OpenAI (n.d.a) 'Deprecations'. Available at: https://developers.openai.com/api/d
 
 OpenAI (n.d.b) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
 
+Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly
+works, authors, venues, institutions, and concepts’, arXiv [Preprint],
+arXiv:2205.01833. Available at: https://doi.org/10.48550/arXiv.2205.01833 
