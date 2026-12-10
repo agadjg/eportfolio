@@ -11,7 +11,7 @@ from openai import OpenAI
 from pydantic import BaseModel, create_model
 
 from agent.api_usage import APIUsageTracker
-from agent.model_setting import model_name
+from agent.model_setting import model_name, reasoning_options
 
 load_dotenv()
 client = OpenAI()
@@ -158,6 +158,7 @@ def evaluate_screening_batch(
         ],
         text_format=_batch_response_format(expected_ids),
         temperature=0,
+        **reasoning_options(),
     )
 
     if tracker is not None:

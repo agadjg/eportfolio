@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 from math import isclose
 
 from agent.api_usage import APIUsageTracker
-from agent.model_setting import model_name
+from agent.model_setting import model_name, reasoning_options
 
 load_dotenv()
 client = OpenAI()
@@ -277,6 +277,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
         ],
         text_format=ResearchPlan if request.mode == 'initial' else _requery_response_format(request),
         temperature=0,
+        **reasoning_options(),
     )
     if tracker is not None:
         tracker.record_openai_response(response)

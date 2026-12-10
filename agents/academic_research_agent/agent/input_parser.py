@@ -7,7 +7,7 @@ from typing import Optional
 from openai import OpenAI
 from pydantic import BaseModel, Field, model_validator
 
-from agent.model_setting import model_name
+from agent.model_setting import chat_reasoning_options, model_name
 
 
 class ResearchInput(BaseModel):
@@ -99,6 +99,7 @@ def parse_research_input(
         ],
         response_format=ResearchInput,
         temperature=0,
+        **chat_reasoning_options(),
     )
 
     message = response.choices[0].message

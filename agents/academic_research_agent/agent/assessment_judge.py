@@ -6,7 +6,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from agent.api_usage import APIUsageTracker
-from agent.model_setting import model_name
+from agent.model_setting import model_name, reasoning_options
 from agent.planner import ResearchPlan
 from agent.baseline_report import BaselineSynthesis, SYNTHESIS_INSTRUCTIONS, synthesis_response_format
 
@@ -110,6 +110,7 @@ def evaluate_assessment(
         ],
         text_format=synthesis_response_format(publications),
         temperature=0,
+        **reasoning_options(),
     )
     if tracker is not None:
         tracker.record_openai_response(response)

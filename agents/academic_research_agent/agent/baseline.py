@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.baseline_report import SYNTHESIS_INSTRUCTIONS, save_outputs, synthesis_response_format
 from agent.fixed_search import prepare_queries, select_publications
-from agent.model_setting import model_name
+from agent.model_setting import model_name, reasoning_options
 from agent.openalex_retrieval import ALLOWED_WORK_TYPES, MAX_ABSTRACT_WORDS, retrieve_publications
 
 ADAPTIVE_BASE_COMMIT = "32fb556e30d59e2a6e995e23b5c464494af7658d"
@@ -97,7 +97,7 @@ def synthesize_state(state, destination, config, client_factory=None):
         return
     (destination / "synthesis_request.json").write_text(json.dumps({
         "model": config.model, "input": request_input, "max_output_tokens": output_limit,
-        "temperature": 0, "schema": response_format.model_json_schema(),
+        "temperature": 0, **reasoning_options(), "schema": response_format.model_json_schema(),
     }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     with client_factory(max_retries=0, timeout=60) as client:
         execution["synthesis_calls"] = 1
@@ -105,7 +105,7 @@ def synthesize_state(state, destination, config, client_factory=None):
         previous_usage_complete = execution.get("usage_complete", True)
         execution["usage_complete"] = False
         response = client.responses.parse(model=config.model, input=request_input,
-                                          text_format=response_format, temperature=0,
+                                          text_format=response_format, temperature=0, **reasoning_options(),
                                           max_output_tokens=output_limit)
     usage = response.usage
     if usage is not None:
