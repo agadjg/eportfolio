@@ -83,21 +83,26 @@ Baseline: evidence insufficient, cost aspect is missing, half the papers drift t
 - Result: both accepted, 2 subquestions each (old prompt: 3); subquestions and queries identical across runs
 
 **Results**: 
-- One subquestion covered only one waste stream and where not combined
-- Queries add household practice terms (meal planning, food storage, leftovers, reusable packaging, bulk purchasing) and cost terms. There si no drfit to recycling or policy.
+- Each subquestion covered one waste stream (plastic use and houshold waste) and these were not combined
+- Queries add household practice terms (meal planning, food storage, leftovers, reusable packaging, bulk purchasing) and cost terms. There is no drift to recycling or policy.
 
 **Observations and Improvements**: 
 - Queries rewording and repeated reasoning was corrected.
--Cost-neutral assumption is not corrected. Both subquestions state "while keeping grocery costs from increasing", but the reasoning says the queries "allow cost increases, decreases, or no change". 
-- There is also not interaction between the goals.
+- Cost-neutral assumption is not corrected. Both subquestions state "while keeping grocery costs from increasing", but the reasoning says the queries "allow cost increases, decreases, or no change". 
+- There is also no interaction between the goals.
 
 ## New-prompt plan with gpt-6-luna: Retest after prompt refinement (v2 run)
 - Date: 11/12/2026; commit b227401
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q3_household_waste --output evidence/q3_household_waste/new_prompt_plan_v2_run1.json (run2: new_prompt_plan_v2_run2.json)
-- Result: both accepted, 2 subquestions each; the runs differ (v1 runs were identical)
+- Result: both accepted, 2 subquestions each
 
 **Results**: 
 Cost is now examined ("what effects do they have on grocery costs"; "whether costs rise, remain stable, or fall"). subq2 covers how the strategies interact or trade off.
 
 **Observations and Improvements**: 
-cost-neutral assumption is corrected. Interacting goals are covered by their effect on costs. Food waste and plastics merged into one subquestion.
+- cost-neutral assumption is corrected. Interacting goals are covered by their effect on costs. 
+- Food waste and plastics combined in one subquestion, with the interaction as a separate subquestion, as intended.
+- Run 2: the combined subquestion's query has only food-waste terms (meal planning, food storage, leftovers), so plastic reduction is searched only through the interaction query.
+life-cycle terms may drift toward environmental-impact studies (to be checked in the full run).
+- Plans differ between runs (v1 subquestions and queries were identical twice).
+
