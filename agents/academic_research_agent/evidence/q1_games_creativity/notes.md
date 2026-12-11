@@ -116,3 +116,26 @@ non-relevant papers were in Q1. They mostly said the paper studied a different t
 relevant papers named specifically what to change: sample not clearly teenagers; broad
 personality traits rather than creative traits. For this reason, only relevant-paper
 gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
+
+## Q1 adaptive run, prompt v3 (gap-driven requery)
+- Date: 11/12/2026; commit 986dcf4
+- Command: PYTHONDONTWRITEBYTECODE=1 python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is digital game engagement associated with creative personality traits among teenagers?" --reports-dir evidence/q1_games_creativity/adaptive_run_v3_attempt2
+- Attempt 1 (adaptive_run_v3/): failed at screening, refused by OpenAI's content filter
+  (400, "flagged as potentially violating our usage policy"). Two papers from that batch
+  were screened without error in attempt 2, so the refusal did not repeat.
+- API calls / tokens: 11 / 17,393 (above the 15,000 default)
+- Cost estimate: $0.0017–$0.0087
+- Result: operational_limit_reached after 2 iterations; coverage subq1: 1, subq2: 1
+
+**Results**:
+One requery, logged in revision_log. 
+- subq1 had no relevant paper, therefore no gaps and reasoning stated "No gaps were supplied". 
+It focused on a measurement aspect (validated scales, psychometric survey). 
+- subq2 got two gaps from the Internet gaming disorder (IGD) review. The reasoning named the gap and added variation terms (dose response, genre, play style). No gap wording was copied into a query.
+
+**Observations**:
+Gaps were passed, logged and used as intended, but coverage was still not reached.
+Internet gaming disorder paper (IBD) scored 3 can but still produced give a "different topic" gap (IGD, not creativity). The useful gaps (not teenagers; broad personality rather than creative traits) came from
+the HEXACO paper, which was only retrieved in iteration 2, so no requery used them. 
+Overall, the gaps are tracable but one iteration does not provide sufficient evidence.
+

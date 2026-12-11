@@ -1,0 +1,585 @@
+{
+  "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+  "plan": {
+    "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized? This covers the overall association and its measurement."
+      },
+      {
+        "id": "subq2",
+        "question": "How do associations between digital game engagement and creative personality traits among teenagers vary across forms or levels of engagement and across specific creative personality traits? This covers variation within the two named constructs beyond the overall association."
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "teen adolescents video game play gaming frequency duration intensity creativity personality openness to experience divergent thinking correlational study",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "adolescent digital gaming player involvement immersion motivation creative personality traits openness novelty seeking psychometric measures",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The RQ specifies teenagers, digital game engagement, and creative personality traits; all are retained in both subquestions and queries. “Digital game engagement” is broad, so the searches use gaming frequency, duration, intensity, involvement, immersion, and motivation as possible operational terms rather than treating any one as equivalent to the construct. “Creative personality traits” is also broad; openness to experience and novelty seeking are included as related trait terminology, while divergent thinking is included as a creativity-related measure that may help identify how studies operationalize the construct, not as a replacement for personality traits. The first query adds adolescent, gaming, creativity, and correlational-study vocabulary to retrieve evidence on overall associations and measurement. The second adds involvement, immersion, motivation, and psychometric-measure terms to retrieve evidence on variation by engagement form and trait operationalization. Both searches allow associations of any direction, including null findings."
+  },
+  "plan_history": [
+    {
+      "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized? This covers the overall association and its measurement."
+        },
+        {
+          "id": "subq2",
+          "question": "How do associations between digital game engagement and creative personality traits among teenagers vary across forms or levels of engagement and across specific creative personality traits? This covers variation within the two named constructs beyond the overall association."
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "teen adolescents video game play gaming frequency duration intensity creativity personality openness to experience divergent thinking correlational study",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "adolescent digital gaming player involvement immersion motivation creative personality traits openness novelty seeking psychometric measures",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The RQ specifies teenagers, digital game engagement, and creative personality traits; all are retained in both subquestions and queries. “Digital game engagement” is broad, so the searches use gaming frequency, duration, intensity, involvement, immersion, and motivation as possible operational terms rather than treating any one as equivalent to the construct. “Creative personality traits” is also broad; openness to experience and novelty seeking are included as related trait terminology, while divergent thinking is included as a creativity-related measure that may help identify how studies operationalize the construct, not as a replacement for personality traits. The first query adds adolescent, gaming, creativity, and correlational-study vocabulary to retrieve evidence on overall associations and measurement. The second adds involvement, immersion, motivation, and psychometric-measure terms to retrieve evidence on variation by engagement form and trait operationalization. Both searches allow associations of any direction, including null findings."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "teen adolescents video game play gaming frequency duration intensity creativity personality openness to experience divergent thinking correlational study",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "adolescent digital gaming player involvement immersion motivation creative personality traits openness novelty seeking psychometric measures",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "teenagers digital game engagement creative personality traits validated scales psychometric assessment cross-sectional survey",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 2,
+      "results_count": 3
+    },
+    {
+      "query": "adolescent video game engagement creative personality facets dose response genre play style trait-level interaction",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 2,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4388468128",
+      "title": "CULTURAL CONGRUENCE AND DIVERGENT THINKING IN –-YEAR-OLD TEENAGERS",
+      "abstract": "Relevance of the study. The study of cultural congruence in creative teenagers presents a signifi cant challenge due to the confl icting demands of cultural norms and the conditions necessary to foster creativity. These conditions are crucial for the social and personality development of teenagers. Despite the importance of this issue, there is a lack of research examining the complex relationship between contrasting psychological traits in adolescents, such as cultural congruence and creativity. Research objective is the analysis of correlation between cultural congruence and divergent thinking in younger and older teenagers, and assessment of the extent to which divergent thinking affects cultural congruence in a normative setting. Methods and sampling. The study involved  teenagers aged - (M=.) and was conducted during a year between March  and March  at multi-profi le lyceums in Kazan, Russia. The study used reliable, adapted, and valid methods, the methodology of L.F. Bayanova and O.G. Minyaev “Determining the Level of Cultural Congruence for Adolescents,” H. Zivert’s questionnaire “Determining Creative Abilities”, F. Williams’ “Test of Personality Creative Characteristics,” N.A. Baturin and E.L. Soldatova’s “Diagnosis of Divergent Thinking,” A.V. Zverkov and E.V. Eidman’s questionnaire “Study of Willful Self-Regulation”, and V.I. Morosanova’s questionnaire “Style of Behavior Self-Regulation”. Key fi ndings. The study found that younger adolescents show more cultural primitivity and highly developed divergent thinking compared to older teenagers. A variance analysis established the infl uence of divergent thinking on the cultural congruence of teenagers. Conclusion. These results are of practical signifi cance and can be used as the basis for developmental programs when working with teenagers.",
+      "authors": [
+        "Aisylu Munavirovna Ganieva"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.61365/forum.2023.041",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Examines adolescent creativity-related traits and divergent thinking, but does not address digital game engagement or its association with those traits.",
+      "key_findings": [
+        "In a sample of 272 teenagers aged 13–16, the study examined cultural congruence and divergent thinking using questionnaires and tests of creative characteristics.",
+        "Younger adolescents showed more cultural primitivity and higher divergent thinking than older teenagers; analysis found an influence of divergent thinking on cultural congruence."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "Does not measure digital game engagement or report its association with creative personality traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388503942",
+      "title": "PERSONALITY TRAITS AND MODELS OF COPING BEHAVIOR OF ADOLESCENTS IN A SITUATION OF UNCERTAINTY IN THE DIGITAL SPACE",
+      "abstract": "Today the child is included in the digital space almost from the very birth: the variety of gadgets, the easy accessibility of the Internet and other means of mass communication switch the child’s consciousness from the real to the virtual world. In this case, the digital space is the basis for the development of child mental processes, ethnic and cultural identity, mediating their lives. Adolescence is of particular importance for developing the individual, forming his/her sense-value sphere, working-out behavior patterns. The goal of the research is to study personality traits and models of coping behavior of adolescents in a situation of uncertainty in digital space. The sample involved  adolescents aged - (Group ) and  adolescents aged - (Group ) who spend three and more hours a day on the Internet. The empirical study included testing (“Individual Typological Children’s Questionnaire” (L.N. Sobchik); “Strategic Approach to Coping Scale” (S.E. Hobfoll adapted by N.E. Vodopyanova, E.S. Starchenkova)) and statistical data processing. Results of the research show that adolescents of Group  tend to emphasize their problems (p=.) and use the passive model of coping behavior “Cautious action” (p=.). They have got positive (“Aggravation”-“Aggressive action”, “Aggressiveness”-“Antisocial action”, “Emotiveness”-“Social Joining”, “Emotiveness”-“Instinctive Action”, “Sensitivity”-“Seeking Social Support”) and negative (“Sensitivity”-“Assertive Action”) correlations (p=.). Group  has got positive correlations (p=.) on “Aggravation”-“Assertive Action”, “Aggravation”-“Aggressive action”, “Anxiety”-“Social Joining”. Conclusion. Adolescents aged - tend to exaggerate the intensity of their state, any events are of great importance for them. They differ by increased levels of anxiety and aggressiveness. They use such models of coping behavior as “Cautious action”, “Aggressive action” and “Social joining”. Adolescents (-), being immersed in the virtual space, who show rigidity, introversion, and sensitivity, are aimed at social interaction and use “Cautious action”, “Seeking Social Support” and “Social Joining”.",
+      "authors": [
+        "Zhanna Ju. Kara",
+        "Liudmila Ju. Kruteleva"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.61365/forum.2023.106",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Studies adolescents’ digital-space exposure and personality-related characteristics, but focuses on coping behavior rather than creative traits and does not examine digital games specifically.",
+      "key_findings": [
+        "The study compared coping behavior and personality characteristics in adolescents aged 13–14 and 16–17 who spent at least three hours daily on the Internet, using questionnaires and statistical analysis.",
+        "The younger group showed tendencies toward emphasizing problems and cautious coping; the older group’s reported correlations linked selected personality characteristics with coping responses."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "Digital exposure is described as time spent on the Internet, not digital game engagement.",
+          "The study reports coping-related personality characteristics rather than creative personality traits, and does not test their association with game engagement."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388494224",
+      "title": "RELATIONSHIP OF CYBER-AGGRESSION TO THE CHARACTERISTICS OF DIGITAL EXPERIENCE IN ADOLESCENTS",
+      "abstract": "The presentation includes the results of a study focused on the relationship between the propensity for various types of cyber-aggression and the digital experience of adolescents. Electronic and mobile communication devices have become an important means of socialization for them. Most teenagers reported using mobile phones for instant messaging. It is teenagers who are characterized by signifi cant risks associated with deviant behavior in the Internet space, namely, the cyber-aggression. Thus, the purpose of our study was to study the relationship between the propensity to display cyber-aggression and digital experience in a sample of adolescents. The study focuses on whether the time spent on the Internet and the frequency of social media use is associated with a risk factor for cyber-aggression. The experimental study involved  adolescents. The manifestation of cyber-aggression in our study was studied with the questionnaire “Typology of cyber-aggression”. The assessment of the involvement of teenagers in Internet communication was implemented by the questionnaire. The results of our study indicate that teenagers are interested in online communication. Simultaneously, they assess their experience of online aggression as quite rare. Strong correlations are found between the indicators of cyber-aggression and the characteristics describing digital experience of adolescents (. ≤ rs ≤ . at p ≤ .). The relationship between the propensity to cyber-aggression and the digital experience of adolescents is more mediated by age than by gender. According to the regression analysis, it was revealed that the time spent on the Internet is a signifi cant predictor of the manifestation of their cyber-aggressive behavior. Thus, the results of the study should be used to teach teenagers safe behavior on the Internet, while preventive and correctional programs of cyber-aggressive behavior of adolescents should take into account age-specifi c manifestations of aggression on the Internet.",
+      "authors": [
+        "Светлана Степановна Антипина"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.61365/forum.2023.082",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Provides evidence about adolescent digital experience and an associated behavioral outcome, but the outcome is cyber-aggression rather than creative personality traits, and game engagement is not examined.",
+      "key_findings": [
+        "Among 421 adolescents, questionnaire measures of cyber-aggression and Internet communication experience showed correlations between cyber-aggression indicators and digital-experience characteristics (rs = 0.13–0.41, p ≤ 0.01).",
+        "Time spent on the Internet was a significant predictor of cyber-aggressive behavior; the reported relationship was more mediated by age than gender."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "Measures general Internet use and online communication rather than digital game engagement.",
+          "Does not assess creative personality traits or their association with digital engagement."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2798179625",
+      "title": "Internet gaming disorder in children and adolescents: a systematic review",
+      "abstract": "AIM: Internet gaming disorder (IGD) is a serious disorder leading to and maintaining pertinent personal and social impairment. IGD has to be considered in view of heterogeneous and incomplete concepts. We therefore reviewed the scientific literature on IGD to provide an overview focusing on definitions, symptoms, prevalence, and aetiology. METHOD: We systematically reviewed the databases ERIC, PsyARTICLES, PsycINFO, PSYNDEX, and PubMed for the period January 1991 to August 2016, and additionally identified secondary references. RESULTS: The proposed definition in the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition provides a good starting point for diagnosing IGD but entails some disadvantages. Developing IGD requires several interacting internal factors such as deficient self, mood and reward regulation, problems of decision-making, and external factors such as deficient family background and social skills. In addition, specific game-related factors may promote IGD. Summarizing aetiological knowledge, we suggest an integrated model of IGD elucidating the interplay of internal and external factors. INTERPRETATION: So far, the concept of IGD and the pathways leading to it are not entirely clear. In particular, long-term follow-up studies are missing. IGD should be understood as an endangering disorder with a complex psychosocial background. WHAT THIS PAPER ADDS: In representative samples of children and adolescents, on average, 2% are affected by Internet gaming disorder (IGD). The mean prevalences (overall, clinical samples included) reach 5.5%. Definitions are heterogeneous and the relationship with substance-related addictions is inconsistent. Many aetiological factors are related to the development and maintenance of IGD. This review presents an integrated model of IGD, delineating the interplay of these factors.",
+      "authors": [
+        "Frank W. Paulus",
+        "Susanne Ohmann",
+        "Alexander von Gontard",
+        "Christian Popow"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.1111/dmcn.13754",
+      "work_type": "review",
+      "cited_by_count": 853,
+      "relevance_score": 3,
+      "relevance_justification": "Reviews gaming disorder in children and adolescents, offering relevant context on forms of problematic gaming engagement and associated internal factors, but does not investigate creative personality traits or their association with engagement.",
+      "key_findings": [
+        "This systematic review of literature published from 1991 to August 2016 summarizes definitions, symptoms, prevalence, and aetiology of Internet gaming disorder; it reports average prevalence of 2% in representative child and adolescent samples.",
+        "The review proposes an integrated model involving interacting internal, external, and game-related factors, while noting that the IGD concept and pathways remain unclear and long-term follow-up studies are missing."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "Focuses on Internet gaming disorder and its psychosocial factors, not variation in associations between game engagement and creative personality traits.",
+          "Does not report comparisons across specific creative traits or levels/forms of engagement in relation to creativity."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4409036214",
+      "title": "Validating Motives of Autonomous Players (MAP) inventory: a bottom-up model of general motivational factors to videogame play",
+      "abstract": "In this study, we develop and validate Motives of Autonomous Players (MAP) inventory. Several models on videogame motives have been published recently, but typically these models focus either on specific videogame types, on individual games, or on a particular theory on human motivation. The MAP model takes an integrative approach that considers why people play games in general. This is done by adopting an inductive bottom-up research attitude and by focusing on motives that can be argued to be broadly applicable for all kinds of videogames, ranging from casual mobile games to massively multiplayer online role-playing games. Since the MAP model is based on extensive player data that represent a great variety of player motives, the results are widely applicable in player modeling and in understanding player–game interaction at large. The initial MAP model was developed by analyzing open-ended gaming motive descriptions (N = 1,648) by a content analysis procedure. A preliminary 101-item MAP inventory was included in a UK-based survey (N = 600). A nine-factor model was identified and further validated as a 34-item version by making a confirmatory factor analysis with a USA-based survey data (N = 600). Additional analyses on construct validity were performed for investigating how motives to play videogames predict players’ game enjoyment factors that were kept analytically distinct from general motivational factors to play videogames.",
+      "authors": [
+        "Jukka Vahlo",
+        "Kai Tuuri"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1007/s11257-025-09431-7",
+      "work_type": "article",
+      "cited_by_count": 11,
+      "relevance_score": 2,
+      "relevance_justification": "The study develops a general inventory of motives for videogame play, offering a way to characterize aspects of game engagement. It does not examine teenagers or creative personality traits, so its contribution to their association is indirect.",
+      "key_findings": [
+        "The MAP inventory was developed from open-ended responses and validated in UK and US surveys, yielding a 34-item, nine-factor model of videogame motives.",
+        "The study examined how motives predict game-enjoyment factors, while keeping enjoyment analytically distinct from general motives."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study does not examine creative personality traits or their association with game engagement.",
+          "The abstract does not specify a teenage sample or compare engagement patterns across age groups."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4206210785",
+      "title": "Assessing Creative Skills",
+      "abstract": "Creativity or creative thinking are often viewed as intangibles that we can observe in their impact and consequences, but that in itself is hard to define and assess. Some would even argue that assessments, which generally look for the capacity of students to find and refine pre-defined answers, stand in direct opposition to efforts to strengthen creativity. However, what we cannot see is hard to improve and what we cannot measure will not get attention. For this reason, the OECD Programme for International Student Assessment (PISA) is making efforts to build a novel assessment that can capture elements of creative thinking. The approach is based on evidence-centred design which involves documented, explicit linkages among the test purposes, the assumptions made about the test takers and that the test seeks to measure among them, and the evidence supporting the claims. This paper summarises the rationale and design of this assessment.",
+      "authors": [
+        "Natalie Foster",
+        "Andreas Schleicher"
+      ],
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.4236/ce.2022.131001",
+      "work_type": "article",
+      "cited_by_count": 65,
+      "relevance_score": 2,
+      "relevance_justification": "The paper describes an approach to assessing creative thinking in students, which is relevant to measuring a creativity-related construct. It does not address digital game engagement, creative personality traits specifically, or their association among teenagers.",
+      "key_findings": [
+        "The paper summarizes the rationale and design of a PISA assessment intended to capture elements of creative thinking, using evidence-centred design.",
+        "The assessment approach makes explicit links among test purposes, assumptions about test takers and what is measured, and supporting evidence."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The paper does not investigate digital game engagement or its association with creativity-related characteristics.",
+          "It concerns assessment of creative thinking rather than variation in creative personality traits among teenagers."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W3047293568",
+      "title": "Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports",
+      "abstract": "This article aims to uncover novel insights into personality factors and consumer video game engagement modeling. This research empirically validates the role of specific HEXACO personality factors that foster consumer engagement (CE) in electronic sports (eSports) users. Using a survey-based approach, we incorporated the HEXACO 60 items and consumer video game engagement scales for data collection. Data were collected from eSports users, with 250 valid responses. WarpPLS 6.0 was used for partial least squares-structural equation modeling analyses comprising measurement and structural model assessment. The results showed that the reflective measurement model is reliable and sound, whereas the second-order formative measurement model also meets the criteria of indicator weights and collinearity values variance inflation factor (VIF). The results based on the structural model indicate that openness to experience, extraversion, agreeableness, and conscientiousness positively predict CE in eSports. This article is first among others that conceptualizes and validates the HEXACO personality traits as a reflective formative model using the hierarchical component model approach. The research model carries the explanatory capacity for CE in eSports concerning personality dimensions as indicated by the HEXACO model. It highlights the potential benefits of such research especially to marketers who could potentially employ personality modeling to develop tailored strategies to increase CE in video games.",
+      "authors": [
+        "Amir Zaib Abbasi",
+        "Saima Nisar",
+        "Umair Rehman",
+        "Ding Hooi Ting"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.3389/fpsyg.2020.01831",
+      "work_type": "article",
+      "cited_by_count": 46,
+      "relevance_score": 3,
+      "relevance_justification": "Examines associations between personality dimensions and video game engagement, offering potentially transferable evidence about the personality–engagement relationship. It does not specifically study teenagers or identify creative personality traits as such.",
+      "key_findings": [
+        "In a survey of 250 eSports users, openness to experience, extraversion, agreeableness, and conscientiousness positively predicted consumer engagement.",
+        "The study operationalized personality using the HEXACO-60 and engagement using consumer video game engagement scales, analyzing responses with partial least squares structural equation modeling."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The sample consists of eSports users, not teenagers specifically.",
+          "The study examines broad personality dimensions rather than directly measuring creative personality traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388553721",
+      "title": "TEENAGER’S PREDISPOSITION TO A BULLYING ROLE: THE RELATIONSHIP WITH SELF-ATTITUDE AND PERSONALITY TRAITS",
+      "abstract": "Introduction: Bullying is especially common in the teenage environment both in the real world, and in the digital one. In a bullying situation, victims are not only sufferers, but also other role positions – initiators and their accomplices, defenders of victims and even unwitting observers. Research aim is to reveal the interrelation of predispositions to bullying roles with personal traits and self-attitudes. Methods included empirical techniques “Bullyinf-roles structure research technique” (Norkina E.G.), “Bid Five” (Costa P.T., McCrae R.R.), “Self-attitude research technique” (Pantileyev R.S.), statistics methods. Sample involved  school students ( grade). Results. Most of the tested teenagers tend to take up the role of “Defender”, the second popular role is “Initiator”, then go the potential “Victims”. The least popular roles are “Accomplices” and “Observers”. The potential “Initiators” are people with high level of extraversion and self-attachment, and low level of neuroticism. The potential “Defender” role correlates with the increasing conscientiousness and agreeableness. The tendency to be a “Victim” combines with increasing neuroticism, self-accusations, intrinsic confl ict. The potential “Observer” role correlates with degreasing self-attachment. The interrelations of the studied indicators with the “Accomplice” role were not revealed. Conclusion. The discovered interrelations of the studied indicators allow us to determine the characteristics that can become a risk factor for being in a particular role in a bullying situation.",
+      "authors": [
+        "Anna Sheveleva"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.61365/forum.2023.095",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 1,
+      "relevance_justification": "Studies personality traits among teenagers in relation to bullying roles, not digital game engagement or creative personality traits.",
+      "key_findings": [
+        "Among 104 ninth-grade students, potential bullying-role tendencies were associated with some Big Five traits and self-attitudes; for example, potential defenders were associated with higher conscientiousness and agreeableness.",
+        "Personality was assessed with the Big Five, while bullying-role tendencies and self-attitudes were assessed using named research techniques."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The study does not examine digital game engagement or its measurement.",
+          "It does not investigate creative personality traits or their association with game engagement."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388456645",
+      "title": "RISKS OF TEENAGERS’ GADGET ADDICTION IN THE DIGITAL WORLD",
+      "abstract": "Gadgets play a huge role in today’s society. Technology is used for various purposes, most often communicative, entertaining and educational. Every year, technologies develop at a larger scale, erasing the age limits of the user. Unfortunately, new technologies do not always have a positive impact on children, especially adolescents, the most important period in the process of personality formation. This study examines the main risks of adolescent gadget addiction in the digital world. In addition, the features of the manifestation of gadget addiction, the complexity of interacting with children with identifi ed gadget addiction are determined, recommendations are made for all participants in the educational process. The purpose of the study is to investigate and to describe the features and risks of gadget addiction of modern teenagers in the digital world. Research methods include study of literature and other sources, generalization, observation, conversation, survey, testing, experiment. The present study involved  respondents studying at the Municipal Budgetary Educational Institution of the Arkhangelsk Secondary School of the Solovetsky Yung. All subjects are - years old. Among them,  girls and  boys. The results of the work determine the prospects for an in-depth study of this problem, minimize the risks that affect development, and are also necessary to provide timely assistance to adolescents with identifi ed gadget addiction. The results of the study can be useful not only for teachers, but also for students and their parents, for mutual understanding. Memos have been developed for teachers and parents on monitoring and minimizing risks when teenagers use gadgets. During the web quest, teenagers formulated recommendations for peers on self-control and the safe use of gadgets; using gaming solutions, students gained experience in the productive use of gadgets in their lives.",
+      "authors": [
+        "Фокина Дарья Вадимовна"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.61365/forum.2023.064",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "It concerns teenagers’ use of digital devices and includes gaming-related activities, but does not report an association between game engagement and personality traits.",
+      "key_findings": [
+        "The study describes risks of gadget addiction among 30 adolescents aged 11–12 and reports using literature review, observation, conversation, survey, testing, and experiment.",
+        "It reports that a web quest used gaming solutions to give students experience with productive gadget use and that students formulated recommendations for peers on self-control and safe use."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The focus is gadget addiction and gadget use broadly, not measured digital game engagement and its association with personality.",
+          "The abstract does not report measurement or findings concerning creative personality traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W7203467449",
+      "title": "Family and state intervention in youth gaming behaviours and effects on family relationships",
+      "abstract": "Starting in September 2021, the Chinese government introduced an anti addiction policy for young people using mobile games aiming to prevent the youth from spending more time and money on mobile games and expecting them to invest more energy in studying and extracurricular activities (https://www.gov.cn/zhengce/zhengceku/2021-09/01/content_5634661.htm). The policy strictly restricts youths to only play mobile games from 8 pm to 9 pm every Friday, Saturday and Sunday, stating that relevant schools and parent-caregivers (PCRs) should cooperate with the government’s policies. However, there has not yet been a clear study exploring the understanding of the policy among youth and PCRs during the implementation of the policy, as well as their views and opinions regarding it. Based on the above situation, I raised several research questions: (i) What are the problems, if any, of young people's online mobile gaming behaviours and parental and state interventions in China? (ii) What are the reasons for problems, if any and how are family relationships affected? (iii) What are the potential solutions, if any are required, to promote better family relationships and an appropriate level of intervention in young people's gaming? The research questions were developed to investigate the reasons why young people play mobile games and to examine the perspectives of both youth and PCRs. The aim was to identify ways to balance gaming time and healthy family relationships and understand opinions from both PCRs and youth to find the best way to balance the time length of youth playing mobile games and family relationship. Family Function Theory (Epstein et al., 1978) was used to investigate how Chinese families maintain family relationships with the emergence of youth mobile gaming on Family and state intervention in youth gaming behaviours and its effects on family relationships six aspects: behaviour control, problem solving, communication, role, power dynamics, affective involvement [Truncated]",
+      "authors": [
+        "Dajun Wang"
+      ],
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5525/gla.thesis.86183",
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Directly concerns youth mobile gaming behavior, but the supplied abstract focuses on policy, interventions, and family relationships rather than creative personality or its association with engagement.",
+      "key_findings": [
+        "The publication investigates youth and parent-caregiver perspectives on Chinese restrictions on mobile gaming and on balancing gaming time with family relationships.",
+        "It uses Family Function Theory to frame inquiry into family relationships and youth mobile gaming; the supplied abstract does not report results about personality traits."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The supplied abstract does not examine creative personality traits or their association with gaming.",
+          "It does not report comparisons across forms or levels of engagement in relation to specific creative traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W7209720939",
+      "title": "2023 Dennis Dean Undergraduate Research & Creative Scholarship Conference",
+      "abstract": "An abstract book for the undergraduate research conference held on April 28, 2023.",
+      "authors": [],
+      "publication_year": 2023,
+      "doi": null,
+      "work_type": "conference-paper",
+      "cited_by_count": 0,
+      "relevance_score": 1,
+      "relevance_justification": "The abstract identifies this as a conference abstract book and provides no substantive information about digital game engagement, creative personality traits, or teenagers.",
+      "key_findings": [],
+      "gaps_by_subquestion": {
+        "subq2": []
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4393867378",
+      "title": "DIGITAL TIES AND TANGLES: THE INTERPLAY BETWEEN INTERNET ADDICTION, MENTAL WELL-BEING, AND ACADEMIC OUTCOMES IN THE MODERN AGE",
+      "abstract": "This conceptual analysis investigates the interrelation between internet addiction, specifically through online gaming and social media, mental health, and academic performance. As digital platforms have permeated 21st-century lifestyles, a rise in internet addiction resembling traditional substance abuse has become increasingly visible, bringing with it implications for mental well-being and scholastic outcomes. This research presents a foundational framework that originally portrays mental health and internet addiction as individual influencers of academic achievement. However, deeper examination posits mental health as both an intervening (mediating) and moderating factor, elucidating the sequence and varying strength of these relationships. Grounded in a rich literary backdrop, the article emphasizes the direct influence of mental health on academic endeavors and the potential effects resulting from its interactions with internet addiction. The theoretical backbone of the study leans into cognitive-behavioral and resilience perspectives, deciphering the placement of mental health within the research paradigm. The study concludes with the imperative to understand and address the complexities of internet addiction and mental health in the context of academic performance. It underscores the pressing need for recognizing and managing emerging digital addictive behaviors and the consequential impact on mental health and academics. The continuous integration of technology in our lives demands a nuanced comprehension to ensure students' holistic well-being in the digital age.",
+      "authors": [
+        "Sharunizam Shari",
+        "Salasiah M Said",
+        "Siti Nur Arni Abdullah",
+        "Abd Rahman"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.35631/ijmoe.620001",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "relevance_score": 2,
+      "relevance_justification": "The conceptual analysis discusses online gaming and student well-being, but does not examine teenagers’ creative personality traits or how those traits relate to game engagement.",
+      "key_findings": [
+        "The article proposes a framework in which mental health may mediate and moderate relationships between internet addiction and academic achievement.",
+        "It discusses online gaming as one form of internet addiction and draws on cognitive-behavioral and resilience perspectives. "
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not examine variation across levels or forms of digital game engagement in relation to creative personality traits.",
+          "It does not address specific creative personality traits or teenagers as a distinct population."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 1,
+      "subq2": 1
+    },
+    "subquestions_needing_search": [
+      "subq1",
+      "subq2"
+    ],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [],
+    "evidence_gaps": [
+      {
+        "text": "Neither abstract reports an association between digital game engagement and creative personality traits among teenagers. The eSports study examines consumer engagement and broad HEXACO personality dimensions in 250 eSports users, without identifying them as teenagers or measuring creative personality; the review concerns internet gaming disorder rather than the requested association.",
+        "citation_ids": [
+          "https://openalex.org/W2798179625",
+          "https://openalex.org/W3047293568"
+        ]
+      },
+      {
+        "text": "The abstracts do not establish how associations with creative personality vary by forms or levels of engagement or by specific creative traits.",
+        "citation_ids": [
+          "https://openalex.org/W2798179625",
+          "https://openalex.org/W3047293568"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The eSports study uses survey responses from eSports users and reports that several HEXACO dimensions positively predict consumer engagement; this population, construct and reported relationship do not establish the requested association for teenagers or creative personality traits, nor do they demonstrate causation.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568"
+        ]
+      },
+      {
+        "text": "The review addresses internet gaming disorder and its psychosocial factors, not creative personality or general game engagement. It also describes IGD concepts and pathways as unclear and heterogeneous, limiting its relevance to the research question.",
+        "citation_ids": [
+          "https://openalex.org/W2798179625"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "This retrieved sample does not support a qualified answer to the research question: neither abstract directly examines digital game engagement in relation to creative personality traits among teenagers. The adjacent findings cannot be substituted for that outcome.",
+      "citation_ids": [
+        "https://openalex.org/W2798179625",
+        "https://openalex.org/W3047293568"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future work addressing this question should directly measure game engagement and creative personality traits in teenagers, and report whether associations differ across engagement forms or levels and specific traits; these are not addressed in the supplied abstracts.",
+        "citation_ids": [
+          "https://openalex.org/W2798179625",
+          "https://openalex.org/W3047293568"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 6,
+      "relevant_count": 1,
+      "screened_count": 6,
+      "relevance_rate": 0.16666666666666666
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 6,
+      "relevant_count": 1,
+      "screened_count": 6,
+      "relevance_rate": 0.16666666666666666
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow is digital game engagement associated with creative personality traits among teenagers?\n\n## 2. Research Plan\n\n- **subq1:** What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized? This covers the overall association and its measurement.\n- **subq2:** How do associations between digital game engagement and creative personality traits among teenagers vary across forms or levels of engagement and across specific creative personality traits? This covers variation within the two named constructs beyond the overall association.\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `operational_limit_reached`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 1 publication(s) — Below minimum\n- **subq2:** 1 publication(s) — Below minimum\n- **Unresolved subquestions:** subq1, subq2\n- **Caveat:** An operational limit stopped retrieval; evidence gaps may remain.\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\nNone identified in the supplied evidence.\n\n### Evidence gaps\n\n- Neither abstract reports an association between digital game engagement and creative personality traits among teenagers. The eSports study examines consumer engagement and broad HEXACO personality dimensions in 250 eSports users, without identifying them as teenagers or measuring creative personality; the review concerns internet gaming disorder rather than the requested association. [https://openalex.org/W2798179625, https://openalex.org/W3047293568]\n- The abstracts do not establish how associations with creative personality vary by forms or levels of engagement or by specific creative traits. [https://openalex.org/W2798179625, https://openalex.org/W3047293568]\n\n### Evidence limitations\n\n- The eSports study uses survey responses from eSports users and reports that several HEXACO dimensions positively predict consumer engagement; this population, construct and reported relationship do not establish the requested association for teenagers or creative personality traits, nor do they demonstrate causation. [https://openalex.org/W3047293568]\n- The review addresses internet gaming disorder and its psychosocial factors, not creative personality or general game engagement. It also describes IGD concepts and pathways as unclear and heterogeneous, limiting its relevance to the research question. [https://openalex.org/W2798179625]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future work addressing this question should directly measure game engagement and creative personality traits in teenagers, and report whether associations differ across engagement forms or levels and specific traits; these are not addressed in the supplied abstracts. [https://openalex.org/W2798179625, https://openalex.org/W3047293568]\n\n### Evidence sufficiency\n\nInsufficient evidence for a qualified answer\n- This retrieved sample does not support a qualified answer to the research question: neither abstract directly examines digital game engagement in relation to creative personality traits among teenagers. The adjacent findings cannot be substituted for that outcome. [https://openalex.org/W2798179625, https://openalex.org/W3047293568]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Internet gaming disorder in children and adolescents: a systematic review** — Frank W. Paulus, Susanne Ohmann, Alexander von Gontard, Christian Popow; 2018  \nOpenAlex ID: https://openalex.org/W2798179625 | DOI: https://doi.org/10.1111/dmcn.13754\n- **Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports** — Amir Zaib Abbasi, Saima Nisar, Umair Rehman, Ding Hooi Ting; 2020  \nOpenAlex ID: https://openalex.org/W3047293568 | DOI: https://doi.org/10.3389/fpsyg.2020.01831\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q1_games_creativity/adaptive_run_v3_attempt2/human_review_20261211_231522_040731.csv",
+  "execution": {
+    "iteration": 2,
+    "api_calls": 11,
+    "tokens_used": 17393,
+    "runtime_seconds": 33.37,
+    "unresolved_subquestion_ids": [
+      "subq1",
+      "subq2"
+    ],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retrieval_calls": 0,
+    "usage_complete": true,
+    "call_log": [],
+    "estimated_cost": null,
+    "status": "operational_limit_reached"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": "individual-v3",
+  "revision_log": [
+    {
+      "iteration": 1,
+      "target_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ],
+      "gaps": {
+        "subq1": [],
+        "subq2": [
+          "Focuses on Internet gaming disorder and its psychosocial factors, not variation in associations between game engagement and creative personality traits.",
+          "Does not report comparisons across specific creative traits or levels/forms of engagement in relation to creativity."
+        ]
+      },
+      "old_queries": {
+        "subq1": [
+          "teen adolescents video game play gaming frequency duration intensity creativity personality openness to experience divergent thinking correlational study"
+        ],
+        "subq2": [
+          "adolescent digital gaming player involvement immersion motivation creative personality traits openness novelty seeking psychometric measures"
+        ]
+      },
+      "new_queries": [
+        {
+          "query": "teenagers digital game engagement creative personality traits validated scales psychometric assessment cross-sectional survey",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "adolescent video game engagement creative personality facets dose response genre play style trait-level interaction",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "planner_queries": [
+        {
+          "query": "teenagers digital game engagement creative personality traits validated scales psychometric assessment cross-sectional survey",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "adolescent video game engagement creative personality facets dose response genre play style trait-level interaction",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reason": "The RQ names teenagers, digital game engagement, and creative personality traits; these remain the population and constructs in both searches. “Creative personality traits” is broad, so searches retain that phrase while also using established trait/facet terminology where useful, rather than treating any single trait as equivalent. For subq1, the previous query emphasized gaming frequency, duration, intensity, and broad creativity terms, but retrieved no relevant publications. The new query shifts to measurement evidence: “validated scales,” “psychometric assessment,” and “cross-sectional survey” may retrieve studies that operationalize both constructs and report their association. No gaps were supplied for this target. For subq2, the previous query emphasized involvement, immersion, motivation, and openness/novelty seeking; the reported gap was that results concerned Internet gaming disorder and did not compare engagement forms or levels with specific creative traits. The new query changes the evidence angle to variation and comparisons, adding “dose response,” “genre,” “play style,” “trait-level,” and “interaction” to seek associations across engagement levels/forms and creative personality facets among adolescents. These terms address the stated gap without assuming a positive or otherwise directional association."
+    }
+  ],
+  "doi_check": null
+}
