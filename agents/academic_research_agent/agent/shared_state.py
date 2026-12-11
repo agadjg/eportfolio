@@ -36,6 +36,9 @@ class RevisionRecord(BaseModel):
     gaps: dict[str, list[str]] = Field(default_factory=dict)
     old_queries: dict[str, list[str]] = Field(default_factory=dict)
     new_queries: list[dict[str, Any]] = Field(default_factory=list)
+    # What the planner returned before the controller dropped non-target ids and already-run
+    # queries; new_queries holds only what was queued, so both are kept to show the difference.
+    planner_queries: list[dict[str, Any]] = Field(default_factory=list)
     reason: str = ""
 
 

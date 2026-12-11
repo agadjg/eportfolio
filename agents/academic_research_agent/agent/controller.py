@@ -9,6 +9,7 @@ from agent.screening_judge import evaluate_screening_batch
 from agent.report_write import write_report
 from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, evaluate_assessment
 from agent.planner import ResearchPlan
+from agent.shared_state import RevisionRecord
 from datetime import datetime
 from pathlib import Path
 from time import perf_counter
@@ -125,10 +126,14 @@ class ResearchController:
                     ),
                     tracker=self.tracker,
                 )
-                self._queue_search_queries(
-                    state, [q.model_dump() for q in next_queries.search_queries],
-                    allowed_ids=targets,
-                )
+                planner_queries = [q.model_dump() for q in next_queries.search_queries]
+                queued = self._queue_search_queries(state, planner_queries, allowed_ids=targets)
+                # Requery decisions were not traceable and the planner's reason was discarded, so
+                # each requery call is logged: gaps, old queries, the planner's list, what was
+                # actually queued, and the reason. Logged even if nothing new was queued.
+                state["revision_log"].append(self._revision_record(
+                    state, targets, planner_queries, queued, next_queries.reasoning,
+                ))
                 if not state["pending_search_queries"]:
                     state["execution"]["status"] = "no_new_queries"
                     break
@@ -200,8 +205,37 @@ class ResearchController:
         state["draft_report"] = write_report(state, output_path=output_path)
         return state
 
+    def _revision_record(self, state, targets, planner_queries, queued, reason):
+        """Build one revision log entry for a requery call."""
+        gaps, old_queries = {}, {}
+        for sid in targets:
+            # Same relevance rule as the coverage count in retrieval_diagnostics.
+            relevant = [p for p in state["publications"]
+                        if sid in p.get("retrieved_for_subquestion_ids", [])
+                        and (p.get("relevance_score") or 0) >= 3]
+            gaps[sid] = list(dict.fromkeys(
+                gap for p in relevant for gap in p.get("gaps_by_subquestion", {}).get(sid, [])
+            ))
+            old_queries[sid] = [
+                item["query"] for item in state["search_history"]
+                if sid in (item.get("subquestion_ids") or [item["subquestion_id"]])
+            ]
+        return RevisionRecord(
+            iteration=state["execution"]["iteration"],
+            target_subquestion_ids=list(targets),
+            gaps=gaps,
+            old_queries=old_queries,
+            new_queries=queued,
+            planner_queries=planner_queries,
+            reason=reason,
+        ).model_dump()
+
     def _queue_search_queries(self, state, queries, allowed_ids=None):
-        """Queue unique searches while retaining all intended subquestion IDs."""
+        """Queue unique searches while retaining all intended subquestion IDs.
+
+        Returns the entries accepted (query and the IDs kept after filtering), so the
+        revision log can record what was actually queued."""
+        accepted = []
         allowed = set(allowed_ids) if allowed_ids is not None else None
         valid = {sq["id"] for sq in state["plan"]["subquestions"]}
         history = {self._query_key(r["query"]) for r in state["search_history"]}
@@ -225,6 +259,7 @@ class ResearchController:
                 current = pending[key]
                 current_ids = current.get("subquestion_ids") or [current["subquestion_id"]]
                 current["subquestion_ids"] = list(dict.fromkeys(current_ids + ids))
+                accepted.append({"query": query, "subquestion_ids": ids})
             else:
                 item = {
                     "query": query,
@@ -234,6 +269,8 @@ class ResearchController:
                 }
                 state["pending_search_queries"].append(item)
                 pending[key] = item
+                accepted.append({"query": query, "subquestion_ids": ids})
+        return accepted
 
     def queue_plan_queries(self, state):
         self._queue_search_queries(state, state["plan"]["search_queries"])

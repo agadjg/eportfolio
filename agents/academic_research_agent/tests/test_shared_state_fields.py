@@ -50,6 +50,7 @@ def test_populated_fields_survive_save_and_reload():
         "gaps": {"subq2": ["no workplace samples"]},
         "old_queries": {"subq2": ["circadian rhythm performance"]},
         "new_queries": [{"query": "shift work chronotype productivity", "subquestion_ids": ["subq2"]}],
+        "planner_queries": [{"query": "shift work chronotype productivity", "subquestion_ids": ["subq2"]}],
         "reason": "Target occupational settings missing from earlier results.",
     }]
     state["doi_check"] = {"total_checked": 5, "found": 3, "not_found": 1, "errors": 1}
@@ -90,6 +91,21 @@ def test_old_saved_state_without_new_fields_still_loads():
     for name, default in NEW_EXECUTION_DEFAULTS.items():
         assert loaded["execution"][name] == default
     assert loaded["execution"]["status"] == "operational_limit_reached"
+
+
+def test_old_revision_entry_without_planner_queries_still_loads():
+    old = ResearchState().model_dump()
+    old["revision_log"] = [{
+        "iteration": 1,
+        "target_subquestion_ids": ["subq2"],
+        "gaps": {},
+        "old_queries": {"subq2": ["initial query"]},
+        "new_queries": [{"query": "new query", "subquestion_ids": ["subq2"]}],
+        "reason": "Saved before planner_queries existed.",
+    }]
+    loaded = ResearchState.model_validate(json.loads(json.dumps(old))).model_dump()
+    assert loaded["revision_log"][0]["planner_queries"] == []
+    assert loaded["revision_log"][0]["new_queries"] == old["revision_log"][0]["new_queries"]
 
 
 def test_default_execution_has_keys_read_by_estimate_cost():

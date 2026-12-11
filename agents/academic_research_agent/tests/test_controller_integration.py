@@ -266,3 +266,106 @@ def test_screening_only_once_when_duplicate_retrieved_again(harness, monkeypatch
     monkeypatch.setattr(module, 'evaluate_screening_batch', record_screening)
     run()
     assert len(screened) == len(set(screened)) == 5
+
+
+# Revision log: one entry per requery call.
+
+def full_cover(harness, *sqids):
+    for i in sqids:
+        harness.results[f'initial {i}'] = [paper(f'subq{i}_a'), paper(f'subq{i}_b')]
+
+
+def test_revision_log_one_entry_per_requery_call(harness):
+    full_cover(harness, 1, 3)
+    harness.results.update({'initial 2': [paper('subq2_a')], 'requery subq2': [paper('subq2_b')]})
+    result = run()
+    assert result['execution']['status'] == 'coverage_met'
+    assert result['revision_log'] == [{
+        'iteration': 1,
+        'target_subquestion_ids': ['subq2'],
+        'gaps': {'subq2': ['Gap for subq2']},
+        'old_queries': {'subq2': ['initial 2']},
+        'new_queries': [{'query': 'requery subq2', 'subquestion_ids': ['subq2']}],
+        'planner_queries': [{'query': 'requery subq2', 'subquestion_ids': ['subq2']}],
+        'reason': 'Targeted refinement',
+    }]
+
+
+def test_revision_log_two_calls_second_with_nothing_queued(harness):
+    # subq2 never gets evidence; the second requery repeats an already-run query.
+    full_cover(harness, 1, 3)
+    result = run(max_iterations=3)
+    assert result['execution']['status'] == 'no_new_queries'
+    log = result['revision_log']
+    assert [entry['iteration'] for entry in log] == [1, 2]
+    assert log[1]['old_queries'] == {'subq2': ['initial 2', 'requery subq2']}
+    assert log[1]['new_queries'] == []
+    assert log[1]['planner_queries'] == [{'query': 'requery subq2', 'subquestion_ids': ['subq2']}]
+
+
+def test_no_revision_entry_when_coverage_met(harness):
+    full_cover(harness, 1, 2, 3)
+    result = run()
+    assert result['execution']['status'] == 'coverage_met'
+    assert result['revision_log'] == []
+
+
+def test_no_revision_entry_when_iteration_limit_stops_loop(harness):
+    result = run(max_iterations=1)
+    assert result['execution']['status'] == 'operational_limit_reached'
+    assert result['revision_log'] == []
+
+
+def requery_planner(queries, reasoning='Targeted refinement'):
+    def plan(request, tracker=None):
+        if request.mode == 'initial':
+            return INITIAL
+        return ResearchPlan(research_question=RQ, subquestions=SQS, reasoning=reasoning,
+                            search_queries=[SearchQuery(query=q, subquestion_ids=ids) for q, ids in queries])
+    return plan
+
+
+def test_revision_log_records_queued_not_raw_when_query_already_run(harness, monkeypatch):
+    full_cover(harness, 1, 3)
+    monkeypatch.setattr(module, 'plan_research', requery_planner(
+        [('initial 2', ['subq2']), ('fresh subq2', ['subq2'])]))
+    entry = run()['revision_log'][0]
+    assert entry['new_queries'] == [{'query': 'fresh subq2', 'subquestion_ids': ['subq2']}]
+    assert [q['query'] for q in entry['planner_queries']] == ['initial 2', 'fresh subq2']
+
+
+def test_revision_log_query_with_only_non_target_ids_is_raw_only(harness, monkeypatch):
+    full_cover(harness, 1, 3)
+    monkeypatch.setattr(module, 'plan_research', requery_planner(
+        [('off target', ['subq1']), ('fresh subq2', ['subq2'])]))
+    entry = run()['revision_log'][0]
+    assert entry['target_subquestion_ids'] == ['subq2']
+    assert entry['new_queries'] == [{'query': 'fresh subq2', 'subquestion_ids': ['subq2']}]
+    assert {'query': 'off target', 'subquestion_ids': ['subq1']} in entry['planner_queries']
+
+
+def test_revision_log_gaps_only_from_relevant_publications(harness, monkeypatch):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = [paper('subq2_a'), paper('subq2_low')]
+
+    def mixed_screening(*, publications, **kwargs):
+        results = screening(publications=publications).results
+        for r, p in zip(results, publications):
+            r.gaps_by_subquestion = {sid: [f'Gap from {p["publication_id"]}', 'Shared gap']
+                                     for sid in p.get('retrieved_for_subquestion_ids', [])}
+            if p['publication_id'] == 'subq2_low':
+                r.relevance_score = 2
+        return SimpleNamespace(results=results)
+    monkeypatch.setattr(module, 'evaluate_screening_batch', mixed_screening)
+    entry = run()['revision_log'][0]
+    assert entry['gaps'] == {'subq2': ['Gap from subq2_a', 'Shared gap']}
+
+
+def test_revision_log_survives_save_and_load(harness):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = [paper('subq2_a')]
+    result = run()
+    text = ResearchState.model_validate(result).model_dump_json(indent=2)
+    loaded = ResearchState.model_validate_json(text).model_dump()
+    assert loaded['revision_log'] == result['revision_log']
+    assert len(loaded['revision_log']) == 1
