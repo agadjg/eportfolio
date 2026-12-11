@@ -83,7 +83,7 @@ Baseline: evidence insufficient, cost aspect is missing, half the papers drift t
 - Result: both accepted, 2 subquestions each (old prompt: 3); subquestions and queries identical across runs
 
 **Results**: 
-- Each subquestion covered one waste stream (plastic use and houshold waste) and these were not combined
+- Each subquestion covered one waste stream (plastic use and food waste) and these were not combined
 - Queries add household practice terms (meal planning, food storage, leftovers, reusable packaging, bulk purchasing) and cost terms. There is no drift to recycling or policy.
 
 **Observations and Improvements**: 
@@ -103,6 +103,6 @@ Cost is now examined ("what effects do they have on grocery costs"; "whether cos
 - cost-neutral assumption is corrected. Interacting goals are covered by their effect on costs. 
 - Food waste and plastics combined in one subquestion, with the interaction as a separate subquestion, as intended.
 - Run 2: the combined subquestion's query has only food-waste terms (meal planning, food storage, leftovers), so plastic reduction is searched only through the interaction query.
-life-cycle terms may drift toward environmental-impact studies (to be checked in the full run).
+- Life-cycle term may drift toward environmental-impact studies (to be checked in the full run).
 - Plans differ between runs (v1 subquestions and queries were identical twice).
 
