@@ -157,7 +157,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Stop status | | | |
 | Call log and cost | | | |
 | Crossref DOI count | | | |
-| Version label | | | |
+| Version label | Individual | Saves PLANNER_PROMPT_VERSION ("individual-v2") in the adaptive agent's saved state (including failed snapshots and comparison runs), tying the output to the planner prompt that produced it. Baseline and planner-only runs carry no label. Runs before step 3 are unlabelled and identified by the commit recorded in their notes: group prompt up to `1d025d3`, individual-v1 at `936883d`, individual-v2 from `b227401` | Commit `73d1ed0`; `tests/test_main.py`; `evidence/step3_test_output.txt` |
 | Report writer | | | |
 | Tests | | | |
 | Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
