@@ -81,4 +81,4 @@ Note: does "sufficiency" accept unaswered questions?
 - Queries use "mobile-assisted language learning" and outcome skills (proficiency, vocabulary, grammar, listening, speaking), and design terms (pretest/posttest, quasi-experimental). The results are similar across the two runs.
 
 **Observations and Improvements**: 
-Positive bias was corrected ("successful", "contribute most" do not appear again ). "outcomes" are mapped to skils. Duolingo narrowing was over-corrected, as it does not apper in any query in either run, although the prompt specifies to keep the example. Learner groups are not covered.
+Positive bias was corrected ("successful", "contribute most" do not appear). "outcomes" are mapped to skils. Duolingo narrowing was over-corrected, as it does not apper in any query in either run, although the prompt specifies to keep the example. Learner groups are not covered.

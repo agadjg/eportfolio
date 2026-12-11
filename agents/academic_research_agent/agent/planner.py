@@ -104,10 +104,13 @@ _SCOPE = """SCOPE (both modes)
   (population, exposure, outcome, context).
 - Keep their meaning and level of detail in every subquestion they apply to. Do not
   drop or weaken a restriction, widen a category or range, or swap a named concept
-  for a broader one.
+  for a broader one. Keeping a constraint means examining it, not assuming it is met
+  (see NEUTRAL WORDING).
 - Exception: if the RQ gives something only as an example ("such as", "for example",
-  "including"), the scope is the category, not the example. Keep the example as one
-  search term among several. Never make it the only focus of a subquestion or query.
+  "including"), the scope is the category, not the example. Include the example term
+  itself in at least one query, alongside category terms. Dropping it entirely is as
+  much a scope error as making it the only focus. Never make it the only focus of a
+  subquestion or query.
 - Vary the angle (measurement, mechanisms, comparisons, moderators) only where it
   helps answer the RQ. Do not add outcomes, populations or topics the RQ does not
   contain.
@@ -117,7 +120,10 @@ _SCOPE = """SCOPE (both modes)
 _NEUTRAL_WORDING = """NEUTRAL WORDING (both modes)
 - Ask about associations or effects without assuming a direction or a success.
   Positive, negative, mixed and null findings must all be able to answer a
-  subquestion."""
+  subquestion.
+- Treat a constraint in the RQ as something to examine, not a condition that is
+  already met. Ask what effect each option has on it (improves, stays the same or
+  worsens), instead of asking only for options that satisfy it."""
 
 _VAGUE_CONSTRUCTS = """VAGUE CONSTRUCTS (both modes)
 - If the RQ uses a broad or ambiguous construct, say in reasoning how you read it
@@ -142,6 +148,9 @@ _INITIAL_MODE = """INITIAL MODE
   with that exact lowercase prefix.
 - Use as few as possible to give adequate coverage. Prefer two when more would overlap or widen the scope. Each extra subquestion must add a distinct, necessary facet. Do not pad
  the plan to reach four.
+- If the RQ combines two or more goals that could plausibly work against each other,
+  include a subquestion on how they interact or trade off. This is part of the RQ, not
+  an added topic, and it counts as a distinct, necessary facet.
 - Write one search query per subquestion. One query may serve several subquestions.
 - For each subquestion, name the part of the RQ it covers that the others do not."""
 
