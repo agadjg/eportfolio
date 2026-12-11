@@ -41,7 +41,45 @@ def test_requery_diagnostics_sent_to_api(monkeypatch):
     planner.plan_research(request)
     context = json.loads(parse.call_args.kwargs['input'][1]['content'])
     assert context['target_diagnostics'] == [diagnostic()]
-    assert 'not\n  merely reordering or synonym substitution' in planner.PLANNER_SYSTEM_PROMPT
+
+
+SHARED_HEADINGS = ['SCOPE (both modes)', 'NEUTRAL WORDING (both modes)', 'VAGUE CONSTRUCTS (both modes)',
+                   'QUERIES (both modes)', 'REASONING (both modes)', 'OUTPUT (both modes)']
+
+
+def test_each_prompt_has_its_own_mode_section_only():
+    assert 'INITIAL MODE' in planner.INITIAL_PROMPT and 'REQUERY MODE' not in planner.INITIAL_PROMPT
+    assert 'REQUERY MODE' in planner.REQUERY_PROMPT and 'INITIAL MODE' not in planner.REQUERY_PROMPT
+
+
+@pytest.mark.parametrize('prompt', [planner.INITIAL_PROMPT, planner.REQUERY_PROMPT])
+def test_both_prompts_contain_shared_sections(prompt):
+    assert prompt.startswith('You are a researcher specialising in academic literature.')
+    for heading in SHARED_HEADINGS:
+        assert heading in prompt
+
+
+def test_prompts_state_rules_the_validation_depends_on():
+    # Wording checks are whitespace-insensitive so re-wrapping the prompt does not break them.
+    initial = ' '.join(planner.INITIAL_PROMPT.split())
+    requery = ' '.join(planner.REQUERY_PROMPT.split())
+    assert 'Number them subq1, subq2, ... in order with that exact lowercase prefix' in initial
+    assert 'Create 2 to 4 complementary subquestions' in initial
+    assert 'Copy all existing subquestions exactly: same ids, wording and order' in requery
+    for prompt in (initial, requery):
+        assert 'Every query must have a non-empty subquestion_ids list' in prompt
+        assert 'Every targeted subquestion must be covered by exactly one query' in prompt
+
+
+def test_each_mode_sends_its_own_prompt(monkeypatch):
+    parse = fake_response(monkeypatch, plan([query('a', 'subq1'), query('b', 'subq2'), query('c', 'subq3')]))
+    planner.plan_research(planner.PlannerRequest(original_rq=RQ, mode='initial'))
+    assert parse.call_args.kwargs['input'][0] == {'role': 'system', 'content': planner.INITIAL_PROMPT}
+
+    parse = fake_response(monkeypatch, plan([query('new measurement evidence', 'subq1')]))
+    planner.plan_research(planner.PlannerRequest(original_rq=RQ, mode='requery', targets=['subq1'],
+                                                 existing_subquestions=SQS))
+    assert parse.call_args.kwargs['input'][0] == {'role': 'system', 'content': planner.REQUERY_PROMPT}
 
 
 @pytest.mark.parametrize('updates', [

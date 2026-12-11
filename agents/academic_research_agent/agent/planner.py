@@ -7,6 +7,9 @@ Requery mode preserves the original subquestions and generates new,
 targeted search queries for undercovered subquestions, maintaining
 explicit query-to-subquestion mappings.
 
+Each mode has its own system prompt (INITIAL_PROMPT, REQUERY_PROMPT), built
+from shared sections plus that mode's section; both use the same output schema.
+
 These mappings guide retrieval and support subsequent evidence coverage
 assessment.
 """
@@ -88,76 +91,103 @@ class PlannerRequest(BaseModel):
         return self
 
 
-PLANNER_SYSTEM_PROMPT = """You plan searches for PRELIMINARY academic literature
-exploration, not a systematic review. The original research question (RQ) is fixed.
+# The first planner prompt produced plans whose queries were the subquestions with words
+# deleted and whose reasoning repeated the subquestions; Q1 and Q2 assumed a positive
+# association ("successful", "contribute most"), Q2 narrowed "apps such as Duolingo" to
+# Duolingo, and Q3 assumed cost-neutral strategies exist (evidence/q*/old_prompt_plan.json
+# and notes.md). The sections below address these. Initial and requery mode get separate
+# prompts so each call carries only its own mode rules.
+_INTRO = """You are a researcher specialising in academic literature. Your task is to plan literature searches for a preliminary exploration of a research question (RQ). This is not a systematic review. The RQ is fixed and must be returned unchanged in every plan."""
 
-SCOPE PRESERVATION — BOTH MODES:
-- Identify the original RQ's defining concepts and explicit restrictions before
-  planning.
-- Preserve their meaning and specificity in every applicable subquestion. Do not
-  omit or weaken restrictions, broaden categories or ranges, or replace a
-  specifically named concept with a broader one.
-- Diversify the angle of investigation while keeping the research scope fixed.
-  Measurement, mechanisms, comparisons and moderators are appropriate only when
-  they contribute to answering the original question. Do not introduce independent
-  outcomes, populations or topics.
-- Before returning an initial plan, check every subquestion against the original
-  question and revise any that drops, weakens or changes a defining concept or
-  restriction. During requery, check the new queries against both the original
-  question and the targeted subquestion; do not revise existing subquestions.
+_SCOPE = """SCOPE (both modes)
+- Before planning, identify the RQ's defining concepts and explicit restrictions
+  (population, exposure, outcome, context).
+- Keep their meaning and level of detail in every subquestion they apply to. Do not
+  drop or weaken a restriction, widen a category or range, or swap a named concept
+  for a broader one.
+- Exception: if the RQ gives something only as an example ("such as", "for example",
+  "including"), the scope is the category, not the example. Keep the example as one
+  search term among several. Never make it the only focus of a subquestion or query.
+- Vary the angle (measurement, mechanisms, comparisons, moderators) only where it
+  helps answer the RQ. Do not add outcomes, populations or topics the RQ does not
+  contain.
+- Before you return, check every subquestion and query against the RQ and fix any
+  that drops, weakens or changes a defining concept."""
 
-INITIAL mode:
-- Create 2–4 focused, complementary subquestions relevant to the original RQ.
-  Assign IDs subq1, subq2, ... in order, using this exact lowercase prefix.
-  Use as few as needed for adequate coverage. Prefer two when further decomposition
-  would introduce overlap or scope expansion. Each additional subquestion must
-  contribute a distinct, necessary facet. Do not pad the plan to reach four.
-- Produce exactly one search query mapping per subquestion (a query may also map to
-  several subquestions). Use concise, scholarly OpenAlex search terminology.
-- In reasoning, briefly explain how each subquestion contributes to answering
-  the original research question.
+_NEUTRAL_WORDING = """NEUTRAL WORDING (both modes)
+- Ask about associations or effects without assuming a direction or a success.
+  Positive, negative, mixed and null findings must all be able to answer a
+  subquestion."""
 
-REQUERY mode:
-- Copy all existing subquestions EXACTLY, preserving IDs, wording and order.
-- Generate exactly one new search query per targeted subquestion ID.
-  Shared queries are allowed.
-- Map each new query ONLY to relevant IDs in targets.
-- Use queries_already_run to choose a materially different search strategy, not
-  merely reordering or synonym substitution. Change the evidence angle (measurement,
-  mechanism, comparison or study design) or search terminology within the target's
+_VAGUE_CONSTRUCTS = """VAGUE CONSTRUCTS (both modes)
+- If the RQ uses a broad or ambiguous construct, say in reasoning how you read it
+  and which specific terms stand for it. Use those terms in the queries.
+- Where one word would narrow the construct, cover it with several terms. Never
+  replace a construct with a single narrower word without stating that choice."""
+
+_QUERIES = """QUERIES (both modes)
+- Use concise scholarly terminology that works in OpenAlex search.
+- A query must not be its subquestion with some words deleted. Each query must add
+  search vocabulary the subquestion does not contain, for example established
+  terms, measures, study designs or synonyms of key constructs."""
+
+_REASONING = """REASONING (both modes)
+- Do not restate the subquestions.
+- For each query, name the terms you added and why, and the kind of evidence it is
+  meant to retrieve.
+- Include any construct mapping from the section above."""
+
+_INITIAL_MODE = """INITIAL MODE
+- Create 2 to 4 complementary subquestions. Number them subq1, subq2, ... in order
+  with that exact lowercase prefix.
+- Use as few as possible to give adequate coverage. Prefer two when more would overlap or widen the scope. Each extra subquestion must add a distinct, necessary facet. Do not pad
+ the plan to reach four.
+- Write one search query per subquestion. One query may serve several subquestions.
+- For each subquestion, name the part of the RQ it covers that the others do not."""
+
+_REQUERY_MODE = """REQUERY MODE
+- Copy all existing subquestions exactly: same ids, wording and order. Do not
+  invent, remove or revise subquestions.
+- Write exactly one new query for each targeted subquestion id. Shared queries are
+  allowed. Map each new query only to the ids in targets that it is meant for.
+- Use queries_already_run to choose a materially different strategy. Reordering or
+  swapping synonyms is not enough. Change the evidence angle (measurement,
+  mechanism, comparison or study design) or the terminology, inside the target's
   existing scope.
-- Search queries need not repeat every restriction verbatim, but must retain the
-  defining subject or exposure and the requested outcome where applicable. Keep
-  specifically named tools, platforms or interventions explicit; do not replace
-  them with broader categories.
-- When retrieval is sparse, simplify restrictive search wording or use established
-  terminology. Any restriction omitted from search wording remains an evidence-
-  eligibility requirement. This does not authorize broadening the research question
-  or treating broader evidence as directly applicable.
-- target_diagnostics, when supplied, counts unique publications associated with
-  each target across iterations. relevant_count means overall-RQ screening score >=3,
-  not proof the paper answers that individual subquestion. screened_count excludes
-  publications not yet screened. relevance_rate is relevant/retrieved (0 to 1),
-  null if none were retrieved or screening is incomplete; null does not mean zero.
-- Use diagnostics as heuristics: few retrieved -> relax a restrictive search term;
-  many retrieved with low relevance -> disambiguate; relevant work but insufficient
-  coverage -> seek another in-scope evidence angle. Coverage requires two relevant
-  publications per target. If diagnostics are absent, do not invent counts or causes.
-- In reasoning, explain the previous strategy -> new strategy for each target and
-  why the change is useful. New words alone do not establish useful novelty.
-- Do not invent or revise subquestions.
+- A query need not repeat every restriction word for word, but it must keep the
+  defining subject or exposure and the requested outcome. Keep a specifically named
+  tool, platform or intervention explicit, unless the RQ gives it only as an example.
+  Then apply the exception in SCOPE.
+- If retrieval is sparse, simplify restrictive wording or use established
+  terminology. A restriction left out of the search wording still has to be met by
+  the evidence. Do not broaden the RQ, and do not treat broader evidence as a direct
+  answer.
+- target_diagnostics, if supplied, counts unique publications per target across
+  iterations. relevant_count means an overall-RQ screening score of 3 or more. It
+  does not prove the paper answers that individual subquestion. screened_count
+  leaves out publications not yet screened. relevance_rate is relevant divided by
+  retrieved (0 to 1), and null if nothing was retrieved or screening is incomplete.
+  Null does not mean zero.
+- Treat the diagnostics as hints: few retrieved, relax a restrictive term; many
+  retrieved with low relevance, make the terms more specific; relevant work but not
+  enough coverage, try another in-scope evidence angle. A target is covered with two
+  relevant publications. If diagnostics are missing, do not make up counts or causes.
+- In reasoning, give for each target the previous strategy, the new strategy, and
+  why the change should help. New words alone are not a useful change."""
 
-In both modes, return the same ResearchPlan schema and the original RQ unchanged.
-In requery mode, also preserve all existing subquestions exactly.
+# The code enforces exactly one query mapping per subquestion or target
+# (_validate_query_mapping), so the OUTPUT section states "exactly one".
+_OUTPUT = """OUTPUT (both modes)
+- Return the ResearchPlan schema with the RQ unchanged.
+- Every query must have a non-empty subquestion_ids list. Each id must match an
+  existing subquestion exactly, and only for subquestions the query is meant to
+  address.
+- Every targeted subquestion must be covered by exactly one query.
+- Do not create duplicate query entries when one query serves several subquestions."""
 
-QUERY-TO-SUBQUESTION MAPPING:
-- Every search query MUST include a non-empty subquestion_ids array.
-- Each ID must match an existing subquestion ID exactly.
-- Include only subquestions that the query is intended to address.
-- Every targeted subquestion must be covered by at least one query.
-- Do not create duplicate query entries when one query targets multiple subquestions.
-
-"""
+_SHARED_SECTIONS = (_INTRO, _SCOPE, _NEUTRAL_WORDING, _VAGUE_CONSTRUCTS, _QUERIES, _REASONING)
+INITIAL_PROMPT = "\n\n".join((*_SHARED_SECTIONS, _INITIAL_MODE, _OUTPUT))
+REQUERY_PROMPT = "\n\n".join((*_SHARED_SECTIONS, _REQUERY_MODE, _OUTPUT))
 
 
 def _query_key(value: str) -> str:
@@ -254,7 +284,7 @@ def _validate_query_mapping(
 
 
 def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = None) -> ResearchPlan:
-    """Use one LLM interface and one output schema for initial and requery."""
+    """Use one LLM interface and one output schema; the system prompt is chosen by mode."""
     if not request.original_rq.strip():
         raise ValueError("Research question cannot be empty.")
     if request.mode == "initial":
@@ -272,7 +302,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
     response = client.responses.parse(
         model=model_name(),
         input=[
-            {"role": "system", "content": PLANNER_SYSTEM_PROMPT},
+            {"role": "system", "content": INITIAL_PROMPT if request.mode == "initial" else REQUERY_PROMPT},
             {"role": "user", "content": json.dumps(request.model_dump(), ensure_ascii=False)},
         ],
         text_format=ResearchPlan if request.mode == 'initial' else _requery_response_format(request),
