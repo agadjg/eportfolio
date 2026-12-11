@@ -131,11 +131,11 @@ gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
 One requery, logged in revision_log. 
 - subq1 had no relevant paper, therefore no gaps and reasoning stated "No gaps were supplied". 
 It focused on a measurement aspect (validated scales, psychometric survey). 
-- subq2 got two gaps from the Internet gaming disorder (IGD) review. The reasoning named the gap and added variation terms (dose response, genre, play style). No gap wording was copied into a query.
+- subq2 got two gaps from the Internet gaming disorder (IGD) review. The reasoning named the gap and added variation terms (dose response, genre, play style). 
 
 **Observations**:
-Gaps were passed, logged and used as intended, but coverage was still not reached.
-Internet gaming disorder paper (IBD) scored 3 can but still produced give a "different topic" gap (IGD, not creativity). The useful gaps (not teenagers; broad personality rather than creative traits) came from
-the HEXACO paper, which was only retrieved in iteration 2, so no requery used them. 
+Gaps were passed, logged and names in the reasoning, with no gap wording was copied into a query.
+However, coverage was still not reached.
+Internet gaming disorder paper (IGD) provided a "different topic" gap (IGD, not creativity). The useful gaps (not teenagers; broad personality rather than creative traits) came from the HEXACO paper, which was only retrieved in iteration 2, so no requery used them. 
 Overall, the gaps are tracable but one iteration does not provide sufficient evidence.
 
