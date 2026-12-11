@@ -149,15 +149,16 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | OpenAlex retrieval | Group | Unchanged | `group-baseline` tag |
 | Screening | Group | Unchanged | `group-baseline` tag |
 | Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
-| Controller | | | |
-| Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change | Commit `71ca455`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt` |
+| Controller | Group, adapted | Loop, count check and stop logic unchanged. It now selects the gaps for each requery target (relevant papers only), sends them to the planner, and writes one revision log entry per requery call | Commits `333c3ca`, `3638187` |
+| Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change. Step 4a added `planner_queries` to `RevisionRecord` | Commits `71ca455`, `333c3ca`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt`, `evidence/step4a_test_output.txt` |
 | Model setting | Group, adapted | The model name was previously hard-coded in 5 places and is now read by one helper that reads the optional OPENAI_MODEL setting. gpt-6-luna initially rejected temperature 0 on its own, therefore an optional OPENAI_REASONING_EFFORT setting was introduced. This allowed for successful completions of every LLM stage in smoke tests. The default model is now gpt-6-luna with reasoning effort set to "none", and "off" sends no reasoning parameter, for gpt-4o-mini. Temperature stays 0 | Commits `499360f`, `525e396`, `b4e2d47`; `evidence/model_setting_test_output.txt`, `evidence/reasoning_setting_test_output.txt`, `evidence/default_switch_test_output.txt`; `evidence/smoke_test_gpt6luna/` |
-| Requery logging | | | |
+| Requery logging | Individual | Each requery call appends one entry to `revision_log`: targets, gaps, old queries, the planner's raw queries (`planner_queries`, new field) and the queries actually queued, and the planner's reason, which was previously discarded. No entry when coverage is met or the iteration limit stops the loop | Commit `333c3ca`; `tests/test_controller_integration.py`, `tests/test_shared_state_fields.py`; `evidence/step4a_test_output.txt` |
+| Gap-driven requery | Individual (added to the group's requery) | The requery planner now receives `target_gaps`: screening gaps from relevant papers only, the same gaps the revision log records. A new gap section in REQUERY MODE asks the planner to turn gaps into query-term changes and to name in its reasoning the gap each change responds to. Prompt version `individual-v3`. Effect not yet shown; first paid run pending. Only full adaptive runs can show it; planner-only evaluation does not pass gaps | Commit `3638187`; `evidence/step4b_test_output.txt`; `evidence/q1_games_creativity/notes.md` |
 | Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | | | |
 | Call log and cost | | | |
 | Crossref DOI count | | | |
-| Version label | Individual | Saves PLANNER_PROMPT_VERSION ("individual-v2") in the adaptive agent's saved state (including failed snapshots and comparison runs), tying the output to the planner prompt that produced it. Baseline and planner-only runs carry no label. Runs before step 3 are unlabelled and identified by the commit recorded in their notes: group prompt up to `1d025d3`, individual-v1 at `936883d`, individual-v2 from `b227401` | Commit `73d1ed0`; `tests/test_main.py`; `evidence/step3_test_output.txt` |
+| Version label | Individual | Saves PLANNER_PROMPT_VERSION, currently `individual-v3`, in the adaptive agent's saved state (including failed snapshots and comparison runs), tying the output to the planner prompt that produced it. Earlier values: `group` (the group's prompt, never run with a label), `individual-v1` (`936883d`), `individual-v2` (`b227401`); the requery gap section was added in v3 (`3638187`). Baseline and planner-only runs carry no label. Runs before step 3 are unlabelled and identified by the commit recorded in their notes (group prompt up to `1d025d3`) | Commits `73d1ed0`, `3638187`; `tests/test_main.py`; `evidence/step3_test_output.txt` |
 | Report writer | | | |
 | Tests | | | |
 | Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
@@ -166,6 +167,7 @@ The architecture and setup are based on the proposed design report (*Academic Re
 ## 6. Limitations
 
 - **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan.
+- **Gaps**: Planner-only evaluation does not pass `target_gaps`, so it cannot be used to judge the gap section; only full adaptive runs can.
 
 ## 7. Future Work recommendation
 NOTE: to be added.

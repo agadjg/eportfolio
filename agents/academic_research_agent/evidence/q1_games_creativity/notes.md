@@ -108,3 +108,11 @@ Still neutral results, construct mapping stated (openness, creative self-concept
 
 **Observations and Improvements vs v1 run**:
 No regression. Game types (phone, computer, console) still only partly covered ("forms"). 
+
+**Gap selection (step 4b)**
+In 4 saved runs (Q1 smoke test, Q1 parser run, Q2 and Q3 adaptive), all 8 gaps from
+non-relevant papers were in Q1. They mostly said the paper studied a different topic
+(Internet gaming disorder, general Internet use, bullying, social media). Gaps from
+relevant papers named specifically what to change: sample not clearly teenagers; broad
+personality traits rather than creative traits. For this reason, only relevant-paper
+gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
