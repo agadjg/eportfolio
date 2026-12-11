@@ -18,6 +18,7 @@ except ImportError:
 import pytest
 
 from agent import main as entry
+from agent.planner import PLANNER_PROMPT_VERSION
 from agent.shared_state import ResearchState
 
 
@@ -114,6 +115,27 @@ def test_saves_validated_json_state(harness):
     from pathlib import Path
     assert Path(saved['human_review_path']).is_file()
     assert Path(saved['human_review_path']).name.startswith('human_review_')
+
+
+def test_saved_state_carries_planner_prompt_version(harness):
+    assert invoke(harness) == 0
+    text = next(harness["dir"].glob("research_state_*.json")).read_text(encoding="utf-8")
+    assert json.loads(text)["planner_prompt_version"] == PLANNER_PROMPT_VERSION
+    # Loading the saved file back keeps the label.
+    assert ResearchState.model_validate(json.loads(text)).planner_prompt_version == PLANNER_PROMPT_VERSION
+
+
+def test_failed_snapshot_carries_planner_prompt_version(harness, monkeypatch):
+    class FailingController:
+        def __init__(self, **kwargs):
+            pass
+        def run(self, **kwargs):
+            raise RuntimeError("Simulated controller failure")
+    monkeypatch.setattr(entry, "ResearchController", FailingController)
+    with pytest.raises(RuntimeError):
+        invoke(harness)
+    saved = json.loads(next(harness["dir"].glob("failed_research_state_*.json")).read_text())
+    assert saved["state"]["planner_prompt_version"] == PLANNER_PROMPT_VERSION
 
 
 def test_prints_execution_summary(harness, capsys):

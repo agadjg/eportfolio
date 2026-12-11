@@ -194,6 +194,13 @@ _OUTPUT = """OUTPUT (both modes)
 - Every targeted subquestion must be covered by exactly one query.
 - Do not create duplicate query entries when one query serves several subquestions."""
 
+# Saved runs did not record which prompt produced them, so outputs could not be tied to the
+# prompt under test. Labels: "group" = the group's original prompt (never ran with a label);
+# "individual-v1" = my first rewrite (superseded before any labelled run); "individual-v2" =
+# current. Edited by hand: change it whenever the prompt text changes. main.py writes it into
+# every saved research state.
+PLANNER_PROMPT_VERSION = "individual-v2"
+
 _SHARED_SECTIONS = (_INTRO, _SCOPE, _NEUTRAL_WORDING, _VAGUE_CONSTRUCTS, _QUERIES, _REASONING)
 INITIAL_PROMPT = "\n\n".join((*_SHARED_SECTIONS, _INITIAL_MODE, _OUTPUT))
 REQUERY_PROMPT = "\n\n".join((*_SHARED_SECTIONS, _REQUERY_MODE, _OUTPUT))

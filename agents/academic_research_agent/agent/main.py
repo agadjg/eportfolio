@@ -12,6 +12,7 @@ from time import perf_counter
 
 from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
+from agent.planner import PLANNER_PROMPT_VERSION
 from agent.shared_state import ResearchState
 from agent.report_write import write_report
 from agent.baseline_report import save_adaptive_human_review
@@ -69,7 +70,9 @@ def main(argv=None) -> int:
     started = perf_counter()
     project_root = Path(__file__).resolve().parent.parent
     reports_dir = args.reports_dir or project_root / "reports"
-    state = ResearchState(research_question=user_request.strip()).model_dump()
+    # Label the run with the planner prompt version so saved and failed states can be tied to it.
+    state = ResearchState(research_question=user_request.strip(),
+                          planner_prompt_version=PLANNER_PROMPT_VERSION).model_dump()
     stage = "input_parser"
     try:
         if args.structured_input:
