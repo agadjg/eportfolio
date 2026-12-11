@@ -76,4 +76,19 @@ Baseline: evidence insufficient, cost aspect is missing, half the papers drift t
 
 **Observations**: Adaptive gpt-6-luna: "sufficient" conflicts with its own gaps
 
-## New-prompt plan NEW MODEL gpt-6-luna
+## New-prompt plan with gpt-6-luna (run 1 and 2)
+- Date: 11/12/2026
+- Commit: b230c76
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q3_household_waste --output evidence/q3_household_waste/new_prompt_plan_run1.json (run2: same, output new_prompt_plan_run2.json)
+- Result: both accepted, 2 subquestions each (old prompt: 3); subquestions and queries identical across runs
+
+**Results**: 
+- One subquestion covered only one waste stream and where not combined
+- Queries add household practice terms (meal planning, food storage, leftovers, reusable packaging, bulk purchasing) and cost terms. There si no drfit to recycling or policy.
+
+**Observations and Improvements**: 
+- Queries rewording and repeated reasoning was corrected.
+-Cost-neutral assumption is not corrected. Both subquestions state "while keeping grocery costs from increasing", but the reasoning says the queries "allow cost increases, decreases, or no change". 
+- There is also not interaction between the goals.
+
+

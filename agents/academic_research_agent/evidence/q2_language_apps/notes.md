@@ -70,4 +70,15 @@ The synthesis judged the evidence sufficient, concluding the apps are "associate
 **Observations**: Adaptive gpt-6-luna: Sufficient evidence with qualifications, more than only Duolingo, however, subquestion 2 regarding measurement is answered mostly by gap.
 Note: does "sufficiency" accept unaswered questions?
 
-## New-prompt plan NEW MODEL gpt-6-luna
+## New-prompt plan with gpt-6-luna (run 1 and 2)
+- Date: 11/12/2026
+- Commit: b230c76
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q2_language_apps --output evidence/q2_language_apps/new_prompt_plan_run1.json (run2: same, output new_prompt_plan_run2.json)
+- Result: both accepted, 2 subquestions each (old prompt: 3)
+
+**Results**: 
+- Neutral subquestions (associations and how measures and design shape them). 
+- Queries use "mobile-assisted language learning" and outcome skills (proficiency, vocabulary, grammar, listening, speaking), and design terms (pretest/posttest, quasi-experimental). The results are similar across the two runs.
+
+**Observations and Improvements**: 
+Positive bias was corrected ("successful", "contribute most" do not appear again ). "outcomes" are mapped to skils. Duolingo narrowing was over-corrected, as it does not apper in any query in either run, although the prompt specifies to keep the example. Learner groups are not covered.

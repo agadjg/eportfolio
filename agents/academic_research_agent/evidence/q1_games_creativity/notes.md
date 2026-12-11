@@ -83,4 +83,17 @@ Interestingly, the new model did not provide the same plan twice. Only 4 of 8 pu
 **Comparison**: The evidence was still insufficient.
 
 
-## New-prompt plan with gpt-6-luna
+## New-prompt plan with gpt-6-luna (run 1 and 2)
+- Date: 11/12/2026
+- Commit: b230c76
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q1_games_creativity --output evidence/q1_games_creativity/new_prompt_plan_run1.json (run2: same, output new_prompt_plan_run2.json)
+- Result: both accepted, 2 subquestions each
+
+**Results**: 
+- Neutral subquestions (overall association and measurement; variation by type or intensity). 
+- Queries add terms not in the subquestions (openness, divergent thinking, psychometric measures, correlational study, frequency, duration, genre).
+- Reasoning states the mapping and what each subquestion adds instead of repeating them. 
+The two runs differ in wording and queries (run1 adds divergent thinking and dose response, run2 creative disposition).
+
+**Observations and Improvements**: 
+Positive bias was corrected; reworded queries, vague construct was mapped and stated. Game types partly covered via "genre", "mode".
