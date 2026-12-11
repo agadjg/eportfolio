@@ -71,8 +71,7 @@ The synthesis judged the evidence sufficient, concluding the apps are "associate
 Note: does "sufficiency" accept unaswered questions?
 
 ## New-prompt plan with gpt-6-luna (run 1 and 2)
-- Date: 11/12/2026
-- Commit: b230c76
+- Date: 11/12/2026; commit: b230c76
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q2_language_apps --output evidence/q2_language_apps/new_prompt_plan_run1.json (run2: same, output new_prompt_plan_run2.json)
 - Result: both accepted, 2 subquestions each (old prompt: 3)
 
@@ -82,3 +81,18 @@ Note: does "sufficiency" accept unaswered questions?
 
 **Observations and Improvements**: 
 Positive bias was corrected ("successful", "contribute most" do not appear). "outcomes" are mapped to skils. Duolingo narrowing was over-corrected, as it does not apper in any query in either run, although the prompt specifies to keep the example. Learner groups are not covered.
+
+## New-prompt plan with gpt-6-luna: Retest after prompt refinement (v2 run)
+- Date: 11/12/2026; commit b227401
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q2_language_apps --output evidence/q2_language_apps/new_prompt_plan_v2_run1.json (run2: new_prompt_plan_v2_run2.json)
+- Result: both accepted, 2 subquestions each
+
+**Results**: 
+Duolingo is now back in all 4 queries, alongside "language learning apps" and "mobile-assisted language learning". Subquestions say "apps, including Duolingo". Neutral wording is kept and outcomes still mapped to skills.
+
+**Observations and Improvements**: 
+Examples is fixed. Learner groups still not covered.
+
+
+
+

@@ -91,4 +91,13 @@ Baseline: evidence insufficient, cost aspect is missing, half the papers drift t
 -Cost-neutral assumption is not corrected. Both subquestions state "while keeping grocery costs from increasing", but the reasoning says the queries "allow cost increases, decreases, or no change". 
 - There is also not interaction between the goals.
 
+## New-prompt plan with gpt-6-luna: Retest after prompt refinement (v2 run)
+- Date: 11/12/2026; commit b227401
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q3_household_waste --output evidence/q3_household_waste/new_prompt_plan_v2_run1.json (run2: new_prompt_plan_v2_run2.json)
+- Result: both accepted, 2 subquestions each; the runs differ (v1 runs were identical)
 
+**Results**: 
+Cost is now examined ("what effects do they have on grocery costs"; "whether costs rise, remain stable, or fall"). subq2 covers how the strategies interact or trade off.
+
+**Observations and Improvements**: 
+cost-neutral assumption is corrected. Interacting goals are covered by their effect on costs. Food waste and plastics merged into one subquestion.

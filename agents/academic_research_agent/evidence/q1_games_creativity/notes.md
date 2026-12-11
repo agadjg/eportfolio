@@ -83,7 +83,7 @@ Interestingly, the new model did not provide the same plan twice. Only 4 of 8 pu
 **Comparison**: The evidence was still insufficient.
 
 
-## New-prompt plan with gpt-6-luna (run 1 and 2)
+## New-prompt plan with gpt-6-luna (v1: run 1 and 2)
 - Date: 11/12/2026
 - Commit: b230c76
 - Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q1_games_creativity --output evidence/q1_games_creativity/new_prompt_plan_run1.json (run2: same, output new_prompt_plan_run2.json)
@@ -97,3 +97,14 @@ The two runs differ in wording and queries (run1 adds divergent thinking and dos
 
 **Observations and Improvements**: 
 Positive bias was corrected; reworded queries, vague construct was mapped and stated. Game types partly covered via "genre", "mode".
+
+## New-prompt plan with gpt-6-luna: Additional v2 run for regression test 
+- Date: 11/12/2026; commit b227401; gpt-6-luna, effort none (code defaults)
+- Command: python -m evaluation.evaluate_planner --input evidence/planner_cases.json --case q1_games_creativity --output evidence/q1_games_creativity/new_prompt_plan_v2_run1.json
+- Result: accepted, 2 subquestions
+
+**Results**: 
+Still neutral results, construct mapping stated (openness, creative self-concept, divergent thinking "as a search term, not substituted").
+
+**Observations and Improvements vs v1 run**:
+No regression. Game types (phone, computer, console) still only partly covered ("forms"). 
