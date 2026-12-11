@@ -115,6 +115,8 @@ class ResearchController:
                         "subquestion_ids", [item["subquestion_id"]]
                     )) for item in state["search_history"]
                 ]
+                # Computed once: the same gaps go to the planner and into the revision log.
+                gaps = self._target_gaps(state, targets)
                 next_queries = plan_research(
                     PlannerRequest(
                         original_rq=research_question,
@@ -123,6 +125,7 @@ class ResearchController:
                         existing_subquestions=state["plan"]["subquestions"],
                         queries_already_run=history,
                         target_diagnostics=[diagnostics[sid] for sid in targets],
+                        target_gaps=gaps,
                     ),
                     tracker=self.tracker,
                 )
@@ -132,7 +135,7 @@ class ResearchController:
                 # each requery call is logged: gaps, old queries, the planner's list, what was
                 # actually queued, and the reason. Logged even if nothing new was queued.
                 state["revision_log"].append(self._revision_record(
-                    state, targets, planner_queries, queued, next_queries.reasoning,
+                    state, targets, gaps, planner_queries, queued, next_queries.reasoning,
                 ))
                 if not state["pending_search_queries"]:
                     state["execution"]["status"] = "no_new_queries"
@@ -205,9 +208,13 @@ class ResearchController:
         state["draft_report"] = write_report(state, output_path=output_path)
         return state
 
-    def _revision_record(self, state, targets, planner_queries, queued, reason):
-        """Build one revision log entry for a requery call."""
-        gaps, old_queries = {}, {}
+    def _target_gaps(self, state, targets):
+        """Screening gaps per target, from relevant publications only, deduplicated.
+
+        No cap: a target is requeried only while it has fewer than 2 relevant papers, so
+        at most one paper's gaps reach the planner. This holds only while the coverage
+        threshold in run() stays at 2."""
+        gaps = {}
         for sid in targets:
             # Same relevance rule as the coverage count in retrieval_diagnostics.
             relevant = [p for p in state["publications"]
@@ -216,10 +223,15 @@ class ResearchController:
             gaps[sid] = list(dict.fromkeys(
                 gap for p in relevant for gap in p.get("gaps_by_subquestion", {}).get(sid, [])
             ))
-            old_queries[sid] = [
-                item["query"] for item in state["search_history"]
-                if sid in (item.get("subquestion_ids") or [item["subquestion_id"]])
-            ]
+        return gaps
+
+    def _revision_record(self, state, targets, gaps, planner_queries, queued, reason):
+        """Build one revision log entry for a requery call, with the gaps the planner received."""
+        old_queries = {
+            sid: [item["query"] for item in state["search_history"]
+                  if sid in (item.get("subquestion_ids") or [item["subquestion_id"]])]
+            for sid in targets
+        }
         return RevisionRecord(
             iteration=state["execution"]["iteration"],
             target_subquestion_ids=list(targets),

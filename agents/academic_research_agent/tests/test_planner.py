@@ -298,3 +298,38 @@ def test_preparsed_three_queries_for_subq2_are_still_rejected(monkeypatch):
                                    request.existing_subquestions))
     with pytest.raises(ValueError, match="Exactly one query mapping required per target:.*subq2.*3"):
         planner.plan_research(request)
+
+
+def test_requery_gaps_sent_to_api(monkeypatch):
+    import json
+    parse = fake_response(monkeypatch, plan([query('adolescent creativity measure', 'subq1')]))
+    gaps = {'subq1': ['The sample is not restricted to teenagers.']}
+    planner.plan_research(planner.PlannerRequest(original_rq=RQ, mode='requery', targets=['subq1'],
+        existing_subquestions=SQS, target_gaps=gaps))
+    context = json.loads(parse.call_args.kwargs['input'][1]['content'])
+    assert context['target_gaps'] == gaps
+
+
+@pytest.mark.parametrize('mode,targets,gaps', [
+    ('initial', [], {'subq1': ['Gap']}),
+    ('requery', ['subq1'], {'subq2': ['Gap']}),
+])
+def test_invalid_target_gaps_rejected(mode, targets, gaps):
+    with pytest.raises(ValueError):
+        planner.PlannerRequest(original_rq=RQ, mode=mode, targets=targets,
+            existing_subquestions=SQS, target_gaps=gaps)
+
+
+def test_request_without_gaps_still_validates():
+    request = planner.PlannerRequest(original_rq=RQ, mode='requery', targets=['subq1'],
+                                     existing_subquestions=SQS)
+    assert request.target_gaps == {}
+
+
+def test_gap_section_only_in_requery_prompt():
+    requery = ' '.join(planner.REQUERY_PROMPT.split())
+    assert 'target_gaps, if supplied, lists for each target' in requery
+    assert 'If no gaps are given for a target, do not invent any' in requery
+    assert 'do not paste its wording into a query' in requery
+    assert 'which gap it responds to ("no gaps" if none were given)' in requery
+    assert 'target_gaps' not in planner.INITIAL_PROMPT

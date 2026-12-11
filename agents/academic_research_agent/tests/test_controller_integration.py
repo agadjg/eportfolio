@@ -369,3 +369,50 @@ def test_revision_log_survives_save_and_load(harness):
     loaded = ResearchState.model_validate_json(text).model_dump()
     assert loaded['revision_log'] == result['revision_log']
     assert len(loaded['revision_log']) == 1
+
+
+# Gap-driven requery: the planner receives the same gaps the revision log records.
+
+def screening_with_low_paper(low_id):
+    def screen(*, publications, **kwargs):
+        results = screening(publications=publications).results
+        for r, p in zip(results, publications):
+            r.gaps_by_subquestion = {sid: [f'Gap from {p["publication_id"]}', 'Shared gap']
+                                     for sid in p.get('retrieved_for_subquestion_ids', [])}
+            if p['publication_id'] == low_id:
+                r.relevance_score = 2
+        return SimpleNamespace(results=results)
+    return screen
+
+
+def test_requery_request_carries_gaps_from_relevant_papers_only(harness, monkeypatch):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = [paper('subq2_a'), paper('subq2_low')]
+    monkeypatch.setattr(module, 'evaluate_screening_batch', screening_with_low_paper('subq2_low'))
+    run()
+    assert harness.calls['planner'][1].target_gaps == {'subq2': ['Gap from subq2_a', 'Shared gap']}
+
+
+def test_target_without_relevant_paper_gets_empty_gaps(harness):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = []
+    result = run()
+    assert harness.calls['planner'][1].target_gaps == {'subq2': []}
+    assert result['revision_log'][0]['gaps'] == {'subq2': []}
+    assert result['execution']['status'] == 'operational_limit_reached'
+
+
+def test_revision_log_gaps_equal_request_gaps(harness, monkeypatch):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = [paper('subq2_a'), paper('subq2_low')]
+    monkeypatch.setattr(module, 'evaluate_screening_batch', screening_with_low_paper('subq2_low'))
+    result = run()
+    assert result['revision_log'][0]['gaps'] == harness.calls['planner'][1].target_gaps
+    assert result['revision_log'][0]['gaps']['subq2']
+
+
+def test_initial_request_sends_no_gaps(harness):
+    full_cover(harness, 1, 2, 3)
+    run()
+    assert harness.calls['planner'][0].mode == 'initial'
+    assert harness.calls['planner'][0].target_gaps == {}

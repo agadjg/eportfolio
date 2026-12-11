@@ -78,11 +78,18 @@ class PlannerRequest(BaseModel):
     existing_subquestions: list[Subquestion] = Field(default_factory=list)
     queries_already_run: list[SearchQuery] = Field(default_factory=list)
     target_diagnostics: list[SubquestionDiagnostics] = Field(default_factory=list)
+    # Requery saw only counts, so it could not target what the relevant papers lacked; the
+    # controller fills this per target from screening gaps. Empty default keeps old requests valid.
+    target_gaps: dict[str, list[str]] = Field(default_factory=dict)
 
     @model_validator(mode='after')
     def validate_diagnostics(self):
         if self.mode == 'initial' and self.target_diagnostics:
             raise ValueError('Initial planning cannot include target diagnostics.')
+        if self.mode == 'initial' and self.target_gaps:
+            raise ValueError('Initial planning cannot include target gaps.')
+        if not set(self.target_gaps) <= set(self.targets):
+            raise ValueError('Gaps must be keyed by requery target IDs.')
         ids = [item.subquestion_id for item in self.target_diagnostics]
         if ids and (len(ids) != len(set(ids)) or set(ids) != set(self.targets)):
             raise ValueError('Diagnostics must cover every requery target exactly once.')
@@ -181,8 +188,20 @@ _REQUERY_MODE = """REQUERY MODE
   retrieved with low relevance, make the terms more specific; relevant work but not
   enough coverage, try another in-scope evidence angle. A target is covered with two
   relevant publications. If diagnostics are missing, do not make up counts or causes.
-- In reasoning, give for each target the previous strategy, the new strategy, and
-  why the change should help. New words alone are not a useful change."""
+- target_gaps, if supplied, lists for each target what its relevant publications
+  lacked relative to that subquestion, as judged from abstracts. Turn a gap into a
+  change in the query terms inside the target's existing scope, not into a new
+  subquestion or topic.
+- Gaps about the sample or population suggest population terms; gaps about what was
+  measured or reported suggest measurement or outcome terms; gaps saying the
+  exposure or practice was not specified suggest naming it more precisely.
+- A gap saying an abstract does not report something is weak evidence. Use it to add
+  a term, not to drop the terms that found the relevant paper.
+- If no gaps are given for a target, do not invent any; use the diagnostics only.
+- Use a gap to choose search terms; do not paste its wording into a query.
+- In reasoning, give for each target the previous strategy, the new strategy, why
+  the change should help, and which gap it responds to ("no gaps" if none were
+  given). New words alone are not a useful change."""
 
 # The code enforces exactly one query mapping per subquestion or target
 # (_validate_query_mapping), so the OUTPUT section states "exactly one".
@@ -197,9 +216,10 @@ _OUTPUT = """OUTPUT (both modes)
 # Saved runs did not record which prompt produced them, so outputs could not be tied to the
 # prompt under test. Labels: "group" = the group's original prompt (never ran with a label);
 # "individual-v1" = my first rewrite (superseded before any labelled run); "individual-v2" =
-# current. Edited by hand: change it whenever the prompt text changes. main.py writes it into
+# the refined rewrite; "individual-v3" = current: v2 plus the gap section in the requery
+# prompt. Edited by hand: change it whenever the prompt text changes. main.py writes it into
 # every saved research state.
-PLANNER_PROMPT_VERSION = "individual-v2"
+PLANNER_PROMPT_VERSION = "individual-v3"
 
 _SHARED_SECTIONS = (_INTRO, _SCOPE, _NEUTRAL_WORDING, _VAGUE_CONSTRUCTS, _QUERIES, _REASONING)
 INITIAL_PROMPT = "\n\n".join((*_SHARED_SECTIONS, _INITIAL_MODE, _OUTPUT))
