@@ -127,8 +127,9 @@ gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
   the report may be incomplete"). Cause unknown: the refused request was the first
   screening batch (4 papers; the other 2 were never sent), and it is not clear which
   paper or combination triggered it. The refusal did not repeat in attempt 2.
+- API calls / tokens: 11 / 17,393 (above the 15,000 default)
 - Cost estimate: $0.0017–$0.0087
-- Result: operational_limit_reached (before the step 5 split; the iteration limit stopped it, 2 of 2)
+- Result: operational_limit_reached (before the step 5 split; the iteration limit stopped it, 2 of 2); coverage subq1: 1, subq2: 1
 
 **Results**:
 One requery, logged in revision_log. 
