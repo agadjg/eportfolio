@@ -113,7 +113,7 @@ def evaluate_assessment(
         **reasoning_options(),
     )
     if tracker is not None:
-        tracker.record_openai_response(response)
+        tracker.record_openai_response(response, "assessment")
     if response.output_parsed is None:
         raise ValueError("Assessment Judge returned no parsed result")
     return response.output_parsed

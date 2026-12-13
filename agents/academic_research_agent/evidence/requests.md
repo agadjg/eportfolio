@@ -23,7 +23,7 @@ Plan must not assume a positive association; negative and null findings must be 
 
 **Predicted failure modes (hypotheses, linked to findings):**
 - Drift into gaming addiction or general screen time, with no link to creativity
-- The plan assumes the goal is achievable, i.e. a positive game-creativity link
+- The plan assumes the goal is achievable, e.g. a positive game-creativity link
 - "Creative personality traits" is vague, so requery may reword it into different terms without a stated link
 - Age range may be widened beyond teenagers
 

@@ -14,7 +14,8 @@ from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.planner import PLANNER_PROMPT_VERSION
 from agent.shared_state import ResearchState
-from agent.report_write import write_report
+from agent.report_write import format_cost_line, write_report
+from agent.baseline import BaselineConfig
 from agent.baseline_report import save_adaptive_human_review
 
 
@@ -45,6 +46,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--year-from", type=int)
     parser.add_argument("--year-to", type=int)
     parser.add_argument("--reports-dir", type=Path, default=None)
+    # Same rate flags as the baseline, so both cost estimates use the same rates and method.
+    for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):
+        parser.add_argument("--" + name.replace("_", "-"), type=float,
+                            help="Optional rate for the cost estimate; omitted parts show as unknown.")
     return parser
 
 
@@ -57,6 +62,9 @@ def main(argv=None) -> int:
         value is not None for value in (args.min_citations, args.year_from, args.year_to)
     ):
         raise ValueError("Explicit filter flags require --structured-input.")
+    cost_config = BaselineConfig(input_usd_per_million=args.input_usd_per_million,
+                                 output_usd_per_million=args.output_usd_per_million,
+                                 retrieval_usd_per_call=args.retrieval_usd_per_call)
 
     print("Welcome to the Academic Research Agent!")
     user_request = args.question if args.question is not None else input(
@@ -94,6 +102,7 @@ def main(argv=None) -> int:
             max_api_calls=args.max_api_calls,
             max_tokens=args.max_tokens,
             max_results_per_query=args.max_results_per_query,
+            cost_config=cost_config,
         )
         result = controller.run(
             research_question=parsed.research_question,
@@ -115,6 +124,9 @@ def main(argv=None) -> int:
     except Exception as error:
         state.setdefault("execution", {})["runtime_seconds"] = round(perf_counter() - started, 2)
         try:
+            # Limitation: cost is not estimated for failed runs (the partial state may lack the
+            # fields estimate_cost reads, and a failure there would lose this snapshot), and a
+            # failed or refused call is not logged. call_log still shows the calls that returned.
             path = _save_failed_run(state, reports_dir, stage, error)
             print(f"Partial run saved to: {path.resolve()}", file=sys.stderr)
         except Exception as save_error:
@@ -130,6 +142,9 @@ def main(argv=None) -> int:
     print(f"Iterations: {execution.iteration}/{args.max_iterations}")
     print(f"API calls: {execution.api_calls}/{args.max_api_calls}")
     print(f"Tokens used: {execution.tokens_used}/{args.max_tokens}")
+    cost_line = format_cost_line(execution.estimated_cost)
+    if cost_line:
+        print(cost_line.replace("**", ""))
     print(f"Publications: {len(validated.publications)}")
     print(f"Unresolved subquestions: {', '.join(execution.unresolved_subquestion_ids) or 'None'}")
     print(f"State JSON: {state_path.resolve()}")

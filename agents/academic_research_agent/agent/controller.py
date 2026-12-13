@@ -10,6 +10,7 @@ from agent.report_write import write_report
 from agent.assessment_judge import ASSESSMENT_FORMAT_VERSION, evaluate_assessment
 from agent.planner import ResearchPlan
 from agent.shared_state import RevisionRecord
+from agent.baseline import BaselineConfig, estimate_cost
 from datetime import datetime
 from pathlib import Path
 from time import perf_counter
@@ -23,7 +24,10 @@ class ResearchController:
         max_api_calls=20,
         max_tokens=15000,
         max_results_per_query=3,
+        cost_config=None,
     ):
+        # Rates for the cost estimate; None means no rates were supplied (cost parts unknown).
+        self.cost_config = cost_config or BaselineConfig()
         self.max_iterations = max_iterations
         self.max_api_calls = max_api_calls
         self.max_tokens = max_tokens
@@ -211,6 +215,9 @@ class ResearchController:
             raise
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_path = Path(__file__).resolve().parents[1] / "reports" / f"literature_report_{timestamp}.txt"
+        # Pilot: adaptive cost more than the baseline with no record of how; estimated here,
+        # after the last call, with the baseline's own method so the two compare directly.
+        state["execution"]["estimated_cost"] = estimate_cost(state["execution"], self.cost_config)
         state["draft_report"] = write_report(state, output_path=output_path)
         return state
 

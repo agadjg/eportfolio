@@ -18,6 +18,7 @@ except ImportError:
 import pytest
 
 from agent import main as entry
+from agent.baseline import BaselineConfig
 from agent.planner import PLANNER_PROMPT_VERSION
 from agent.shared_state import ResearchState
 
@@ -71,6 +72,7 @@ def test_custom_limits_passed_to_controller(harness):
     assert harness["controller_init"] == [{
         "max_iterations": 3, "max_api_calls": 12,
         "max_tokens": 8000, "max_results_per_query": 2,
+        "cost_config": BaselineConfig(),
     }]
 
 

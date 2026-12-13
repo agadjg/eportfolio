@@ -112,3 +112,13 @@ def test_default_execution_has_keys_read_by_estimate_cost():
     execution = ResearchState().model_dump()["execution"]
     cost = estimate_cost(execution, BaselineConfig())
     assert cost["llm"] == 0.0 and cost["total"] is None
+
+
+def test_old_saved_state_without_call_log_still_loads():
+    old = ResearchState().model_dump()
+    for name in ("call_log", "input_tokens", "output_tokens", "retrieval_calls",
+                 "usage_complete", "estimated_cost"):
+        del old["execution"][name]
+    loaded = ResearchState.model_validate(json.loads(json.dumps(old))).model_dump()
+    assert loaded["execution"]["call_log"] == []
+    assert loaded["execution"]["estimated_cost"] is None

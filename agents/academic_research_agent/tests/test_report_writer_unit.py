@@ -197,3 +197,14 @@ def test_each_stop_status_has_its_own_caveat():
     assert "The iteration limit stopped retrieval" not in budget
     for report in (iteration, budget):
         assert "An operational limit stopped retrieval" not in report
+
+
+def test_cost_line_in_section_3_labelled_as_estimate():
+    state = sample_state()
+    assert "Estimated cost" not in write_report(state)
+    state["execution"]["estimated_cost"] = {"currency": "USD", "kind": "estimate_from_user_supplied_rates",
+                                            "llm": 0.0021, "retrieval": None, "total": None}
+    report = write_report(state)
+    section_3 = report.split("## 3.")[1].split("## 4.")[0]
+    assert ("**Estimated cost (estimate, rates supplied by the user):** "
+            "LLM $0.0021, retrieval unknown, total unknown (USD)") in section_3

@@ -103,6 +103,17 @@ def _render_structured_assessment(lines: list[str], assessment: dict) -> None:
     lines.extend(['', '> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.'])
 
 
+def format_cost_line(cost: Any) -> str | None:
+    """One cost line, labelled as an estimate; None parts print as unknown, never as 0."""
+    if not isinstance(cost, dict):
+        return None
+    def part(value):
+        return "unknown" if value is None else f"${value:.4f}"
+    return (f"**Estimated cost (estimate, rates supplied by the user):** LLM {part(cost.get('llm'))}, "
+            f"retrieval {part(cost.get('retrieval'))}, total {part(cost.get('total'))} "
+            f"({cost.get('currency', 'USD')})")
+
+
 def write_report(state: dict[str, Any], output_path: str | Path | None = None) -> str:
     """Return a Markdown draft and optionally write it to disk."""
     plan = _as_dict(state.get("plan"))
@@ -160,6 +171,9 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
         lines.append("- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.")
     elif status == "failed":
         lines.append("- **Caveat:** Execution failed; the report may be incomplete.")
+    cost_line = format_cost_line(execution.get("estimated_cost"))
+    if cost_line:
+        lines.append(f"- {cost_line}")
 
     lines.extend(["", "## 4. Cross-Publication Evidence Assessment", ""])
     version = assessment.get('assessment_format_version', 1)

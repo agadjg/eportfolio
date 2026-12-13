@@ -162,7 +162,7 @@ def evaluate_screening_batch(
     )
 
     if tracker is not None:
-        tracker.record_openai_response(response)
+        tracker.record_openai_response(response, "screening")
 
     result = response.output_parsed
     if result is None:

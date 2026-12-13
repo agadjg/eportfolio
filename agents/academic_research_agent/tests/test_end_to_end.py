@@ -226,3 +226,46 @@ def test_network_guard_blocks_accidental_connections():
     import socket
     with pytest.raises(AssertionError, match='Network access blocked'):
         socket.create_connection(('example.invalid', 443))
+
+
+RATES = ['--input-usd-per-million', '0.10', '--output-usd-per-million', '0.50',
+         '--retrieval-usd-per-call', '0']
+
+
+def saved_state(service):
+    return ResearchState.model_validate_json(next(service['reports'].glob('research_state_*.json')).read_text())
+
+
+def test_call_log_matches_calls_made_and_saved_totals(service):
+    from agent.baseline import BaselineConfig, estimate_cost
+    service['scenario'] = 'requery'
+    assert invoke(service, '--max-iterations', '2', *RATES) == 0
+    execution = saved_state(service).execution
+    log = execution.call_log
+    stages = [entry.stage for entry in log]
+    llm = [entry for entry in log if entry.stage != 'openalex']
+    openalex_calls = sum(call.startswith('OpenAlex:') for call in service['calls'])
+    assert len(log) == execution.api_calls
+    assert stages.count('openalex') == execution.retrieval_calls == openalex_calls
+    assert len(llm) == len(service['calls']) - openalex_calls - 1  # Input parser is not logged.
+    assert set(stages) == {'planner_initial', 'planner_requery', 'screening', 'assessment', 'openalex'}
+    assert stages[0] == 'planner_initial' and stages[-1] == 'assessment'
+    assert sum(entry.input_tokens for entry in llm) == execution.input_tokens
+    assert sum(entry.output_tokens for entry in llm) == execution.output_tokens
+    assert execution.input_tokens + execution.output_tokens == execution.tokens_used
+    assert all(entry.model for entry in llm) and execution.usage_complete is True
+    config = BaselineConfig(input_usd_per_million=0.10, output_usd_per_million=0.50,
+                            retrieval_usd_per_call=0)
+    assert execution.estimated_cost == estimate_cost(execution.model_dump(), config)
+    assert execution.estimated_cost['llm'] > 0
+
+
+def test_cost_without_rates_is_unknown_not_zero(service):
+    service['scenario'] = 'requery'
+    assert invoke(service, '--max-iterations', '2') == 0
+    state = saved_state(service)
+    cost = state.execution.estimated_cost
+    assert cost['kind'] == 'estimate_from_user_supplied_rates'
+    assert (cost['llm'], cost['retrieval'], cost['total']) == (None, None, None)
+    assert ('**Estimated cost (estimate, rates supplied by the user):** '
+            'LLM unknown, retrieval unknown, total unknown') in state.draft_report

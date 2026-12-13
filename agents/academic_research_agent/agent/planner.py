@@ -346,7 +346,7 @@ def plan_research(request: PlannerRequest, tracker: APIUsageTracker | None = Non
         **reasoning_options(),
     )
     if tracker is not None:
-        tracker.record_openai_response(response)
+        tracker.record_openai_response(response, f"planner_{request.mode}")
     plan = response.output_parsed
     if plan is None:
         raise ValueError("Planner returned no structured research plan.")
