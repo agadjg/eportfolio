@@ -120,12 +120,15 @@ gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
 ## Q1 adaptive run, prompt v3 (gap-driven requery)
 - Date: 11/12/2026; commit 986dcf4
 - Command: PYTHONDONTWRITEBYTECODE=1 python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is digital game engagement associated with creative personality traits among teenagers?" --reports-dir evidence/q1_games_creativity/adaptive_run_v3_attempt2
-- Attempt 1 (adaptive_run_v3/): failed at screening, refused by OpenAI's content filter
-  (400, "flagged as potentially violating our usage policy"). Two papers from that batch
-  were screened without error in attempt 2, so the refusal did not repeat.
-- API calls / tokens: 11 / 17,393 (above the 15,000 default)
+- Attempt 1 (adaptive_run_v3/): failed at screening, refused by OpenAI's policy check
+  (400, "flagged as potentially violating our usage policy"). The state was saved
+  (failed_research_state_20261211_230618_358183.json: status failed, draft_report empty)
+  and the report text was written separately next to it (.txt, caveat "Execution failed;
+  the report may be incomplete"). Cause unknown: the refused request was the first
+  screening batch (4 papers; the other 2 were never sent), and it is not clear which
+  paper or combination triggered it. The refusal did not repeat in attempt 2.
 - Cost estimate: $0.0017–$0.0087
-- Result: operational_limit_reached after 2 iterations; coverage subq1: 1, subq2: 1
+- Result: operational_limit_reached (before the step 5 split; the iteration limit stopped it, 2 of 2)
 
 **Results**:
 One requery, logged in revision_log. 
@@ -134,8 +137,7 @@ It focused on a measurement aspect (validated scales, psychometric survey).
 - subq2 got two gaps from the Internet gaming disorder (IGD) review. The reasoning named the gap and added variation terms (dose response, genre, play style). 
 
 **Observations**:
-Gaps were passed, logged and names in the reasoning, with no gap wording was copied into a query.
+Gaps were passed, logged and named in the reasoning, and no gap wording was copied into a query.
 However, coverage was still not reached.
 Internet gaming disorder paper (IGD) provided a "different topic" gap (IGD, not creativity). The useful gaps (not teenagers; broad personality rather than creative traits) came from the HEXACO paper, which was only retrieved in iteration 2, so no requery used them. 
-Overall, the gaps are tracable but one iteration does not provide sufficient evidence.
-
+Overall, the gap use is traceable, but one requery in one run is not enough to show that gaps improve coverage.
