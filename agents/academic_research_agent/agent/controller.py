@@ -105,8 +105,13 @@ class ResearchController:
                 if not targets:
                     state["execution"]["status"] = "coverage_met"
                     break
+                # Pilot: operational_limit_reached did not say whether the iteration limit or the
+                # API/token budget stopped a run, so each stop reason now has its own status.
+                # Detection order decides when both apply: the budget is checked before each call,
+                # so a budget crossed by the final iteration's last call is reported here as the
+                # iteration limit, and shows afterwards as assessment_status "skipped_budget".
                 if state["execution"]["iteration"] >= self.max_iterations:
-                    state["execution"]["status"] = "operational_limit_reached"
+                    state["execution"]["status"] = "iteration_limit_reached"
                     break
 
                 # The Planner does not alter subquestions or the original plan.
@@ -141,9 +146,10 @@ class ResearchController:
                     state["execution"]["status"] = "no_new_queries"
                     break
             if state["execution"]["status"] == "running":
-                state["execution"]["status"] = "operational_limit_reached"
+                # Reached only when a resumed state already starts at or above max_iterations.
+                state["execution"]["status"] = "iteration_limit_reached"
         except BudgetExceededError:
-            state["execution"]["status"] = "operational_limit_reached"
+            state["execution"]["status"] = "budget_exhausted"
         except Exception:
             state["execution"]["status"] = "failed"
             raise

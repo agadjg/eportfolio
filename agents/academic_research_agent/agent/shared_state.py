@@ -85,6 +85,7 @@ class ExecutionState(BaseModel):
         "running",
         "evidence_sufficient",
         "coverage_met",
+        # Kept so older saved states still load; new runs emit one of the two values below.
         "operational_limit_reached",
         # Pilot: both runs ended with insufficient evidence, and operational_limit_reached did not
         # say whether the iteration limit or the API/token budget stopped the run.

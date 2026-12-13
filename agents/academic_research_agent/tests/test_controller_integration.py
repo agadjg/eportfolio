@@ -206,7 +206,7 @@ def test_iteration_cap_is_not_misreported_as_sufficiency(harness):
     harness.results.update({'initial 1': [paper('subq1_a')],
                             'initial 2': [], 'initial 3': []})
     result = run(max_iterations=1)
-    assert result['execution']['status'] == 'operational_limit_reached'
+    assert result['execution']['status'] == 'iteration_limit_reached'
     assert result['execution']['unresolved_subquestion_ids'] == ['subq1', 'subq2', 'subq3']
     assert len(harness.calls['planner']) == 1
     assert len(harness.calls['assessment']) == 1
@@ -229,7 +229,7 @@ def test_deduplication_across_queries_and_iterations(harness):
 
 def test_api_budget_stops_and_preserves_coverage(harness):
     result = run(max_api_calls=1)
-    assert result['execution']['status'] == 'operational_limit_reached'
+    assert result['execution']['status'] == 'budget_exhausted'
     assert result['assessment_results']['coverage_counts'] == {'subq1': 0, 'subq2': 0, 'subq3': 0}
     assert len(harness.calls['retrieval']) == 1
     assert len(harness.calls['assessment']) == 1  # mocked assessment does not check tracker
@@ -312,7 +312,7 @@ def test_no_revision_entry_when_coverage_met(harness):
 
 def test_no_revision_entry_when_iteration_limit_stops_loop(harness):
     result = run(max_iterations=1)
-    assert result['execution']['status'] == 'operational_limit_reached'
+    assert result['execution']['status'] == 'iteration_limit_reached'
     assert result['revision_log'] == []
 
 
@@ -399,7 +399,7 @@ def test_target_without_relevant_paper_gets_empty_gaps(harness):
     result = run()
     assert harness.calls['planner'][1].target_gaps == {'subq2': []}
     assert result['revision_log'][0]['gaps'] == {'subq2': []}
-    assert result['execution']['status'] == 'operational_limit_reached'
+    assert result['execution']['status'] == 'iteration_limit_reached'
 
 
 def test_revision_log_gaps_equal_request_gaps(harness, monkeypatch):
@@ -416,3 +416,34 @@ def test_initial_request_sends_no_gaps(harness):
     run()
     assert harness.calls['planner'][0].mode == 'initial'
     assert harness.calls['planner'][0].target_gaps == {}
+
+
+# Stop status: the iteration limit and the budget are reported separately.
+
+def test_budget_crossed_in_final_iteration_reports_iteration_limit(harness, monkeypatch):
+    # Detection order: the budget is checked before each call, so a budget crossed by the last
+    # screening call of the final iteration is reported as the iteration limit; the budget then
+    # stops the post-loop assessment.
+    harness.results['initial 1'] = [paper('subq1_a')]
+
+    def costly_screening(*, publications, tracker=None, **kwargs):
+        tracker.execution['tokens_used'] += 1000
+        return screening(publications=publications)
+
+    def budgeted_assessment(**kwargs):
+        kwargs['tracker'].check_budget()
+    monkeypatch.setattr(module, 'evaluate_screening_batch', costly_screening)
+    monkeypatch.setattr(module, 'evaluate_assessment', budgeted_assessment)
+    result = run(max_iterations=1, max_tokens=500)
+    assert result['execution']['tokens_used'] > 500
+    assert result['execution']['status'] == 'iteration_limit_reached'
+    assert result['assessment_results']['assessment_status'] == 'skipped_budget'
+
+
+def test_resumed_state_at_iteration_limit_reports_iteration_limit(harness):
+    state = ResearchState(research_question=RQ).model_dump()
+    state['plan'] = INITIAL.model_dump()
+    state['execution']['iteration'] = 1
+    result = module.ResearchController(max_iterations=1).run(RQ, state)
+    assert result['execution']['status'] == 'iteration_limit_reached'
+    assert harness.calls['planner'] == [] and harness.calls['retrieval'] == []

@@ -147,8 +147,13 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
         lines.append(f"- **{sqid}:** {count} publication(s) — {'Meets minimum' if count >= MIN_MAPPED_PUBLICATIONS else 'Below minimum'}")
     if unresolved:
         lines.append(f"- **Unresolved subquestions:** {', '.join(unresolved)}")
-    if status == "operational_limit_reached":
+    if status == "operational_limit_reached":  # Older saved states only.
         lines.append("- **Caveat:** An operational limit stopped retrieval; evidence gaps may remain.")
+    elif status == "iteration_limit_reached":
+        lines.append("- **Caveat:** The iteration limit stopped retrieval; evidence gaps may remain.")
+    elif status == "budget_exhausted":
+        lines.append("- **Caveat:** The API call or token budget was exhausted and stopped retrieval; "
+                     "the post-loop assessment may have been skipped and evidence gaps may remain.")
     elif status == "no_new_queries":
         lines.append("- **Caveat:** Retrieval stopped without additional distinct queries; evidence gaps may remain.")
     elif status == "coverage_met":

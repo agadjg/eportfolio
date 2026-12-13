@@ -149,12 +149,12 @@ def invoke(service, *options):
 @pytest.mark.parametrize('scenario,options,status,history', [
     ('coverage', [], 'coverage_met', 3),
     ('requery', ['--max-iterations', '2'], 'coverage_met', 4),
-    ('undercovered', ['--max-iterations', '1'], 'operational_limit_reached', 3),
-    ('coverage', ['--max-api-calls', '1'], 'operational_limit_reached', 0),
-    ('coverage', ['--max-api-calls', '2'], 'operational_limit_reached', 1),
-    ('coverage', ['--max-api-calls', '4'], 'operational_limit_reached', 3),
-    ('coverage', ['--max-tokens', '1'], 'operational_limit_reached', 0),
-    ('no_results', ['--max-iterations', '2'], 'operational_limit_reached', 6),
+    ('undercovered', ['--max-iterations', '1'], 'iteration_limit_reached', 3),
+    ('coverage', ['--max-api-calls', '1'], 'budget_exhausted', 0),
+    ('coverage', ['--max-api-calls', '2'], 'budget_exhausted', 1),
+    ('coverage', ['--max-api-calls', '4'], 'budget_exhausted', 3),
+    ('coverage', ['--max-tokens', '1'], 'budget_exhausted', 0),
+    ('no_results', ['--max-iterations', '2'], 'iteration_limit_reached', 6),
 ])
 def test_pipeline_round_trip(service, scenario, options, status, history):
     service['scenario'] = scenario
@@ -186,6 +186,8 @@ def test_pipeline_round_trip(service, scenario, options, status, history):
         assert all(p.gaps_by_subquestion for p in state.publications)
     if options in (['--max-api-calls', '1'], ['--max-api-calls', '2'], ['--max-api-calls', '4'], ['--max-tokens', '1']):
         assert 'BaselineSynthesis' not in service['calls']
+    if status == 'budget_exhausted':
+        assert 'budget was exhausted' in state.draft_report
     if options == ['--max-api-calls', '2']:
         assert len(state.publications) == 2
         assert all(p.relevance_score is None for p in state.publications)

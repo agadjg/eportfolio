@@ -183,3 +183,17 @@ def test_unknown_assessment_version_is_explicit():
     state = structured_state()
     state['assessment_results']['assessment_format_version'] = 999
     assert 'Assessment format is unsupported' in write_report(state)
+
+
+def test_each_stop_status_has_its_own_caveat():
+    state = sample_state()
+    state["execution"]["status"] = "iteration_limit_reached"
+    iteration = write_report(state)
+    state["execution"]["status"] = "budget_exhausted"
+    budget = write_report(state)
+    assert "The iteration limit stopped retrieval" in iteration
+    assert "budget was exhausted" in budget and "post-loop assessment may have been skipped" in budget
+    assert "budget was exhausted" not in iteration
+    assert "The iteration limit stopped retrieval" not in budget
+    for report in (iteration, budget):
+        assert "An operational limit stopped retrieval" not in report
