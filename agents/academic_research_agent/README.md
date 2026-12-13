@@ -1,9 +1,8 @@
 # Academic Research Agent - Individual Project - Intelligent Agent Module October 2026
-- Agnieszka's individual version built on Group B proposal
-- The group version is preserved at the Git tag group-baseline
----
-* * *
-___
+- Agnieszka's individual version built on Group B proposal (`individual-agent-agnieszka`)
+- The group version is preserved at the Git tag group-baseline (`group-baseline`)
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 
 ## 1. Project Purpose and Overview
 The academic research agent supports early-stage literature discovery. It takes a research question and generates a structured report based on the publication abstracts it finds. This report is intended to guide, not replace, critical reading and independent evaluation. Researchers should validate the agent’s assumptions and check its sources for potential retrieval bias (Weidinger *et al*., 2021). Users remain responsible for their conclusions and should observe applicable licensing restrictions and source-reuse requirements (ACM, 2018; Amershi *et al*., 2019). 
@@ -35,7 +34,7 @@ A run works through the following stages:
 ### 3.1. Individual Changes (WIP)
 
 - My own planner prompts: separate prompts for initial planning and requery, with a version label saved in the run state. *(done)*
-- Gap-driven requery: pass the screening gaps for each under-covered subquestion to the requery step, and keep a revision log (gap, previous queries, new query, reason).*(done)*
+- Gap-driven requery: pass the screening gaps for each under-covered subquestion to the requery step, and keep a revision log (gap, previous queries, new query, reason). *(done)*
 - Split stop status: replace the single `operational_limit_reached` outcome with separate iteration-limit and budget outcomes. *(done)*
 - Per-call log and cost: record each API call's stage and token use, and estimate cost with the same method as the baseline. *(done)*
 - Crossref DOI count: an optional check of how many cited DOIs have a Crossref record. This is a reference check, not a judgement of source quality. *(planned)*
@@ -44,10 +43,10 @@ A run works through the following stages:
 
 ### 4.1. Requirements
 
-- **Python** 3.11 or 3.12. Tested with Python 3.12.10.
+- **Python** 3.11 or 3.12. Tested with Python 3.12.10 (Python Software Foundation, n.d.a).
 - **Python packages:** listed in `requirements.txt`.
-- **pytest:** for the offline tests (tested with 9.2.0). It is installed separately, as shown below.
-- **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both are placed in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and never committed.
+- **pytest:** for the offline tests (pytest-dev, n.d.), tested with 9.2.0. It is installed separately, as shown below.
+- **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both are placed in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and never committed
 
 ### 4.2. Installation Steps
 
@@ -76,7 +75,7 @@ Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_tes
 
 ### 4.4. Adaptive Agent
 
-Each run makes paid OpenAI API calls and queries OpenAlex for free. The default model, gpt-6-luna, costs $0.10 per 1M input tokens and $0.50 per 1M output tokens. The earlier gpt-4o-mini runs cost $0.15 and $0.60 respectively (OpenAI, n.d.b).
+Each run makes paid OpenAI API calls and queries OpenAlex for free. The default model, gpt-6-luna, costs $0.10 per 1M input tokens and $0.50 per 1M output tokens. The earlier gpt-4o-mini runs cost $0.15 and $0.60 respectively (OpenAI, n.d.d).
 
 The model and reasoning effort can be changed in `.env` with `OPENAI_MODEL` and `OPENAI_REASONING_EFFORT` (see `.env.example`); leave both empty to use gpt-6-luna with effort "none".
 
@@ -169,26 +168,73 @@ The architecture and setup are based on the proposed design report (*Academic Re
 - **Content filter**: The first v3 Q1 run was refused at screening by OpenAI's content filter (`evidence/q1_games_creativity/adaptive_run_v3/`). The refusal did not repeat, but the agent has no fallback: one refused screening batch fails the whole run.
 
 ## 7. Future Work recommendation
-NOTE: to be added.
+*NOTE: to be added.*
 
 ## 8. Libraries and Tools 
-NOTE: to be expanded with references, tools
 
-- **OpenAI** `gpt-6-luna` (default, reasoning effort "none") through the OpenAI Python SDK for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/`.
+**External services**
+- **OpenAI API**: `gpt-6-luna` by default (OpenAI, n.d.b), reasoning effort "none", for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/` (see Limitations).
+- **OpenAlex API**: the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022). 
 
-- **OpenAlex**, the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022)
-- **Python libraries** from `requirements.txt`: `openai`, `pydantic`, `python-dotenv`, `requests`, `openpyxl`
-- **Claude Code** (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting intial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
+**Python** 3.12.10 (3.11 also supported), with the packages in `requirements.txt` (Python Software Foundation, n.d.a):
+- `openai`: OpenAI Python SDK for all model calls (OpenAI, n.d.c).
+- `pydantic`: schemas and validation for the research state, plans and model responses (Pydantic, n.d.).
+- `requests`: HTTP calls to OpenAlex (Requests, n.d.). 
+- `python-dotenv`: loads the API keys from `.env` (Kumar, n.d.).
+- `openpyxl`: reads and writes the evaluation workbooks (`evaluation/`) (Gazoni and Clark, 2024).
+- `scikit-learn`: precision, recall and F1 for evaluation (Pedregosa *et al*., 2011).
 
-NOTE: `scikit-learn`- confirm whether it is still needed. Tests use `pytest`.
+**Testing** (offline; no API keys or network needed)
+- `pytest`, installed separately, runs the unit, integration (`tests/test_controller_integration.py`) and end-to-end (`tests/test_end_to_end.py`) tests (pytest-dev, n.d.).
+- Mock objects (`unittest.mock`, pytest `monkeypatch`) replace the model and OpenAlex calls (Python Software Foundation, n.d.b).
+- An `httpx` mock transport (installed with `openai`) returns fake API responses, so the real SDK parsing is tested (Encode, n.d.).
+- `tests/conftest.py` blocks all network access, so no test can make a real call.
+
+**Data and output formats**: 
+- JSON (saved run state, evidence), CSV (human review export), XLSX (evaluation and scoring workbooks), Markdown text (reports).
+
+**Development tools**
+- **git**: version control (Git, n.d.).
+- **Visual Studio Code** with the project's virtual environment (Microsoft, n.d.).
+- **Claude Code** (Anthropic, n.d.) (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting initial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
 
 ## 9. References 
-NOTE: to be expanded with references
+*NOTE: to be expanded with references*
+
+Anthropic (n.d.) 'Claude Code overview'. Available at: https://docs.anthropic.com/en/docs/claude-code/overview (Accessed: 13 December 2026).
+
+Encode (n.d.) 'HTTPX'. Available at: https://www.python-httpx.org/ (Accessed: 13 December 2026).
+
+Git (n.d.) 'Git'. Available at: https://git-scm.com/ (Accessed: 13 December 2026).
+
+Gazoni, E. and Clark, C. (2024) 'openpyxl: A Python library to read/write Excel 2010 xlsx/xlsm files' (version 3.1.5). Available at: https://openpyxl.readthedocs.io/ (Accessed: 13 December 2026).
+
+Kumar, S. (n.d.) 'python-dotenv' (version 1.2.4). Available at: https://github.com/theskumar/python-dotenv (Accessed: 13 December 2026).
+
+Microsoft (n.d.) 'Visual Studio Code'. Available at: https://code.visualstudio.com/ (Accessed: 13 December 2026).
 
 OpenAI (n.d.a) 'Deprecations'. Available at: https://developers.openai.com/api/docs/deprecations (Accessed: 9 December 2026).
 
-OpenAI (n.d.b) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
+OpenAI (n.d.b) 'GPT-6 Luna'. Available at: https://developers.openai.com/api/docs/models/gpt-6-luna (Accessed: 9 December 2026).
+
+OpenAI (n.d.c) 'OpenAI Python API library' (version 3.66.0). Available at: https://github.com/openai/openai-python (Accessed: 13 December 2026).
+
+OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
+
+Pedregosa, F. *et al.* (2011) 'Scikit-learn: Machine Learning in Python', Journal of Machine Learning Research, 12, pp. 2825–2830.
 
 Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly
 works, authors, venues, institutions, and concepts’, arXiv [Preprint],
-arXiv:2205.01833. Available at: https://doi.org/10.48550/arXiv.2205.01833 
+arXiv:2205.01833. Available at: https://doi.org/10.48550/arXiv.2205.01833
+
+Pydantic (n.d.) 'Pydantic documentation' (version 2.14.4). Available at: https://docs.pydantic.dev/ (Accessed: 13 December 2026).
+
+pytest-dev (n.d.) 'pytest documentation' (version 9.2.0). Available at: https://docs.pytest.org/ (Accessed: 13 December 2026).
+
+Python Software Foundation (n.d.a) 'Python 3.12 documentation'. Available at: https://docs.python.org/3.12/ (Accessed: 13 December 2026).
+
+Python Software Foundation (n.d.b) 'unittest.mock — mock object library'. Available at: https://docs.python.org/3/library/unittest.mock.html (Accessed: 13 December 2026).
+
+Requests (n.d.) 'Requests: HTTP for Humans' (version 2.34.2). Available at: https://requests.readthedocs.io/ (Accessed: 13 December 2026).
+
+
