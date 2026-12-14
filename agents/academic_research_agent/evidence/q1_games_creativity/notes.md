@@ -150,5 +150,7 @@ Overall, the gap use is traceable, but one requery in one run is not enough to s
 - Result: 8 of 8 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; without a DOI 0
 
 **Observations**:
-A reference check only: it shows the cited DOIs resolve to Crossref records, not that the sources are relevant or of good quality.
+A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
+
+
 

@@ -110,8 +110,8 @@ Cost is now examined ("what effects do they have on grocery costs"; "whether cos
 - Date: 14/12/2026; commit 967558d (run results committed in 3c1eec0)
 - Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q3_household_waste/baseline_run_gpt6luna/state.json --output evidence/q3_household_waste/baseline_doi_check.json
 - Source: the 8 selected publications of baseline_run_gpt6luna; baseline_run (gpt-4o-mini) selected the same DOIs, so the result applies to both. Public pool, no contact email; no OpenAI or OpenAlex calls
-- Result: 4 of 4 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; without a DOI 4
+- Result: 4 of 4 checked DOIs have a Crossref record; 4 of the 8 selected publications have no DOI and could not be checked; no Crossref record 0; lookup errors 0
 
 **Observations**:
-Half of the selected publications (4 of 8) have no DOI in their OpenAlex record, so they could not be checked. A reference check only: it says nothing about relevance or quality.
+Half of the selected publications (4 of 8) have no DOI in their OpenAlex record, so they could not be checked. A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
 

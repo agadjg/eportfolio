@@ -100,5 +100,6 @@ Examples is fixed. Learner groups still not covered.
 - Result: 7 of 8 checked DOIs have a Crossref record; no Crossref record 1; lookup errors 0; without a DOI 0
 
 **Observations**:
-The DOI with no Crossref record is 10.5281/zenodo.24006594, a Zenodo DOI registered with DataCite, so a 404 from Crossref is expected and does not mean the DOI is wrong. A reference check only: it says nothing about relevance or quality.
+The DOI with no Crossref record is 10.5281/zenodo.24006594, a Zenodo DOI registered with DataCite, so a 404 from Crossref is expected and does not mean the DOI is wrong. A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
+
 
