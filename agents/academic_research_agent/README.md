@@ -37,7 +37,7 @@ A run works through the following stages:
 - Gap-driven requery: pass the screening gaps for each under-covered subquestion to the requery step, and keep a revision log (gap, previous queries, new query, reason). *(done)*
 - Split stop status: replace the single `operational_limit_reached` outcome with separate iteration-limit and budget outcomes. *(done)*
 - Per-call log and cost: record each API call's stage and token use, and estimate cost with the same method as the baseline. *(done)*
-- Crossref DOI count: an optional check of how many cited DOIs have a Crossref record. This is a reference check, not a judgement of source quality. *(planned)*
+- Crossref DOI count: an optional check of how many cited DOIs have a Crossref record. This is a reference check, not a judgement of source quality. *(done)*
 
 ## 4. Installation and Run
 
@@ -147,16 +147,16 @@ The architecture and setup are based on the proposed design report (*Academic Re
 | Screening | Group | Unchanged | `group-baseline` tag |
 | Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
 | Controller | Group, adapted | Loop, count check and stop logic unchanged. It now selects the gaps for each requery target (relevant papers only), sends them to the planner, and writes one revision log entry per requery call | Commits `333c3ca`, `3638187` |
-| Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change. Step 4a added `planner_queries` to `RevisionRecord` | Commits `71ca455`, `333c3ca`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt`, `evidence/step4a_test_output.txt` |
+| Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change. Step 4a added `planner_queries` to `RevisionRecord`; step 7 added `without_doi` and per-DOI `results` to `DoiCheck`. Older saved states still load | Commits `71ca455`, `333c3ca`, `967558d`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt`, `evidence/step4a_test_output.txt`, `evidence/step7_test_output.txt` |
 | Model setting | Group, adapted | The model name was previously hard-coded in 5 places and is now read by one helper that reads the optional OPENAI_MODEL setting. gpt-6-luna initially rejected temperature 0 on its own, therefore an optional OPENAI_REASONING_EFFORT setting was introduced. This allowed for successful completions of every LLM stage in smoke tests. The default model is now gpt-6-luna with reasoning effort set to "none", and "off" sends no reasoning parameter, for gpt-4o-mini. Temperature stays 0 | Commits `499360f`, `525e396`, `b4e2d47`; `evidence/model_setting_test_output.txt`, `evidence/reasoning_setting_test_output.txt`, `evidence/default_switch_test_output.txt`; `evidence/smoke_test_gpt6luna/` |
 | Requery logging | Individual | Each requery call appends one entry to `revision_log`: targets, gaps, old queries, the planner's raw queries (`planner_queries`, new field) and the queries actually queued, and the planner's reason, which was previously discarded. No entry when coverage is met or the iteration limit stops the loop | Commit `333c3ca`; `tests/test_controller_integration.py`, `tests/test_shared_state_fields.py`; `evidence/step4a_test_output.txt` |
 | Gap-driven requery | Individual (added to the group's requery) | The requery planner now receives `target_gaps`: screening gaps from relevant papers only, the same gaps the revision log records. A new gap section in REQUERY MODE asks the planner to turn gaps into query-term changes and to name in its reasoning the gap each change responds to. Prompt version `individual-v3`. One Q1 run: gaps were passed, used and named in the reasoning, but coverage was not met. Only full adaptive runs can show the effect; planner-only evaluation does not pass gaps | Commit `3638187`; `evidence/step4b_test_output.txt`; `evidence/q1_games_creativity/adaptive_run_v3_attempt2/`, `adaptive_run_v3/` (failed attempt); `evidence/q1_games_creativity/notes.md` |
 | Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | Group, adapted | `operational_limit_reached` did not say which limit stopped a run, so new runs report `iteration_limit_reached` or `budget_exhausted`; the old value is kept so older saved states still load. When both apply, detection order decides: a budget crossed by the final iteration's last call is reported as the iteration limit, and the skipped assessment is shown as `skipped_budget`. The report writer has a caveat for each new status | Commit `261b2a0`; `tests/test_controller_integration.py`, `tests/test_end_to_end.py`, `tests/test_report_writer_unit.py`; `evidence/step5_test_output.txt` |
 | Call log and cost | Individual (cost method reused from the group baseline) | Each API call is logged in `call_log` with stage, model, and input and output tokens (OpenAlex calls counted separately), through one central recorder. Cost is estimated with the baseline's `estimate_cost` before the report is written, from rates given with `--input-usd-per-million`, `--output-usd-per-million` and `--retrieval-usd-per-call`; it is labelled as an estimate from user-supplied rates, and unknown parts show as "unknown", never 0. Not logged: the input parser call and failed or refused calls; failed runs get no estimate | Commit `dcc7118`; `tests/test_api_usage.py`, `tests/test_end_to_end.py`; `evidence/step6_test_output.txt` |
-| Crossref DOI count | | | |
+| Crossref DOI count | Individual | Opt-in (`--check-dois`, off by default): counts how many DOIs of cited publications (the report's Supporting Publications) have a Crossref record, and saves the counts and per-DOI results in `doi_check`. A reference check only: "no Crossref record" does not mean a wrong DOI (DataCite DOIs return 404) and says nothing about quality, relevance or sufficiency. One lookup at a time with a 0.25 s pause, no retries, outside the API and token budget; an optional contact email is read only from `CROSSREF_MAILTO`. `evaluation/check_baseline_dois.py` applies the same rule to a baseline's `selected_publications` without changing baseline code. Not yet run live | Commit `967558d`; `tests/test_crossref_check.py`, `tests/test_controller_integration.py`; `evidence/step7_test_output.txt` |
 | Version label | Individual | Saves PLANNER_PROMPT_VERSION, currently `individual-v3`, in the adaptive agent's saved state (including failed snapshots and comparison runs), tying the output to the planner prompt that produced it. Earlier values: `group` (the group's prompt, never run with a label), `individual-v1` (`936883d`), `individual-v2` (`b227401`); the requery gap section was added in v3 (`3638187`). Baseline and planner-only runs carry no label. Runs before step 3 are unlabelled and identified by the commit recorded in their notes (group prompt up to `1d025d3`) | Commits `73d1ed0`, `3638187`; `tests/test_main.py`; `evidence/step3_test_output.txt` |
-| Report writer | | | |
+| Report writer | Group, adapted | Structure unchanged. Added lines: a caveat for each new stop status (section 3); the cost estimate, labelled as an estimate from user-supplied rates with unknown parts shown as "unknown" (section 3); and, when `--check-dois` is used, the line "DOIs with Crossref metadata; a reference check only" with checked, found, no-Crossref-record, error and without-DOI counts (section 5). No LLM calls | Commits `261b2a0`, `dcc7118`, `967558d`; `tests/test_report_writer_unit.py`; `evidence/step5_test_output.txt`, `evidence/step6_test_output.txt`, `evidence/step7_test_output.txt` |
 | Tests | | | |
 | Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
 | Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`, `8546091`; `evidence/remediation_log.md` |
@@ -173,14 +173,15 @@ The architecture and setup are based on the proposed design report (*Academic Re
 ## 8. Libraries and Tools 
 
 **External services**
+- **Crossref REST API**: checks whether cited DOIs have a Crossref record (Crossref, n.d.; Hendricks *et al.*, 2020). This is a reference check, not a judgement of source quality.
 - **OpenAI API**: `gpt-6-luna` by default (OpenAI, n.d.b), reasoning effort "none", for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/` (see Limitations).
 - **OpenAlex API**: the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022). 
 
 **Python** 3.12.10 (3.11 also supported), with the packages in `requirements.txt` (Python Software Foundation, n.d.a):
 - `openai`: OpenAI Python SDK for all model calls (OpenAI, n.d.c).
 - `pydantic`: schemas and validation for the research state, plans and model responses (Pydantic, n.d.).
-- `requests`: HTTP calls to OpenAlex (Requests, n.d.). 
-- `python-dotenv`: loads the API keys from `.env` (Kumar, n.d.).
+- `requests`: HTTP calls to OpenAlex and Crossref (Requests, n.d.). 
+- `python-dotenv`: loads the API keys and optional settings from `.env` (Kumar, n.d.).
 - `openpyxl`: reads and writes the evaluation workbooks (`evaluation/`) (Gazoni and Clark, 2024).
 - `scikit-learn`: precision, recall and F1 for evaluation (Pedregosa *et al*., 2011).
 
@@ -203,11 +204,15 @@ The architecture and setup are based on the proposed design report (*Academic Re
 
 Anthropic (n.d.) 'Claude Code overview'. Available at: https://docs.anthropic.com/en/docs/claude-code/overview (Accessed: 13 December 2026).
 
+Crossref (n.d.) 'REST API'. Available at: https://www.crossref.org/documentation/retrieve-metadata/rest-api/ (Accessed: 14 December 2026).
+
 Encode (n.d.) 'HTTPX'. Available at: https://www.python-httpx.org/ (Accessed: 13 December 2026).
+
+Gazoni, E. and Clark, C. (2024) 'openpyxl: A Python library to read/write Excel 2010 xlsx/xlsm files' (version 3.1.5). Available at: https://openpyxl.readthedocs.io/ (Accessed: 13 December 2026).
 
 Git (n.d.) 'Git'. Available at: https://git-scm.com/ (Accessed: 13 December 2026).
 
-Gazoni, E. and Clark, C. (2024) 'openpyxl: A Python library to read/write Excel 2010 xlsx/xlsm files' (version 3.1.5). Available at: https://openpyxl.readthedocs.io/ (Accessed: 13 December 2026).
+Hendricks, G., Tkaczyk, D., Lin, J. and Feeney, P. (2020) 'Crossref: The sustainable source of community-owned scholarly metadata', *Quantitative Science Studies*, 1(1), pp. 414–427. Available at: https://doi.org/10.1162/qss_a_00022 (Accessed: 14 December 2026).
 
 Kumar, S. (n.d.) 'python-dotenv' (version 1.2.4). Available at: https://github.com/theskumar/python-dotenv (Accessed: 13 December 2026).
 
@@ -221,7 +226,7 @@ OpenAI (n.d.c) 'OpenAI Python API library' (version 3.66.0). Available at: https
 
 OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
 
-Pedregosa, F. *et al.* (2011) 'Scikit-learn: Machine Learning in Python', Journal of Machine Learning Research, 12, pp. 2825–2830. 
+Pedregosa, F. *et al*. (2011) 'Scikit-learn: Machine Learning in Python', Journal of Machine Learning Research, 12, pp. 2825–2830. 
 Available at: https://www.jmlr.org/papers/volume12/pedregosa11a/pedregosa11a.pdf (Accessed: 13 December 2026).
 
 Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly
