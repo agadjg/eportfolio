@@ -1,0 +1,77 @@
+# Preliminary Literature Exploration Report
+
+> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.
+
+## 1. Research Question
+
+How is digital game engagement associated with creative personality traits among teenagers?
+
+## 2. Research Plan
+
+- **subq1:** What associations have been reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?
+- **subq2:** How do the associations between digital game engagement and creative personality traits among teenagers vary across forms or levels of engagement and across dimensions of creative personality?
+
+## 3. Evidence Coverage and Execution
+
+- **Execution status:** `iteration_limit_reached`
+- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.
+- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.
+- **subq1:** 3 publication(s) — Meets minimum
+- **subq2:** 1 publication(s) — Below minimum
+- **Unresolved subquestions:** subq2
+- **Caveat:** The iteration limit stopped retrieval; evidence gaps may remain.
+- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0032, retrieval $0.0000, total $0.0032 (USD)
+
+## 4. Cross-Publication Evidence Assessment
+
+Assessment status: `completed`
+
+### Research findings
+
+- The supplied publications do not directly report associations between digital game engagement and creative personality traits among teenagers. The closest evidence concerns broader personality traits in game users, not teenager-specific creative-personality measures. [https://openalex.org/W2945345573, https://openalex.org/W3047293568]
+- In an online survey of 546 game users (mean age 21.64), more frequent play was associated with lower Openness, Conscientiousness, and Extraversion; daily players also reported lower Conscientiousness and Extraversion and higher Exploitativeness/Entitlement than less frequent players. These are associations with broad personality measures, not evidence about creative personality in teenagers. [https://openalex.org/W2945345573]
+- A survey of 250 eSports users found that Openness to Experience, Extraversion, Agreeableness, and Conscientiousness positively predicted consumer engagement in eSports. The abstract does not specify participant ages, and the measured traits are not identified as creative-personality traits; the reported model therefore does not establish the association asked about. [https://openalex.org/W3047293568]
+- A case study of nine students in grades 8–10 who played World of Warcraft daily reported practice of creativity and innovation as a 21st-century skill. It did not measure creative personality or compare engagement levels, so it cannot show that engagement was associated with creative-personality traits. [https://openalex.org/W2794465332]
+- A proposed taxonomy identifies game components—including genre, mechanics, incentives, and multiplayer functionality—as potentially relevant to creativity and creative processes, but it does not report empirical associations with creative personality or teenagers’ engagement. [https://openalex.org/W4405247152]
+
+### Evidence gaps
+
+- Within this retrieved sample, no abstract reports a teenager-specific association between a defined measure of digital game engagement and a direct measure of creative personality. The available personality studies either do not establish a teenage sample or measure broad personality traits instead. [https://openalex.org/W2945345573, https://openalex.org/W3047293568]
+- The sample does not establish how associations with creative personality vary across engagement forms or levels and across dimensions of creative personality. The daily-play case study reports creativity-related skills, but does not measure creative personality or compare engagement levels. [https://openalex.org/W2794465332, https://openalex.org/W2945345573]
+
+### Evidence limitations
+
+- The personality-and-play survey is cross-sectional and self-reported, and its mean participant age is 21.64; its reported correlations do not establish causal direction or teenage-specific patterns. [https://openalex.org/W2945345573]
+- The eSports engagement study uses survey measures and a structural model, but the abstract gives no participant ages and does not identify its broad HEXACO traits as creative-personality measures. Its findings therefore have limited applicability to the question’s population and outcome. [https://openalex.org/W3047293568]
+- The World of Warcraft study is a case study of nine students in grades 8–10 in one setting, limiting generalisability; its reported creativity and innovation are skills practiced in-game, not measured personality traits. [https://openalex.org/W2794465332]
+
+### Contradictions
+
+None identified in the supplied evidence.
+
+### Future research recommendations
+
+- Future work addressing the gap evident in this sample could study teenagers directly, measure engagement and creative personality explicitly, and distinguish personality dimensions from creativity-related skills practiced during gameplay. [https://openalex.org/W2945345573, https://openalex.org/W3047293568, https://openalex.org/W2794465332]
+- To address the sample’s lack of evidence on variation, future studies could compare engagement forms or levels and report associations separately across defined creative-personality dimensions; the proposed game-component taxonomy may help specify gameplay features, but does not itself supply such evidence. [https://openalex.org/W2794465332, https://openalex.org/W4405247152]
+
+### Evidence sufficiency
+
+Insufficient evidence for a qualified answer
+- This sample supports only a qualified answer: it contains indirect findings linking broad personality measures with game-use patterns or eSports engagement, and a small adolescent case study reporting practice of creativity-related skills. Because none directly tests the association between digital game engagement and creative personality traits among teenagers, it is insufficient to answer the research question directly. [https://openalex.org/W2945345573, https://openalex.org/W3047293568, https://openalex.org/W2794465332]
+
+> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.
+
+## 5. Supporting Publications
+
+- **Not All Games Play the Same: Specifying How Components of Video Games May be Associated With Creativity** — Darian Stapleton, Thalia R. Goldstein; 2024  
+OpenAlex ID: https://openalex.org/W4405247152 | DOI: https://doi.org/10.1002/jocb.1522
+- **Video game players’ personality traits: An exploratory cluster approach to identifying gaming preferences.** — Catherine Potard, Audrey Henry, Abdel Halim Boudoukha, Robert Courtois, Alexandre Laurent, Baptiste Lignier; 2020  
+OpenAlex ID: https://openalex.org/W2945345573 | DOI: https://doi.org/10.1037/ppm0000245
+- **Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports** — Amir Zaib Abbasi, Saima Nisar, Umair Rehman, Ding Hooi Ting; 2020  
+OpenAlex ID: https://openalex.org/W3047293568 | DOI: https://doi.org/10.3389/fpsyg.2020.01831
+- **What "World of Warcraft" Is Teaching Us about Learning.** — L. Ackerman; 2017  
+OpenAlex ID: https://openalex.org/W2794465332
+
+- **DOIs with Crossref metadata; a reference check only:** 3 of 3 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 1.
+
+> References and claim-to-source alignment have not been independently verified.
