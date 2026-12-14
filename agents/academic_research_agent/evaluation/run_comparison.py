@@ -12,6 +12,8 @@ from agent.fixed_search import prepare_queries
 from agent.input_parser import ResearchInput
 from agent.baseline_report import save_adaptive_human_review
 
+RATE_FLAGS = ('input_usd_per_million', 'output_usd_per_million', 'retrieval_usd_per_call')
+
 
 def run_adaptive(arguments):
     # Defer imports that construct judge SDK clients until a run is requested.
@@ -37,6 +39,14 @@ def build_parser():
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
     parser.add_argument('--max-output-tokens', type=int, default=2000, help='Baseline synthesis only.')
+    # With one query and the shared 3 results per query, the baseline sees at most 3 papers
+    # against the adaptive agent's 12 in Q1, which would confound the comparison with retrieval
+    # volume. This raises the baseline's retrieval only; the adaptive run never receives it.
+    parser.add_argument('--baseline-max-results-per-query', type=int, help='Baseline only.')
+    # One set of rates for both systems, so both cost estimates use the same rates and method.
+    for name in RATE_FLAGS:
+        parser.add_argument('--' + name.replace('_', '-'), type=float,
+                            help='Optional rate for both cost estimates; omitted parts show as unknown.')
     return parser
 
 
@@ -76,9 +86,12 @@ def main(argv=None):
         config = BaselineConfig(
             **request.model_dump(exclude={'research_question'}),
             max_api_calls=args.max_api_calls, max_tokens=args.max_tokens,
-            max_results_per_query=args.max_results_per_query,
+            max_results_per_query=(args.baseline_max_results_per_query
+                                   if args.baseline_max_results_per_query is not None
+                                   else args.max_results_per_query),
             max_queries=args.max_queries, max_selected=args.max_selected,
-            max_output_tokens=args.max_output_tokens)
+            max_output_tokens=args.max_output_tokens,
+            **{name: getattr(args, name) for name in RATE_FLAGS})
         queries = prepare_queries(request.research_question, args.query, config.max_queries)
         if args.max_iterations < 1:
             raise ValueError('--max-iterations must be at least 1')
@@ -114,6 +127,10 @@ def main(argv=None):
     # evaluation/check_baseline_dois.py, so baseline code stays unchanged.
     if args.check_dois:
         adaptive_args.append('--check-dois')
+    # Rates are forwarded only when given; the same values are in the baseline's config above.
+    for name in RATE_FLAGS:
+        if getattr(args, name) is not None:
+            adaptive_args.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
 
     interrupted = False
     try:

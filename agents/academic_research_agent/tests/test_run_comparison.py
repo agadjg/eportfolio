@@ -175,3 +175,65 @@ def test_check_dois_leaves_baseline_call_unchanged(tmp_path, runs):
     comparison.main(['--question', '  Same exact question?  ', '--output-dir',
                      str(tmp_path / 'pair_dois'), '--check-dois'])
     assert runs[1][2] == without
+
+
+RATES = {'--input-usd-per-million': '0.15', '--output-usd-per-million': '0.6',
+         '--retrieval-usd-per-call': '0.001'}
+
+
+def test_no_rate_flags_forwarded_or_set_by_default(tmp_path, runs):
+    invoke(tmp_path)
+    assert not any(flag in runs[0][1] for flag in RATES)
+    config = runs[1][2]['config']
+    assert (config.input_usd_per_million, config.output_usd_per_million,
+            config.retrieval_usd_per_call) == (None, None, None)
+
+
+@pytest.mark.parametrize('flag, value', RATES.items())
+def test_each_rate_flag_forwarded_once_with_its_value(tmp_path, runs, flag, value):
+    invoke(tmp_path, flag, value)
+    arguments = runs[0][1]
+    assert arguments.count(flag) == 1
+    assert float(arguments[arguments.index(flag) + 1]) == float(value)
+
+
+def test_same_rates_reach_both_systems(tmp_path, runs):
+    invoke(tmp_path, *[item for pair in RATES.items() for item in pair])
+    arguments, config = runs[0][1], runs[1][2]['config']
+    for flag in RATES:
+        name = flag[2:].replace('-', '_')
+        assert float(arguments[arguments.index(flag) + 1]) == getattr(config, name)
+
+
+def test_baseline_gets_no_adaptive_only_setting(tmp_path, runs):
+    invoke(tmp_path, '--max-iterations', '2', '--check-dois')
+    options = runs[1][2]
+    assert set(options) == {'queries', 'config'}
+    assert options['queries'] == ['Same exact question?']
+    dumped = options['config'].model_dump()
+    assert 'max_iterations' not in dumped and 'check_dois' not in dumped
+
+
+def test_baseline_max_results_changes_baseline_config_only(tmp_path, runs):
+    def adaptive_arguments_without_reports_dir():
+        arguments = runs[-2][1]
+        index = arguments.index('--reports-dir')
+        return arguments[:index] + arguments[index + 2:]
+
+    invoke(tmp_path, '--max-results-per-query', '3')
+    shared_only = adaptive_arguments_without_reports_dir()
+    comparison.main(['--question', '  Same exact question?  ', '--output-dir', str(tmp_path / 'pair_b'),
+                     '--max-results-per-query', '3', '--baseline-max-results-per-query', '20'])
+    assert runs[-1][2]['config'].max_results_per_query == 20
+    assert adaptive_arguments_without_reports_dir() == shared_only
+
+
+def test_baseline_max_results_defaults_to_shared_value(tmp_path, runs):
+    invoke(tmp_path, '--max-results-per-query', '2')
+    assert runs[1][2]['config'].max_results_per_query == 2
+
+
+def test_max_iterations_reaches_adaptive_arguments(tmp_path, runs):
+    invoke(tmp_path, '--max-iterations', '2')
+    arguments = runs[0][1]
+    assert arguments[arguments.index('--max-iterations') + 1] == '2'
