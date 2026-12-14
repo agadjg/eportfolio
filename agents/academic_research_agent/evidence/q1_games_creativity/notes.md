@@ -142,3 +142,13 @@ Gaps were passed, logged and named in the reasoning, and no gap wording was copi
 However, coverage was still not reached.
 Internet gaming disorder paper (IGD) provided a "different topic" gap (IGD, not creativity). The useful gaps (not teenagers; broad personality rather than creative traits) came from the HEXACO paper, which was only retrieved in iteration 2, so no requery used them. 
 Overall, the gap use is traceable, but one requery in one run is not enough to show that gaps improve coverage.
+
+## Q1 baseline Crossref DOI check
+- Date: 14/12/2026; commit 967558d (run results committed in 3c1eec0)
+- Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q1_games_creativity/baseline_run/state.json --output evidence/q1_games_creativity/baseline_doi_check.json
+- Source: the 8 selected publications of baseline_run (gpt-4o-mini); public pool, no contact email; no OpenAI or OpenAlex calls
+- Result: 8 of 8 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; without a DOI 0
+
+**Observations**:
+A reference check only: it shows the cited DOIs resolve to Crossref records, not that the sources are relevant or of good quality.
+

@@ -93,6 +93,12 @@ Duolingo is now back in all 4 queries, alongside "language learning apps" and "m
 **Observations and Improvements**: 
 Examples is fixed. Learner groups still not covered.
 
+## Q2 baseline Crossref DOI check
+- Date: 14/12/2026; commit 967558d (run results committed in 3c1eec0)
+- Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q2_language_apps/baseline_run_gpt6luna/state.json --output evidence/q2_language_apps/baseline_doi_check.json
+- Source: the 8 selected publications of baseline_run_gpt6luna; baseline_run (gpt-4o-mini) selected the same DOIs, so the result applies to both. Public pool, no contact email; no OpenAI or OpenAlex calls
+- Result: 7 of 8 checked DOIs have a Crossref record; no Crossref record 1; lookup errors 0; without a DOI 0
 
-
+**Observations**:
+The DOI with no Crossref record is 10.5281/zenodo.24006594, a Zenodo DOI registered with DataCite, so a 404 from Crossref is expected and does not mean the DOI is wrong. A reference check only: it says nothing about relevance or quality.
 
