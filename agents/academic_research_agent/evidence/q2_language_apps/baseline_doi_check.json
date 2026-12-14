@@ -1,0 +1,41 @@
+{
+  "total_checked": 8,
+  "found": 7,
+  "not_found": 1,
+  "errors": 0,
+  "without_doi": 0,
+  "results": [
+    {
+      "doi": "10.5430/jct.v13n2p197",
+      "status": "found"
+    },
+    {
+      "doi": "10.57033/mijournals-2026-5-0085",
+      "status": "found"
+    },
+    {
+      "doi": "10.1145/3491140.3528274",
+      "status": "found"
+    },
+    {
+      "doi": "10.20448/edu.v10i1.5488",
+      "status": "found"
+    },
+    {
+      "doi": "10.18785/jetde.0902.03",
+      "status": "found"
+    },
+    {
+      "doi": "10.18653/v1/p16-1174",
+      "status": "found"
+    },
+    {
+      "doi": "10.33010/ie_rie_rediech.v16i0.2514",
+      "status": "found"
+    },
+    {
+      "doi": "10.5281/zenodo.24006594",
+      "status": "not_found"
+    }
+  ]
+}
