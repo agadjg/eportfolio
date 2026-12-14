@@ -152,5 +152,39 @@ Overall, the gap use is traceable, but one requery in one run is not enough to s
 **Observations**:
 A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
 
+## Q1 comparison run (adaptive v3 vs baseline), with DOI checks and estimated costs
+- Date: 14/12/2026; commit dd414d1 (run committed in fb67b40)
+- Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.run_comparison --question "How is digital game engagement associated with creative personality traits among teenagers?" --output-dir evidence/q1_games_creativity/comparison_run --year-from 2015 --year-to 2026 --max-iterations 2 --max-tokens 30000 --baseline-max-results-per-query 12 --check-dois --input-usd-per-million 0.10 --output-usd-per-million 0.50 --retrieval-usd-per-call 0
+- Baseline DOI check afterwards: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q1_games_creativity/comparison_run/baseline/state.json --output evidence/q1_games_creativity/comparison_run/baseline_doi_check.json
+- Model: gpt-6-luna, reasoning effort none, temperature 0 (both systems)
+- Rates: OpenAI pricing page (OpenAI, n.d.d), rate recorded on 14/12/2026; OpenAlex treated as free (retrieval $0)
+- Both systems: same question and year range, 20 API calls and 30,000 tokens each
+- Adaptive: 2 iterations, structured input, 3 results per query. Baseline: one query (the question), 12 results, first 8 selected
 
+**Results**:
+
+| | Adaptive | Baseline |
+|---|---|---|
+| Status | iteration_limit_reached (2 of 2) | completed |
+| Papers | 9 retrieved, 4 relevant | 12 retrieved, 8 selected |
+| Coverage | subq1: 3, subq2: 1 (not met) | n/a |
+| Evidence sufficient (model's own verdict) | False | False |
+| API calls (retrieval) | 10 (4) | 2 (1) |
+| Tokens (input / output) | 16,479 (12,719 / 3,760) | 3,760 (3,268 / 492) |
+| Estimated cost | $0.0032 | $0.0006 |
+| DOIs with a Crossref record | 3 of 3 checked; 1 of 4 cited papers has no DOI | 8 of 8 checked; 0 without DOI |
+
+- Requery (one call, both subquestions targeted): before it, subq1 had 1 relevant paper and subq2 had 0 (both below 2); subq1 received gaps, which come only from relevant papers; subq2 received none, and its initial query returned 0 results. In the next round: subq1: 3, subq2: 1. Since each paper is screened once and there were no duplicates, the 3 additional relevant papers came from the requery queries.
+- Gaps reported: subq1's gaps: no teenage association reported; engagement and traits not operationalised. The new subq1 query adds trait scales and a psychometric correlational design. subq2 had no gaps; its new query (dose response, genre, openness, creative self-concept) came from the planner's reasoning.
+- One paper is cited by both systems (10.3389/fpsyg.2020.01831).
+- The adaptive output tokens and the baseline total are both 3,760 by coincidence. Each matches its own per-call breakdown.
+
+**Observations**:
+- Single sample, indicative only. With the same settings as the v3 run (except --max-tokens), the adaptive agent retrieved 9 papers instead of 12: the plans differed, so the retrieved sets differed. Whether OpenAlex varies for identical queries was not tested.
+- subq1 reached the threshold after the requery. The new queries also dropped the exact-phrase quotes, so one run cannot separate following the gap from a wider search.
+- Query design: the initial subq2 query chained several exact-phrase quotes and returned 0 results, and the v3 planner prompt does not prevent this. 
+- Planner queries with several exact-phrase quotes can return nothing. Therefore, a prompt rule against chaining quoted phrases could be tested as a future improvement.
+- Retrieval volume was comparable (9 against 12), but the evidence used differs: 4 screened-relevant papers against the baseline's first 8 selected. The figures compare complete workflows, not retrieval alone; the DOI counts have different denominators for the same reason.
+- Costs: The adaptive agent used about 4.4 times the tokens and 5.5 times the estimated cost of the baseline; both judged the evidence insufficient.
+- Files: report.txt and report.md hold the report texts; human_review.csv in each folder holds one row per generated statement with the cited abstracts, for scoring claims. Both CSVs share a format, but adaptive citation IDs are full OpenAlex URLs and baseline ones are bare W IDs and needs to be normalised before scoring.
 
