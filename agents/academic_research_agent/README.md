@@ -67,8 +67,10 @@ cp .env.example .env
 ### 4.3. Tests (offline)
 
 ```bash
-python -m pytest -q tests
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests
 ```
+Compiled .pyc files are tracked in the group repository; set PYTHONDONTWRITEBYTECODE=1 for every command below so they are not rewritten.
+
 The tests run offline: `tests/conftest.py` uses a dummy OpenAI key and blocks all network access, so no API calls are made and no real keys are needed.
 
 Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_test_output.txt`. Earlier failures and their fixes are recorded in `evidence/remediation_log.md`.
