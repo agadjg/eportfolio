@@ -14,7 +14,7 @@ from agent.controller import ResearchController
 from agent.input_parser import ResearchInput, parse_research_input
 from agent.planner import PLANNER_PROMPT_VERSION
 from agent.shared_state import ResearchState
-from agent.report_write import format_cost_line, write_report
+from agent.report_write import format_cost_line, format_doi_check_line, write_report
 from agent.baseline import BaselineConfig
 from agent.baseline_report import save_adaptive_human_review
 
@@ -50,6 +50,9 @@ def build_parser() -> argparse.ArgumentParser:
     for name in ("input_usd_per_million", "output_usd_per_million", "retrieval_usd_per_call"):
         parser.add_argument("--" + name.replace("_", "-"), type=float,
                             help="Optional rate for the cost estimate; omitted parts show as unknown.")
+    # Off by default: the reference check makes network calls to Crossref, outside the budget.
+    parser.add_argument("--check-dois", action="store_true",
+                        help="Count cited DOIs with Crossref metadata (a reference check only).")
     return parser
 
 
@@ -103,6 +106,7 @@ def main(argv=None) -> int:
             max_tokens=args.max_tokens,
             max_results_per_query=args.max_results_per_query,
             cost_config=cost_config,
+            check_dois=args.check_dois,
         )
         result = controller.run(
             research_question=parsed.research_question,
@@ -145,6 +149,9 @@ def main(argv=None) -> int:
     cost_line = format_cost_line(execution.estimated_cost)
     if cost_line:
         print(cost_line.replace("**", ""))
+    doi_line = format_doi_check_line(validated.doi_check.model_dump() if validated.doi_check else None)
+    if doi_line:
+        print(doi_line.replace("**", ""))
     print(f"Publications: {len(validated.publications)}")
     print(f"Unresolved subquestions: {', '.join(execution.unresolved_subquestion_ids) or 'None'}")
     print(f"State JSON: {state_path.resolve()}")

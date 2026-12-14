@@ -114,6 +114,18 @@ def format_cost_line(cost: Any) -> str | None:
             f"({cost.get('currency', 'USD')})")
 
 
+def format_doi_check_line(check: Any) -> str | None:
+    """One Crossref line, or None if the check was not run. "No Crossref record" is not a
+    wrong DOI (other agencies' DOIs, such as DataCite's, return 404) and says nothing about
+    quality, relevance or sufficiency."""
+    if not isinstance(check, dict):
+        return None
+    return (f"**DOIs with Crossref metadata; a reference check only:** {check.get('found', 0)} of "
+            f"{check.get('total_checked', 0)} checked DOIs have a Crossref record; no Crossref record {check.get('not_found', 0)}; "
+            f"lookup errors {check.get('errors', 0)}; cited publications without a DOI "
+            f"{check.get('without_doi', 0)}.")
+
+
 def write_report(state: dict[str, Any], output_path: str | Path | None = None) -> str:
     """Return a Markdown draft and optionally write it to disk."""
     plan = _as_dict(state.get("plan"))
@@ -190,6 +202,9 @@ def write_report(state: dict[str, Any], output_path: str | Path | None = None) -
             lines.append(f"- {_publication_reference(publication)}")
     else:
         lines.append("No screened-relevant publications recorded.")
+    doi_line = format_doi_check_line(state.get("doi_check"))
+    if doi_line:
+        lines.extend(["", f"- {doi_line}"])
     lines.extend(["", "> References and claim-to-source alignment have not been independently verified.", ""])
 
     report = "\n".join(lines)

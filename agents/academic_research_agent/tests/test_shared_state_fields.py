@@ -53,7 +53,8 @@ def test_populated_fields_survive_save_and_reload():
         "planner_queries": [{"query": "shift work chronotype productivity", "subquestion_ids": ["subq2"]}],
         "reason": "Target occupational settings missing from earlier results.",
     }]
-    state["doi_check"] = {"total_checked": 5, "found": 3, "not_found": 1, "errors": 1}
+    state["doi_check"] = {"total_checked": 5, "found": 3, "not_found": 1, "errors": 1,
+                          "without_doi": 2, "results": [{"doi": "10.1000/a", "status": "found"}]}
     state["execution"].update(
         input_tokens=1200,
         output_tokens=300,

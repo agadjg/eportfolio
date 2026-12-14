@@ -2,6 +2,7 @@
 
 import copy
 
+from agent import crossref_check
 from agent.api_usage import APIUsageTracker, BudgetExceededError, UsageLimits
 from agent.openalex_retrieval import retrieve_publications as search_openalex
 from agent.planner import PlannerRequest, SearchQuery, plan_research
@@ -25,9 +26,12 @@ class ResearchController:
         max_tokens=15000,
         max_results_per_query=3,
         cost_config=None,
+        check_dois=False,
     ):
         # Rates for the cost estimate; None means no rates were supplied (cost parts unknown).
         self.cost_config = cost_config or BaselineConfig()
+        # Opt-in Crossref reference check; off by default so runs make no extra network calls.
+        self.check_dois = check_dois
         self.max_iterations = max_iterations
         self.max_api_calls = max_api_calls
         self.max_tokens = max_tokens
@@ -218,6 +222,14 @@ class ResearchController:
         # Pilot: adaptive cost more than the baseline with no record of how; estimated here,
         # after the last call, with the baseline's own method so the two compare directly.
         state["execution"]["estimated_cost"] = estimate_cost(state["execution"], self.cost_config)
+        if self.check_dois:
+            # A reference check: how many cited DOIs have a Crossref record. "Cited" uses the
+            # report's Supporting Publications rule (screened relevant, score >= 3), so the
+            # baseline script can apply the same rule to its selected publications. Run after
+            # the last API call and without the tracker, so the budget and counts are unchanged.
+            cited = {p["publication_id"]: p for p in state["publications"]
+                     if p.get("publication_id") and (p.get("relevance_score") or 0) >= 3}
+            state["doi_check"] = crossref_check.check_dois([p.get("doi") for p in cited.values()])
         state["draft_report"] = write_report(state, output_path=output_path)
         return state
 

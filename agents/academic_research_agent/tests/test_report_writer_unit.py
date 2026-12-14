@@ -208,3 +208,15 @@ def test_cost_line_in_section_3_labelled_as_estimate():
     section_3 = report.split("## 3.")[1].split("## 4.")[0]
     assert ("**Estimated cost (estimate, rates supplied by the user):** "
             "LLM $0.0021, retrieval unknown, total unknown (USD)") in section_3
+
+
+def test_doi_check_line_only_when_check_ran_with_counts_and_wording():
+    state = sample_state()
+    assert "Crossref" not in write_report(state)
+    state["doi_check"] = {"total_checked": 3, "found": 2, "not_found": 1, "errors": 0,
+                          "without_doi": 1, "results": []}
+    report = write_report(state)
+    section_5 = report.split("## 5.")[1]
+    assert ("**DOIs with Crossref metadata; a reference check only:** 2 of 3 checked DOIs have a Crossref record; "
+            "no Crossref record 1; lookup errors 0; cited publications without a DOI 1.") in section_5
+    assert "invalid" not in report.lower() and "broken" not in report.lower()

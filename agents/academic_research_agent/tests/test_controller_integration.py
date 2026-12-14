@@ -447,3 +447,61 @@ def test_resumed_state_at_iteration_limit_reports_iteration_limit(harness):
     result = module.ResearchController(max_iterations=1).run(RQ, state)
     assert result['execution']['status'] == 'iteration_limit_reached'
     assert harness.calls['planner'] == [] and harness.calls['retrieval'] == []
+
+
+# Crossref DOI check: opt-in, cited (screened relevant) DOIs only, outside the budget.
+
+def doi_paper(pid, doi):
+    return {**paper(pid), 'doi': doi}
+
+
+@pytest.fixture
+def crossref_get(monkeypatch):
+    from agent import crossref_check
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        return SimpleNamespace(status_code=404 if 'zenodo' in url else 200)
+    monkeypatch.setattr(crossref_check.requests, 'get', get)
+    monkeypatch.setattr(crossref_check.time, 'sleep', lambda seconds: None)
+    monkeypatch.delenv('CROSSREF_MAILTO', raising=False)
+    return calls
+
+
+def doi_run(harness, monkeypatch, check_dois):
+    full_cover(harness, 1, 3)
+    harness.results['initial 2'] = [doi_paper('subq2_a', 'https://doi.org/10.1000/A'),
+                                    doi_paper('subq2_b', 'https://doi.org/10.5281/zenodo.1'),
+                                    doi_paper('subq2_c', None),
+                                    doi_paper('subq2_low', 'https://doi.org/10.1000/low')]
+    monkeypatch.setattr(module, 'evaluate_screening_batch', screening_with_low_paper('subq2_low'))
+    state = ResearchState(research_question=RQ).model_dump()
+    return module.ResearchController(max_iterations=1, check_dois=check_dois).run(RQ, state)
+
+
+def test_doi_check_off_by_default_makes_no_call(harness, monkeypatch, crossref_get):
+    result = doi_run(harness, monkeypatch, check_dois=False)
+    assert module.ResearchController().check_dois is False
+    assert crossref_get == []
+    assert result['doi_check'] is None
+
+
+def test_doi_check_counts_cited_relevant_dois_only(harness, monkeypatch, crossref_get):
+    result = doi_run(harness, monkeypatch, check_dois=True)
+    assert not any('10.1000/low' in url for url in crossref_get)
+    check = result['doi_check']
+    # full_cover papers have no usable DOI (paper() gives https://doi.org/<pid>), so they and
+    # subq2_c count as cited without a DOI.
+    assert (check['total_checked'], check['found'], check['not_found'], check['errors']) == (2, 1, 1, 0)
+    assert check['without_doi'] == 5
+    assert ResearchState.model_validate(result).doi_check.found == 1
+
+
+def test_doi_check_does_not_change_budget_or_call_counts(harness, monkeypatch, crossref_get):
+    off = doi_run(harness, monkeypatch, check_dois=False)
+    harness.calls['retrieval'].clear()
+    on = doi_run(harness, monkeypatch, check_dois=True)
+    assert crossref_get
+    for field in ('api_calls', 'tokens_used', 'retrieval_calls', 'input_tokens', 'output_tokens', 'call_log'):
+        assert on['execution'][field] == off['execution'][field]

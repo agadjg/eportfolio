@@ -51,13 +51,22 @@ class CallRecord(BaseModel):
     output_tokens: int | None = None
 
 
+class DoiResult(BaseModel):
+    doi: str
+    # not_found means no Crossref record (DataCite DOIs also return 404), not a wrong DOI.
+    status: Literal["found", "not_found", "error"]
+
+
 class DoiCheck(BaseModel):
-    """Added after tutor feedback: counts cited DOIs found in Crossref only. It is a reference
-    check, not a judgement of source validity or quality."""
+    """Counts cited DOIs that have a Crossref record. It is a reference check only, not a
+    judgement of source quality, relevance or evidence sufficiency."""
     total_checked: int = 0
     found: int = 0
     not_found: int = 0
     errors: int = 0
+    # Cited publications with no DOI or one that cannot be looked up; never sent to Crossref.
+    without_doi: int = 0
+    results: list[DoiResult] = Field(default_factory=list)
 
 
 class ExecutionState(BaseModel):
@@ -143,5 +152,5 @@ class ResearchState(BaseModel):
     planner_prompt_version: str | None = None
     # Pilot: requery swapped terminology without explaining the connection; one record per call.
     revision_log: list[RevisionRecord] = Field(default_factory=list)
-    # Tutor feedback: counts cited DOIs found in Crossref only; None means the check was not run.
+    # Cited DOIs with a Crossref record (reference check only); None means the check was not run.
     doi_check: DoiCheck | None = None

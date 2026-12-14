@@ -73,6 +73,7 @@ def test_custom_limits_passed_to_controller(harness):
         "max_iterations": 3, "max_api_calls": 12,
         "max_tokens": 8000, "max_results_per_query": 2,
         "cost_config": BaselineConfig(),
+        "check_dois": False,
     }]
 
 
@@ -282,3 +283,9 @@ def test_runtime_includes_parser_and_controller(harness, monkeypatch):
     invoke(harness)
     saved = json.loads(next(harness["dir"].glob("research_state_*.json")).read_text())
     assert saved["execution"]["runtime_seconds"] == 5.0
+
+
+def test_check_dois_flag_off_by_default_and_passed_when_given(harness):
+    assert entry.build_parser().parse_args([]).check_dois is False
+    assert invoke(harness, "--check-dois") == 0
+    assert harness["controller_init"][0]["check_dois"] is True
