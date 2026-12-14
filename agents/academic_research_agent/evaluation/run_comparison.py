@@ -32,6 +32,7 @@ def build_parser():
     parser.add_argument('--max-tokens', type=int, default=15000, help='Allowance per workflow.')
     parser.add_argument('--max-results-per-query', type=int, default=3)
     parser.add_argument('--max-iterations', type=int, default=1, help='Adaptive only.')
+    parser.add_argument('--check-dois', action='store_true', help='Adaptive only.')
     parser.add_argument('--query', action='append', help='Repeat for predefined baseline queries.')
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
@@ -108,6 +109,11 @@ def main(argv=None):
                  'max_tokens', 'max_results_per_query'):
         if shared[name] is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
+    # Forwarded only when given, so one recorded run holds both systems' outputs. The baseline
+    # has no Crossref check in its own code; its saved state is checked afterwards with
+    # evaluation/check_baseline_dois.py, so baseline code stays unchanged.
+    if args.check_dois:
+        adaptive_args.append('--check-dois')
 
     interrupted = False
     try:

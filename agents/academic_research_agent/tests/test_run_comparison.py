@@ -156,3 +156,22 @@ def test_interrupt_does_not_launch_second_workflow(tmp_path, runs, monkeypatch):
     saved = manifest(tmp_path)
     assert saved['runs']['adaptive']['status'] == 'interrupted'
     assert saved['runs']['baseline']['status'] == 'skipped'
+
+
+def test_check_dois_not_forwarded_by_default(tmp_path, runs):
+    invoke(tmp_path)
+    assert '--check-dois' not in runs[0][1]
+
+
+def test_check_dois_forwarded_to_adaptive_once_when_given(tmp_path, runs):
+    invoke(tmp_path, '--check-dois')
+    assert runs[0][1].count('--check-dois') == 1
+
+
+def test_check_dois_leaves_baseline_call_unchanged(tmp_path, runs):
+    invoke(tmp_path)
+    without = runs[1][2]
+    runs.clear()
+    comparison.main(['--question', '  Same exact question?  ', '--output-dir',
+                     str(tmp_path / 'pair_dois'), '--check-dois'])
+    assert runs[1][2] == without
