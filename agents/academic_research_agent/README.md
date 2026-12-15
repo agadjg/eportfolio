@@ -75,7 +75,7 @@ Compiled .pyc files are tracked in the group repository; set PYTHONDONTWRITEBYTE
 
 The tests run offline: `tests/conftest.py` uses a dummy OpenAI key and blocks all network access, so no API calls are made and no real keys are needed.
 
-Latest result (8 December 2026): 325 passed. Full output: `evidence/post_fix_test_output.txt`. Earlier failures and their fixes are recorded in `evidence/remediation_log.md`.
+Latest result (14 December 2026): 438 passed. Full output: `evidence/step8b_test_output.txt`. Earlier results are in `evidence/` (one `*_test_output.txt` file per step, starting from `baseline_test_output.txt` with 325 passed), and failures and their fixes are recorded in `evidence/remediation_log.md`.
 
 ### 4.4. Adaptive Agent
 
