@@ -1,0 +1,79 @@
+# Preliminary Literature Exploration Report
+
+> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.
+
+## 1. Research Question
+
+How can households reduce food waste and single-use plastics without driving up grocery costs?
+
+## 2. Research Plan
+
+- **subq1:** Which household practices reduce food waste while keeping grocery costs from increasing?
+- **subq2:** Which household practices reduce single-use plastic consumption while keeping grocery costs from increasing?
+
+## 3. Evidence Coverage and Execution
+
+- **Execution status:** `coverage_met`
+- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.
+- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.
+- **subq1:** 3 publication(s) — Meets minimum
+- **subq2:** 3 publication(s) — Meets minimum
+- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.
+
+## 4. Cross-Publication Evidence Assessment
+
+Assessment status: `completed`
+
+### Research findings
+
+- For food-waste reduction, UK household data indicate that proactive food-management practices are more likely to reduce waste; the study also reports that motivations and practices operate in complementary bundles. It does not establish whether these practices keep grocery costs from increasing. [https://openalex.org/W4387580364]
+- A proposed smart-fridge and web-service system supports stock tracking, storage, and purchase planning, and its evaluation suggests environmental and economic potential. The abstract does not report measured household food-waste reductions or grocery-cost outcomes. [https://openalex.org/W4226128008]
+- For plastic reduction, interviews with 18 sustainability-oriented consumers describe plastic-free grocery shopping as challenging, even for committed practitioners. The study identifies mechanisms that may support adoption and continued practice, but does not assess grocery costs. [https://openalex.org/W4388065387]
+- A survey of 2,002 Canadian households found interest in buying more bulk products with reusable packaging, while most respondents did not appear willing to pay more for them. This is evidence about stated interest and willingness to pay, not actual household spending or whether costs remain unchanged in practice. [https://openalex.org/W4385298779]
+- A review of 107 articles identifies economic, environmental, social, and technical factors affecting reusable-packaging sustainability, including customer retention, return rates, supply-chain length, and standardisation. These system-level factors do not establish which household practices reduce single-use plastics without increasing grocery costs. [https://openalex.org/W4321368297]
+
+### Evidence gaps
+
+- Within this retrieved sample, no abstract establishes that a household food-waste-reduction practice reduces waste while keeping grocery costs from increasing; the food-management study does not report cost outcomes, and the smart-system abstract reports potential rather than specific household cost or waste results. [https://openalex.org/W4387580364, https://openalex.org/W4226128008]
+- Within this retrieved sample, no abstract establishes actual household grocery-cost outcomes from plastic-reducing practices. The bulk-products study measures stated interest and willingness to pay, while the plastic-free shopping study does not assess costs. [https://openalex.org/W4385298779, https://openalex.org/W4388065387]
+- The retrieved abstracts provide limited direct evidence on specific household practices that reduce single-use plastic consumption while maintaining grocery costs; the reusable-packaging review focuses on system-level sustainability factors rather than household cost outcomes. [https://openalex.org/W4321368297, https://openalex.org/W4385298779]
+
+### Evidence limitations
+
+- The food-waste practice finding is based on UK household data, and the abstract does not provide details sufficient to assess the size or robustness of the reported effect or its applicability to other settings. [https://openalex.org/W4387580364]
+- The plastic-free shopping study uses qualitative interviews with 18 sustainably oriented consumers, limiting what its abstract can establish about households more broadly or about prevalence of the described practices. [https://openalex.org/W4388065387]
+- The bulk-products evidence is based on stated preferences and contingent valuation among Canadian households, not observed purchases or realized grocery expenditures. [https://openalex.org/W4385298779]
+- The smart-system abstract reports usability evaluation with potential users and economic analysis informed by their feedback, but gives no specific measured cost or waste outcomes. [https://openalex.org/W4226128008]
+
+### Contradictions
+
+None identified in the supplied evidence.
+
+### Future research recommendations
+
+- Future evaluations of food-management practices and food-waste tools should report both measured waste outcomes and household grocery expenditures, since the supplied abstracts describe waste-reduction practices or economic potential without establishing the requested cost condition. [https://openalex.org/W4387580364, https://openalex.org/W4226128008]
+- Future evaluations of plastic-reducing shopping practices should measure actual purchases and household costs alongside plastic use, because the supplied evidence includes qualitative practice accounts and stated willingness to pay rather than realized spending. [https://openalex.org/W4388065387, https://openalex.org/W4385298779]
+
+### Evidence sufficiency
+
+Sufficient for a qualified preliminary answer
+- This sample supports a qualified answer: proactive food management is associated with greater likelihood of reducing household food waste, and plastic-free shopping and bulk products with reusable packaging are described as possible approaches. However, the abstracts do not establish that either set of practices achieves the requested cost condition in actual household spending. The evidence therefore supports identifying candidate practices and the central cost uncertainty, not a definitive recommendation that costs will not rise. [https://openalex.org/W4387580364, https://openalex.org/W4226128008, https://openalex.org/W4388065387, https://openalex.org/W4385298779]
+
+> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.
+
+## 5. Supporting Publications
+
+- **Does household food waste prevention and reduction depend on bundled motivation and food management practices?** — Toritseju Begho, Olusegun Fadare; 2023  
+OpenAlex ID: https://openalex.org/W4387580364 | DOI: https://doi.org/10.1016/j.clrc.2023.100142
+- **Smart strategies for household food waste management** — Federica Cappelletti, Alessandra Papetti, Marta Rossi, Michele Germani; 2022  
+OpenAlex ID: https://openalex.org/W4226128008 | DOI: https://doi.org/10.1016/j.procs.2022.01.286
+- **Household food waste—the origin, level, structure and methods of prevention** — Bartłomiej Pierański, Ľuboš Smutka; 2024  
+OpenAlex ID: https://openalex.org/W4392199292 | DOI: https://doi.org/10.18559/978-83-8211-209-2/11
+- **The emergence of plastic-free grocery shopping: Understanding opportunities for practice transformation** — Joya A. Kemper, Fiona Spotswood, Samantha K. White; 2023  
+OpenAlex ID: https://openalex.org/W4388065387 | DOI: https://doi.org/10.1016/j.jenvman.2023.119290
+- **A literature review and analytical framework of the sustainability of reusable packaging** — Charles G. Bradley, Lucia Corsini; 2023  
+OpenAlex ID: https://openalex.org/W4321368297 | DOI: https://doi.org/10.1016/j.spc.2023.02.009
+- **Consumer interest and willingness to pay for in-bulk products with reusable packaging options** — Valérie Patreau, Sophie Bernard, Justin Leroux, Marie Bellemare, J. Morissette; 2023  
+OpenAlex ID: https://openalex.org/W4385298779 | DOI: https://doi.org/10.3389/frsus.2023.1228917
+
+> References and claim-to-source alignment have not been independently verified.
