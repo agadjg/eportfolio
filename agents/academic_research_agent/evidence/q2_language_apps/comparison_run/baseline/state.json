@@ -1,0 +1,844 @@
+{
+  "schema_version": 2,
+  "system": "fixed_search_baseline",
+  "implementation_version": {
+    "git_head": "d846cdf6fd75bfdbf52bf96756112756af1d0511",
+    "source_sha256": "2f2dd5f91c249f74fb145b80eafe19f61c2c9920dbdd1bea32dab9b34ee0e6a1",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "research_question": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+  "queries": [
+    "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+  ],
+  "configuration": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 12,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "retrieval_usd_per_call": 0.0
+  },
+  "adaptive_base_commit": "32fb556e30d59e2a6e995e23b5c464494af7658d",
+  "retrieval_policy": {
+    "work_types": [
+      "article",
+      "book-chapter",
+      "conference-paper",
+      "dissertation",
+      "peer-review",
+      "preprint",
+      "report",
+      "review",
+      "software-paper"
+    ],
+    "has_abstract": true,
+    "max_abstract_words": 300,
+    "selection": "first eligible in query order, then provider rank"
+  },
+  "prompt_sha256": "0b517f0cd2ec06515583288933bdd609a14bddf47a759db4df76db18af8823d3",
+  "search_history": [
+    {
+      "query": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+      "status": "completed",
+      "results_count": 12,
+      "attempts": 1
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "W4398775903",
+      "title": "Investigating Mobile-Assisted Language Learning Apps: Babbel, Memrise, and Duolingo as a Case Study",
+      "abstract": "The market for mobile-assisted language learning (MALL) apps has experienced remarkable growth in recent years, with many learners now relying on these apps to learn languages. However, research on the effectiveness of such language learning tools remains scant. In this study, we provide an adapted app evaluation rubric to fill the gap in the literature. We evaluate three selected apps based on the standards of design, content, and pedagogy, aiming to offer teachers and learners tools and tips for selecting effective language learning apps. We employ qualitative content analysis to examine Babbel, Memrise, and Duolingo. We first analyze the selected apps based on direct contact and then evaluate them using an app evaluation tool adapted for this purpose. The findings show that although they target language learners in general and can help in simply learning basic and intermediate language, MALL apps also offer many features that are beneficial for learners, mainly regarding offline functions, app support, learning goals, learning activities, and gamification. Finally, we propose implications of such results and put forward recommendations for future research.",
+      "authors": [
+        "Mohamed Essafi",
+        "Latifa Belfakir",
+        "Mohammed Moubtassime"
+      ],
+      "publication_year": 2024,
+      "doi": "10.5430/jct.v13n2p197",
+      "work_type": "article",
+      "cited_by_count": 58,
+      "url": "https://openalex.org/W4398775903",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7154048132",
+      "title": "EFFECTIVENESS OF THE DUOLINGO APP IN LEARNING THE ARABIC LANGUAGE: APPROACHES AND ANALYSIS",
+      "abstract": "This article provides an in-depth analysis of the methods for assessing the effectiveness of using the Duolingo mobile application in the process of teaching Arabic. In particular, in the development of digital technologies, the features of educational applications based on gamification and interactive, interesting approaches to the development of students’ language skills are highlighted. In addition, the learning outcomes, motivation, and activity of students using the Duolingo application and traditional teaching methods are compared using tests and data obtained from practical experience. This article contributes to enriching innovative strategies in Arabic language pedagogy and offers teachers scientifically based recommendations for more effective integration of technologies.",
+      "authors": [
+        "Zakhro UTKIROVA"
+      ],
+      "publication_year": 2026,
+      "doi": "10.57033/mijournals-2026-5-0085",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7154048132",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3190536530",
+      "title": "Gamification in mobile-assisted language learning: a systematic review of Duolingo literature from public release of 2012 to early 2020",
+      "abstract": "More than 300 million people use the gamified mobile-assisted language learning (MALL) application (app) Duolingo. The challenging tasks, reward incentives, systematic levels, and the ranking of users according to their achievements are just some of the elements that demonstrate strong gamification elements within this popular language learning application. This application’s pervasive reach, flexible functionality, and freemium business model has brought significant attention to gamification in MALL. The present systematic review aims to summarize different methods, frameworks, settings, and research samples used to assess Duolingo’s design and impact on various learning outcomes. We carried out a complete database search for articles focused on the issues of design, application, and pedagogies in the use of Duolingo. Three hundred and sixty-seven records were initially found, and 35 of those were selected for final inclusion based on language choice, theoretical frameworks, design, sampling, data collection, and analyses (see Appendix 1 for full list). The results indicated that the majority of research from 2012-2020 was design-focused, quantitative in nature, and used non-probability sampling methods. The focus on app design marks an emphasis on the creation of tools rather than the process and outcomes of language learning from using these tools. Additional results revealed preferences for performance-based research questions, for English as language of choice in research, and for the USA as the most prominent context for Duolingo research studies. Furthermore, our review highlights research gaps specific to Duolingo, yet generalizable to other MALL applications. The results are useful to researchers seeking to assess, evaluate, and understand MALL, gamification, and Duolingo as well as to practitioners interested in utilizing MALL in formal and informal learning environments.",
+      "authors": [
+        "Mitchell Shortt",
+        "Shantanu Tilak",
+        "Irina Kuznetcova",
+        "Bethany Martens",
+        "Babatunde Akinkuolie"
+      ],
+      "publication_year": 2021,
+      "doi": "10.1080/09588221.2021.1933540",
+      "work_type": "review",
+      "cited_by_count": 751,
+      "url": "https://openalex.org/W3190536530",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4224330647",
+      "title": "When Gamification Spoils Your Learning: A Qualitative Case Study of Gamification Misuse in a Language-Learning App",
+      "abstract": "More and more learning apps like Duolingo are using some form of gamification (e.g., badges, points, and leaderboards) to enhance user learning. However, they are not always successful. Gamification misuse is a phenomenon that occurs when users become too fixated on gamification and get distracted from learning. This undesirable phenomenon wastes users' precious time and negatively impacts their learning performance. However, there has been little research in the literature to understand gamification misuse and inform future gamification designs. Therefore, this paper aims to fill this knowledge gap by conducting the first extensive qualitative research on gamification misuse in a popular learning app called Duolingo. Duolingo is currently the world's most downloaded learning app used to learn languages. This study consists of two phases: (I)a content analysis of data from Duolingo forums (from the past nine years) and (II)semi-structured interviews with 15 international Duolingo users. Our research contributes to the Human-Computer Interaction (HCI) and Learning at Scale ([email protected]) research communities in three ways: (1) elaborating the ramifications of gamification misuse on user learning, well-being, and ethics, (2) identifying the most common reasons for gamification misuse (e.g., competitiveness, overindulgence in playfulness, and herding), and (3) providing designers with practical suggestions to prevent (or mitigate) the occurrence of gamification misuse in their future designs of gamified learning apps.",
+      "authors": [
+        "Reza Hadi Mogavi",
+        "Bingcan Guo",
+        "Yuanhao Zhang",
+        "Ehsan-Ul Haq",
+        "Pan Hui",
+        "Xiaojuan Ma"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1145/3491140.3528274",
+      "work_type": "conference-paper",
+      "cited_by_count": 148,
+      "url": "https://openalex.org/W4224330647",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4393118245",
+      "title": "Improve speaking skills with Duolingo’s mobile game-based language learning",
+      "abstract": "The purpose of this research is to evaluate the effectiveness of Duolingo's game-based methodology in improving speaking proficiency within mobile language learning, while also examining the specific attributes and strategies contributing to its success and exploring implications for language education and learner optimization. Given the growing prevalence of mobile language learning platforms, the research meticulously scrutinizes the specific attributes and strategies employed by Duolingo that contribute to the refinement of oral fluency. This study employs a mixed methods design, integrating phenomenological and experimental approaches through a pre, post and attainment speaking tests with a control group design supported with metaphorical perceptions. The findings underscore the pivotal role of assimilating technological advancements and gamified pedagogical approaches within language education to expedite effective intercultural communication across multifarious linguistic landscapes. Furthermore, the results emphasize the importance of continuously adapting language learning methodologies to leverage emerging technologies and gamification strategies in order to foster effective communication skills in diverse linguistic contexts. The implications for prospective inquiries advocate for longitudinal investigations delving into the enduring implications of mobile game-based language learning on comprehensive linguistic acquisition, necessitating comparative inquiries to ascertain the comparative efficacy of diverse mobile applications in fostering distinct language proficiencies. Additionally, probing the influence of individual learner attributes and predilections in optimizing the utilization of mobile language learning applications could yield valuable insights for tailoring language acquisition paradigms.",
+      "authors": [
+        "İbrahim Yaşar Kazu",
+        "Murat Kuvvetli"
+      ],
+      "publication_year": 2024,
+      "doi": "10.20448/edu.v10i1.5488",
+      "work_type": "article",
+      "cited_by_count": 42,
+      "url": "https://openalex.org/W4393118245",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2611876498",
+      "title": "Evaluating Language-learning Mobile Apps for Second-language Learners",
+      "abstract": "As mobile technologies become more affordable and more advanced in function, researchers suggest that using mobile apps to assist English language learning are appropriate. This three-step evaluation study (designing a theory-driven rubric, selecting apps, and evaluating the apps) aims to investigate and evaluate the affordances of English language learning mobile apps for adult learners. The results of this evaluation study contribute to the literature of mobile learning targeting adult learners, and also broaden the knowledge body of integrating mobile learning into English Language Learning (ELL) classes.",
+      "authors": [
+        "Xiaojun Chen"
+      ],
+      "publication_year": 2016,
+      "doi": "10.18785/jetde.0902.03",
+      "work_type": "article",
+      "cited_by_count": 90,
+      "url": "https://openalex.org/W2611876498",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7250614534",
+      "title": "Gamification and Motivation in Language Learning: An Investigation of Duolingo",
+      "abstract": "open",
+      "authors": [
+        "Francesca Cecchin"
+      ],
+      "publication_year": 2025,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7250614534",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2514897959",
+      "title": "A Trainable Spaced Repetition Model for Language Learning",
+      "abstract": "We present half-life regression (HLR), a novel model for spaced repetition practice with applications to second language acquisition.HLR combines psycholinguistic theory with modern machine learning techniques, indirectly estimating the \"halflife\" of a word or concept in a student's long-term memory. We use data from Duolingo -a popular online language learning application -to fit HLR models, reducing error by 45%+ compared to several baselines at predicting student recall rates.HLR model weights also shed light on which linguistic concepts are systematically challenging for second language learners. Finally, HLR was able to improve Duolingo daily student engagement by 12% in an operational user study.",
+      "authors": [
+        "Burr Settles",
+        "Brendan Meeder"
+      ],
+      "publication_year": 2016,
+      "doi": "10.18653/v1/p16-1174",
+      "work_type": "conference-paper",
+      "cited_by_count": 433,
+      "url": "https://openalex.org/W2514897959",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4415829824",
+      "title": "Duolingo, autonomy, and motivation: Perceptions about third language learning by language experts",
+      "abstract": "In recent years, the use of technology has become an important part of language learning and the development and improvement of learner autonomy and motivation. Moreover, it has been found that learning a third language is easier for those who are already proficient in a second language, as they have developed linguistic and cognitive skills that facilitate the acquisition of new languages. Furthermore, if the student has theoretical training in language acquisition, their learning process is expected to be even more effective. This study explores how individuals with a background in language acquisition and teaching make use of technology, specifically the language learning app Duolingo, to learn a third language. Following a qualitative approach, the perceptions and practices of 19 participants with a Bachelor’s, Master’s, or Doctorate degrees in language acquisition, teaching, or similar areas were explored. Data were collected through questionnaires and interviews and were analyzed using the Constant Comparative Method. Findings suggest that, while Duolingo promotes autonomy, those who complemented their learning with real-life interactions made more progress than those who relied solely on the app. Thus, technology is a valuable tool, but it should be combined with other strategies to improve the acquisition of a third language.",
+      "authors": [
+        "Lizette Drusila Flores Delgado",
+        "Ana Cecilia Villarreal Ballesteros",
+        "Irlanda Olave Moreno"
+      ],
+      "publication_year": 2025,
+      "doi": "10.33010/ie_rie_rediech.v16i0.2514",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W4415829824",
+      "provider_rank": 9,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7225415795",
+      "title": "Beyond the Textbook: Duolingo-Supported English Language Learning",
+      "abstract": "Mobile applications with a gamified approach can provide new opportunities for the improvement of English language learning in education. However, the evidence around their contribution to the achievement of students at the primary level of school education in Indian classroom contexts is relatively limited. This study analysed the relation between the use of Duolingo-supported instruction and English language achievement of 5th-Grade students from a semi-urban school in Uttar Pradesh, India. The quasi-experimental pre-test, post-test control group design was used with an experimental and control group consisting of 30 students each. The experimental group was taught English regularly through Duolingo-supported activities, while the control group was taught English through a traditional textbook-based approach. A researcher-designed English Language Achievement Test (ELAT) with high internal consistency (α=0.92) was administered to collect data. The results of the study revealed that the mean for the experimental group was higher (M = 39.26, SD = 6.28) than the control group (M = 26.43, SD = 4.05), with a statistically significant difference (p<0.001). The findings indicate that the Duolingo-supported classroom with teacher guidance could enhance English language achievement among learners and highlight the substantial potential of a gamification approach in educational settings.",
+      "authors": [
+        "Gunjan"
+      ],
+      "publication_year": 2026,
+      "doi": "10.5281/zenodo.24006594",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7225415795",
+      "provider_rank": 10,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4297581025",
+      "title": "VOCABULARY ACQUISITION USING DUOLINGO IN FRENCH LANGUAGE LEARNING: A MALAYSIAN CONTEXT",
+      "abstract": "Vocabulary can be considered as the foundation to develop overall target language proficiency. Having a rich vocabulary would mean better performance in the four language skills. However, general in-class activities are insufficient for effective vocabulary acquisition to occur. Limited vocabulary learned through in-class activities might halt the occurrence of effective language learning. With that in mind, this study aims to explore the use of Duolingo in acquiring vocabulary of French language. For this purpose, 21 students from Basic French 1 class in Universiti Kebangsaan Malaysia volunteered to use this app for 8 weeks. 3 instruments were used in collecting data: online interviews, tests and observations. The online interview was used to elicit the students’ perception towards the app, whereas the tests were administered thrice to measure their performances in vocabulary acquisition. Observations were also carried out thrice to monitor their learning process. The findings reported that the students had positive perceptions towards Duolingo. They claimed it to be user-friendly, convenient, and entertaining. The tests results showed an improvement in terms of French vocabulary acquisition and it was found that Duolingo used multiple ways in presenting and teaching French vocabulary. This study showed that Duolingo can be used in building and developing French vocabulary outside the classroom walls. It is also beneficial in complementing French language classes to help students build their confidence in using the language. Further studies are also needed to investigate the usage of Duolingo in learning different aspects of language such as grammar or communication amongst learners of French in Malaysia.",
+      "authors": [
+        "Suziana Mat Saad",
+        "Nur Ameera Abdul Rahim"
+      ],
+      "publication_year": 2022,
+      "doi": "10.17576/ebangi.2022.1902.15",
+      "work_type": "article",
+      "cited_by_count": 8,
+      "url": "https://openalex.org/W4297581025",
+      "provider_rank": 11,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4391760515",
+      "title": "THE IMPACT OF DUOLINGO TECHNOLOGY IN ENGLISH LANGUAGE LEARNING ON STUDENTS' ACHIEVEMENT",
+      "abstract": "Consequences of tech-Based Applications on English Learning a Language: A Case Study of Duolingo what part does technology play in the field pertaining to the English language learning has experienced a notable surge in importance within contemporary society. Duolingo provides a novel methodology for enhancing interactive and autonomous language acquisition. The utilisation technical means in language learning within the context of Indonesia presents a range of pertinent concerns. The primary objective of this study is to examine the influence of Duolingo technology on individuals' levels of English proficiency. The study additionally exhibits a profound dedication to meticulous research methodologies and ethical principles. Ensuring the respect of study participants' rights and security is achieved through the voluntary involvement of students and the acquisition of consent from the school. In summary, this study significantly enhances our comprehension of the correlation between the utilisation of technology in the context of English language acquisition and academic performance among high school students. The study employs a rigorous experimental methodology to establish a solid empirical basis for advocating the use of technology-based apps in the context of English language acquisition. The consequences of this phenomenon have the potential to influence educational policies and pedagogical approaches in order to improve students' competency in the English language, equipping them with the necessary skills to tackle future global challenges.",
+      "authors": [
+        "M Mulyani",
+        "Suryadi Suryadi"
+      ],
+      "publication_year": 2023,
+      "doi": "10.22202/tus.2023.v9i4.7628",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "url": "https://openalex.org/W4391760515",
+      "provider_rank": 12,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "selected_publications": [
+    {
+      "publication_id": "W4398775903",
+      "title": "Investigating Mobile-Assisted Language Learning Apps: Babbel, Memrise, and Duolingo as a Case Study",
+      "abstract": "The market for mobile-assisted language learning (MALL) apps has experienced remarkable growth in recent years, with many learners now relying on these apps to learn languages. However, research on the effectiveness of such language learning tools remains scant. In this study, we provide an adapted app evaluation rubric to fill the gap in the literature. We evaluate three selected apps based on the standards of design, content, and pedagogy, aiming to offer teachers and learners tools and tips for selecting effective language learning apps. We employ qualitative content analysis to examine Babbel, Memrise, and Duolingo. We first analyze the selected apps based on direct contact and then evaluate them using an app evaluation tool adapted for this purpose. The findings show that although they target language learners in general and can help in simply learning basic and intermediate language, MALL apps also offer many features that are beneficial for learners, mainly regarding offline functions, app support, learning goals, learning activities, and gamification. Finally, we propose implications of such results and put forward recommendations for future research.",
+      "authors": [
+        "Mohamed Essafi",
+        "Latifa Belfakir",
+        "Mohammed Moubtassime"
+      ],
+      "publication_year": 2024,
+      "doi": "10.5430/jct.v13n2p197",
+      "work_type": "article",
+      "cited_by_count": 58,
+      "url": "https://openalex.org/W4398775903",
+      "provider_rank": 1,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7154048132",
+      "title": "EFFECTIVENESS OF THE DUOLINGO APP IN LEARNING THE ARABIC LANGUAGE: APPROACHES AND ANALYSIS",
+      "abstract": "This article provides an in-depth analysis of the methods for assessing the effectiveness of using the Duolingo mobile application in the process of teaching Arabic. In particular, in the development of digital technologies, the features of educational applications based on gamification and interactive, interesting approaches to the development of students’ language skills are highlighted. In addition, the learning outcomes, motivation, and activity of students using the Duolingo application and traditional teaching methods are compared using tests and data obtained from practical experience. This article contributes to enriching innovative strategies in Arabic language pedagogy and offers teachers scientifically based recommendations for more effective integration of technologies.",
+      "authors": [
+        "Zakhro UTKIROVA"
+      ],
+      "publication_year": 2026,
+      "doi": "10.57033/mijournals-2026-5-0085",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7154048132",
+      "provider_rank": 2,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W3190536530",
+      "title": "Gamification in mobile-assisted language learning: a systematic review of Duolingo literature from public release of 2012 to early 2020",
+      "abstract": "More than 300 million people use the gamified mobile-assisted language learning (MALL) application (app) Duolingo. The challenging tasks, reward incentives, systematic levels, and the ranking of users according to their achievements are just some of the elements that demonstrate strong gamification elements within this popular language learning application. This application’s pervasive reach, flexible functionality, and freemium business model has brought significant attention to gamification in MALL. The present systematic review aims to summarize different methods, frameworks, settings, and research samples used to assess Duolingo’s design and impact on various learning outcomes. We carried out a complete database search for articles focused on the issues of design, application, and pedagogies in the use of Duolingo. Three hundred and sixty-seven records were initially found, and 35 of those were selected for final inclusion based on language choice, theoretical frameworks, design, sampling, data collection, and analyses (see Appendix 1 for full list). The results indicated that the majority of research from 2012-2020 was design-focused, quantitative in nature, and used non-probability sampling methods. The focus on app design marks an emphasis on the creation of tools rather than the process and outcomes of language learning from using these tools. Additional results revealed preferences for performance-based research questions, for English as language of choice in research, and for the USA as the most prominent context for Duolingo research studies. Furthermore, our review highlights research gaps specific to Duolingo, yet generalizable to other MALL applications. The results are useful to researchers seeking to assess, evaluate, and understand MALL, gamification, and Duolingo as well as to practitioners interested in utilizing MALL in formal and informal learning environments.",
+      "authors": [
+        "Mitchell Shortt",
+        "Shantanu Tilak",
+        "Irina Kuznetcova",
+        "Bethany Martens",
+        "Babatunde Akinkuolie"
+      ],
+      "publication_year": 2021,
+      "doi": "10.1080/09588221.2021.1933540",
+      "work_type": "review",
+      "cited_by_count": 751,
+      "url": "https://openalex.org/W3190536530",
+      "provider_rank": 3,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4224330647",
+      "title": "When Gamification Spoils Your Learning: A Qualitative Case Study of Gamification Misuse in a Language-Learning App",
+      "abstract": "More and more learning apps like Duolingo are using some form of gamification (e.g., badges, points, and leaderboards) to enhance user learning. However, they are not always successful. Gamification misuse is a phenomenon that occurs when users become too fixated on gamification and get distracted from learning. This undesirable phenomenon wastes users' precious time and negatively impacts their learning performance. However, there has been little research in the literature to understand gamification misuse and inform future gamification designs. Therefore, this paper aims to fill this knowledge gap by conducting the first extensive qualitative research on gamification misuse in a popular learning app called Duolingo. Duolingo is currently the world's most downloaded learning app used to learn languages. This study consists of two phases: (I)a content analysis of data from Duolingo forums (from the past nine years) and (II)semi-structured interviews with 15 international Duolingo users. Our research contributes to the Human-Computer Interaction (HCI) and Learning at Scale ([email protected]) research communities in three ways: (1) elaborating the ramifications of gamification misuse on user learning, well-being, and ethics, (2) identifying the most common reasons for gamification misuse (e.g., competitiveness, overindulgence in playfulness, and herding), and (3) providing designers with practical suggestions to prevent (or mitigate) the occurrence of gamification misuse in their future designs of gamified learning apps.",
+      "authors": [
+        "Reza Hadi Mogavi",
+        "Bingcan Guo",
+        "Yuanhao Zhang",
+        "Ehsan-Ul Haq",
+        "Pan Hui",
+        "Xiaojuan Ma"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1145/3491140.3528274",
+      "work_type": "conference-paper",
+      "cited_by_count": 148,
+      "url": "https://openalex.org/W4224330647",
+      "provider_rank": 4,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W4393118245",
+      "title": "Improve speaking skills with Duolingo’s mobile game-based language learning",
+      "abstract": "The purpose of this research is to evaluate the effectiveness of Duolingo's game-based methodology in improving speaking proficiency within mobile language learning, while also examining the specific attributes and strategies contributing to its success and exploring implications for language education and learner optimization. Given the growing prevalence of mobile language learning platforms, the research meticulously scrutinizes the specific attributes and strategies employed by Duolingo that contribute to the refinement of oral fluency. This study employs a mixed methods design, integrating phenomenological and experimental approaches through a pre, post and attainment speaking tests with a control group design supported with metaphorical perceptions. The findings underscore the pivotal role of assimilating technological advancements and gamified pedagogical approaches within language education to expedite effective intercultural communication across multifarious linguistic landscapes. Furthermore, the results emphasize the importance of continuously adapting language learning methodologies to leverage emerging technologies and gamification strategies in order to foster effective communication skills in diverse linguistic contexts. The implications for prospective inquiries advocate for longitudinal investigations delving into the enduring implications of mobile game-based language learning on comprehensive linguistic acquisition, necessitating comparative inquiries to ascertain the comparative efficacy of diverse mobile applications in fostering distinct language proficiencies. Additionally, probing the influence of individual learner attributes and predilections in optimizing the utilization of mobile language learning applications could yield valuable insights for tailoring language acquisition paradigms.",
+      "authors": [
+        "İbrahim Yaşar Kazu",
+        "Murat Kuvvetli"
+      ],
+      "publication_year": 2024,
+      "doi": "10.20448/edu.v10i1.5488",
+      "work_type": "article",
+      "cited_by_count": 42,
+      "url": "https://openalex.org/W4393118245",
+      "provider_rank": 5,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2611876498",
+      "title": "Evaluating Language-learning Mobile Apps for Second-language Learners",
+      "abstract": "As mobile technologies become more affordable and more advanced in function, researchers suggest that using mobile apps to assist English language learning are appropriate. This three-step evaluation study (designing a theory-driven rubric, selecting apps, and evaluating the apps) aims to investigate and evaluate the affordances of English language learning mobile apps for adult learners. The results of this evaluation study contribute to the literature of mobile learning targeting adult learners, and also broaden the knowledge body of integrating mobile learning into English Language Learning (ELL) classes.",
+      "authors": [
+        "Xiaojun Chen"
+      ],
+      "publication_year": 2016,
+      "doi": "10.18785/jetde.0902.03",
+      "work_type": "article",
+      "cited_by_count": 90,
+      "url": "https://openalex.org/W2611876498",
+      "provider_rank": 6,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W7250614534",
+      "title": "Gamification and Motivation in Language Learning: An Investigation of Duolingo",
+      "abstract": "open",
+      "authors": [
+        "Francesca Cecchin"
+      ],
+      "publication_year": 2025,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "url": "https://openalex.org/W7250614534",
+      "provider_rank": 7,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    },
+    {
+      "publication_id": "W2514897959",
+      "title": "A Trainable Spaced Repetition Model for Language Learning",
+      "abstract": "We present half-life regression (HLR), a novel model for spaced repetition practice with applications to second language acquisition.HLR combines psycholinguistic theory with modern machine learning techniques, indirectly estimating the \"halflife\" of a word or concept in a student's long-term memory. We use data from Duolingo -a popular online language learning application -to fit HLR models, reducing error by 45%+ compared to several baselines at predicting student recall rates.HLR model weights also shed light on which linguistic concepts are systematically challenging for second language learners. Finally, HLR was able to improve Duolingo daily student engagement by 12% in an operational user study.",
+      "authors": [
+        "Burr Settles",
+        "Brendan Meeder"
+      ],
+      "publication_year": 2016,
+      "doi": "10.18653/v1/p16-1174",
+      "work_type": "conference-paper",
+      "cited_by_count": 433,
+      "url": "https://openalex.org/W2514897959",
+      "provider_rank": 8,
+      "retrieved_by_queries": [
+        "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+      ],
+      "missing_abstract": false
+    }
+  ],
+  "excluded": [
+    {
+      "publication_id": "W4415829824",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W7225415795",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4297581025",
+      "reason": "selection_limit"
+    },
+    {
+      "publication_id": "W4391760515",
+      "reason": "selection_limit"
+    }
+  ],
+  "synthesis": {
+    "claims": [
+      {
+        "text": "The supplied evidence suggests Duolingo and other language-learning apps may support some learning, but the strength of evidence varies: an app evaluation says the apps can help with basic and intermediate learning, while a Duolingo speaking study reports pre/post and control-group testing but its abstract does not provide the outcome estimates or enough detail to quantify the effect.",
+        "citation_ids": [
+          "W4398775903",
+          "W4393118245"
+        ]
+      },
+      {
+        "text": "Evidence about outcomes is not uniformly positive. A qualitative study of Duolingo users describes gamification misuse as distracting users from learning and negatively affecting performance; this is a reported user experience, not a causal estimate of the app’s overall effect.",
+        "citation_ids": [
+          "W4224330647"
+        ]
+      },
+      {
+        "text": "A systematic review of Duolingo research published from 2012 to early 2020 found that most included studies focused on app design rather than the process and outcomes of learning, and that studies commonly used quantitative methods and non-probability samples.",
+        "citation_ids": [
+          "W3190536530"
+        ]
+      },
+      {
+        "text": "A Duolingo-based spaced-repetition model predicted student recall rates more accurately than several baselines and improved daily engagement in an operational user study. These findings concern a particular model and engagement as well as recall prediction; they do not establish the overall effect of using language-learning apps on language proficiency.",
+        "citation_ids": [
+          "W2514897959"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not give effect sizes, detailed test results, or sufficient study-design information to judge the magnitude and robustness of Duolingo’s association with language-learning outcomes, including the reported speaking study.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132"
+        ]
+      },
+      {
+        "text": "The review reports that outcome-focused research was less common than design-focused work in its included Duolingo literature; its abstract also notes preferences for English-language research and US contexts. These are gaps in the reviewed sample, not evidence that such studies are absent from the wider literature.",
+        "citation_ids": [
+          "W3190536530"
+        ]
+      },
+      {
+        "text": "The supplied abstracts provide little comparative evidence across apps, languages, learner groups, or longer-term outcomes. The speaking-study abstract itself calls for longitudinal and comparative research and investigation of learner attributes.",
+        "citation_ids": [
+          "W4393118245",
+          "W4398775903"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "This is a preliminary synthesis of supplied titles, metadata, and abstracts only; the abstracts do not consistently report methods and results in enough detail for appraisal or effect estimation.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132",
+          "W4398775903"
+        ]
+      },
+      {
+        "text": "Several supplied publications evaluate app features or affordances rather than measured learning outcomes, so they cannot directly establish whether app use improves proficiency.",
+        "citation_ids": [
+          "W4398775903",
+          "W2611876498"
+        ]
+      },
+      {
+        "text": "The abstract for the 2025 publication on gamification and motivation contains only the word “open,” so it provides no usable findings for this question.",
+        "citation_ids": [
+          "W7250614534"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": true,
+    "assessment": {
+      "text": "The sample supports a qualified answer: app use is associated in some supplied studies with reported learning-related outcomes, including basic/intermediate learning, speaking assessment, and recall, while qualitative evidence also describes distraction from learning. However, the abstracts do not support a general or quantified conclusion about the effect of using Duolingo or similar apps on language proficiency, and the reported associations should not be treated as causal.",
+      "citation_ids": [
+        "W4398775903",
+        "W4393118245",
+        "W4224330647",
+        "W2514897959",
+        "W3190536530"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies should report detailed outcome measures and effect estimates, use designs that can distinguish app-related change from other influences, and assess outcomes over longer periods; these needs are consistent with the limited outcome detail in the supplied abstracts and the review’s finding that much research emphasized design.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132",
+          "W3190536530"
+        ]
+      },
+      {
+        "text": "Future comparative work could examine different apps, language proficiencies, and learner characteristics, as the speaking-study abstract explicitly identifies these as areas for further inquiry.",
+        "citation_ids": [
+          "W4393118245"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "api_calls": 2,
+    "tokens_used": 3948,
+    "retrieval_calls": 1,
+    "synthesis_calls": 1,
+    "input_tokens": 2917,
+    "output_tokens": 1031,
+    "usage_complete": true,
+    "estimated_input_tokens_upper": 15681,
+    "runtime_seconds": 9.834451,
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0008072,
+      "retrieval": 0.0,
+      "total": 0.0008072
+    }
+  },
+  "verification": {
+    "status": "needs_human_review",
+    "human_review_required": true,
+    "citation_existence": "pass",
+    "reference_metadata": "copied_from_selected_snapshot",
+    "claim_support": "not_checked",
+    "online_reference_lookup": "not_performed",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "kind": "claims",
+        "text": "The supplied evidence suggests Duolingo and other language-learning apps may support some learning, but the strength of evidence varies: an app evaluation says the apps can help with basic and intermediate learning, while a Duolingo speaking study reports pre/post and control-group testing but its abstract does not provide the outcome estimates or enough detail to quantify the effect.",
+        "citation_ids": [
+          "W4398775903",
+          "W4393118245"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C2",
+        "kind": "claims",
+        "text": "Evidence about outcomes is not uniformly positive. A qualitative study of Duolingo users describes gamification misuse as distracting users from learning and negatively affecting performance; this is a reported user experience, not a causal estimate of the app’s overall effect.",
+        "citation_ids": [
+          "W4224330647"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C3",
+        "kind": "claims",
+        "text": "A systematic review of Duolingo research published from 2012 to early 2020 found that most included studies focused on app design rather than the process and outcomes of learning, and that studies commonly used quantitative methods and non-probability samples.",
+        "citation_ids": [
+          "W3190536530"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C4",
+        "kind": "claims",
+        "text": "A Duolingo-based spaced-repetition model predicted student recall rates more accurately than several baselines and improved daily engagement in an operational user study. These findings concern a particular model and engagement as well as recall prediction; they do not establish the overall effect of using language-learning apps on language proficiency.",
+        "citation_ids": [
+          "W2514897959"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C5",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts do not give effect sizes, detailed test results, or sufficient study-design information to judge the magnitude and robustness of Duolingo’s association with language-learning outcomes, including the reported speaking study.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C6",
+        "kind": "evidence_gaps",
+        "text": "The review reports that outcome-focused research was less common than design-focused work in its included Duolingo literature; its abstract also notes preferences for English-language research and US contexts. These are gaps in the reviewed sample, not evidence that such studies are absent from the wider literature.",
+        "citation_ids": [
+          "W3190536530"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C7",
+        "kind": "evidence_gaps",
+        "text": "The supplied abstracts provide little comparative evidence across apps, languages, learner groups, or longer-term outcomes. The speaking-study abstract itself calls for longitudinal and comparative research and investigation of learner attributes.",
+        "citation_ids": [
+          "W4393118245",
+          "W4398775903"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C8",
+        "kind": "limitations",
+        "text": "This is a preliminary synthesis of supplied titles, metadata, and abstracts only; the abstracts do not consistently report methods and results in enough detail for appraisal or effect estimation.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132",
+          "W4398775903"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C9",
+        "kind": "limitations",
+        "text": "Several supplied publications evaluate app features or affordances rather than measured learning outcomes, so they cannot directly establish whether app use improves proficiency.",
+        "citation_ids": [
+          "W4398775903",
+          "W2611876498"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C10",
+        "kind": "limitations",
+        "text": "The abstract for the 2025 publication on gamification and motivation contains only the word “open,” so it provides no usable findings for this question.",
+        "citation_ids": [
+          "W7250614534"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C11",
+        "kind": "recommendations",
+        "text": "Future studies should report detailed outcome measures and effect estimates, use designs that can distinguish app-related change from other influences, and assess outcomes over longer periods; these needs are consistent with the limited outcome detail in the supplied abstracts and the review’s finding that much research emphasized design.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132",
+          "W3190536530"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C12",
+        "kind": "recommendations",
+        "text": "Future comparative work could examine different apps, language proficiencies, and learner characteristics, as the speaking-study abstract explicitly identifies these as areas for further inquiry.",
+        "citation_ids": [
+          "W4393118245"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      },
+      {
+        "claim_id": "C13",
+        "kind": "assessment",
+        "text": "The sample supports a qualified answer: app use is associated in some supplied studies with reported learning-related outcomes, including basic/intermediate learning, speaking assessment, and recall, while qualitative evidence also describes distraction from learning. However, the abstracts do not support a general or quantified conclusion about the effect of using Duolingo or similar apps on language proficiency, and the reported associations should not be treated as causal.",
+        "citation_ids": [
+          "W4398775903",
+          "W4393118245",
+          "W4224330647",
+          "W2514897959",
+          "W3190536530"
+        ],
+        "citation_existence": "pass",
+        "claim_support": "not_checked"
+      }
+    ],
+    "metadata_consistency": [
+      {
+        "publication_id": "W4398775903",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W7154048132",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W3190536530",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4224330647",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W4393118245",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2611876498",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W7250614534",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "not_available",
+        "status": "pass"
+      },
+      {
+        "publication_id": "W2514897959",
+        "missing_fields": [],
+        "mismatched_fields": [],
+        "doi_status": "present",
+        "status": "pass"
+      }
+    ],
+    "selection_valid": true,
+    "report_structure": "pass",
+    "mechanical_checks_passed": true,
+    "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+    "report_sha256": "59236dcd92a06f5b20ca9798f05ad992cde6163ead302035387488d17784043c"
+  },
+  "evidence_outcome": {
+    "insufficient_evidence": false,
+    "evidence_gaps": [
+      {
+        "text": "The supplied abstracts do not give effect sizes, detailed test results, or sufficient study-design information to judge the magnitude and robustness of Duolingo’s association with language-learning outcomes, including the reported speaking study.",
+        "citation_ids": [
+          "W4393118245",
+          "W7154048132"
+        ]
+      },
+      {
+        "text": "The review reports that outcome-focused research was less common than design-focused work in its included Duolingo literature; its abstract also notes preferences for English-language research and US contexts. These are gaps in the reviewed sample, not evidence that such studies are absent from the wider literature.",
+        "citation_ids": [
+          "W3190536530"
+        ]
+      },
+      {
+        "text": "The supplied abstracts provide little comparative evidence across apps, languages, learner groups, or longer-term outcomes. The speaking-study abstract itself calls for longitudinal and comparative research and investigation of learner attributes.",
+        "citation_ids": [
+          "W4393118245",
+          "W4398775903"
+        ]
+      }
+    ],
+    "assessment": {
+      "text": "The sample supports a qualified answer: app use is associated in some supplied studies with reported learning-related outcomes, including basic/intermediate learning, speaking assessment, and recall, while qualitative evidence also describes distraction from learning. However, the abstracts do not support a general or quantified conclusion about the effect of using Duolingo or similar apps on language proficiency, and the reported associations should not be treated as causal.",
+      "citation_ids": [
+        "W4398775903",
+        "W4393118245",
+        "W4224330647",
+        "W2514897959",
+        "W3190536530"
+      ]
+    },
+    "interpretation": "Model assessment, not independently verified. Empty/failed synthesis is not a supported answer."
+  },
+  "limit_compliance": {
+    "api_calls": true,
+    "tokens": true,
+    "selected_publications": true,
+    "iterations": true
+  }
+}

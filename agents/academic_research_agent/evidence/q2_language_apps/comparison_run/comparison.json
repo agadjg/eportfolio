@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-15T14:49:27.093741+00:00",
+  "implementation_version": {
+    "git_head": "d846cdf6fd75bfdbf52bf96756112756af1d0511",
+    "source_sha256": "2f2dd5f91c249f74fb145b80eafe19f61c2c9920dbdd1bea32dab9b34ee0e6a1",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "shared_inputs": {
+    "research_question": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_results_per_query": 3
+  },
+  "adaptive_settings": {
+    "max_iterations": 2,
+    "structured_input": true
+  },
+  "baseline_settings": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 12,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "retrieval_usd_per_call": 0.0,
+    "queries": [
+      "How is the use of language learning apps such as Duolingo associated with language learning outcomes?"
+    ]
+  },
+  "comparison_scope": "Complete workflows; evidence selection and synthesis differ.",
+  "runs": {
+    "adaptive": {
+      "status": "coverage_met",
+      "output_dir": "evidence/q2_language_apps/comparison_run/adaptive",
+      "exit_code": 0,
+      "execution": {
+        "iteration": 1,
+        "api_calls": 6,
+        "tokens_used": 10934,
+        "runtime_seconds": 33.91,
+        "unresolved_subquestion_ids": [],
+        "input_tokens": 8087,
+        "output_tokens": 2847,
+        "retrieval_calls": 2,
+        "usage_complete": true,
+        "call_log": [
+          {
+            "stage": "planner_initial",
+            "model": "gpt-6-luna",
+            "input_tokens": 1111,
+            "output_tokens": 416
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 2404,
+            "output_tokens": 772
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 1362,
+            "output_tokens": 389
+          },
+          {
+            "stage": "assessment",
+            "model": "gpt-6-luna",
+            "input_tokens": 3210,
+            "output_tokens": 1270
+          }
+        ],
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.0022321999999999997,
+          "retrieval": 0.0,
+          "total": 0.0022321999999999997
+        },
+        "status": "coverage_met"
+      },
+      "state_path": "evidence/q2_language_apps/comparison_run/adaptive/research_state_20261215_155001_094848.json",
+      "report_path": "evidence/q2_language_apps/comparison_run/adaptive/report.txt",
+      "human_review_path": "evidence/q2_language_apps/comparison_run/adaptive/human_review.csv"
+    },
+    "baseline": {
+      "status": "completed",
+      "output_dir": "evidence/q2_language_apps/comparison_run/baseline",
+      "execution": {
+        "status": "completed",
+        "api_calls": 2,
+        "tokens_used": 3948,
+        "retrieval_calls": 1,
+        "synthesis_calls": 1,
+        "input_tokens": 2917,
+        "output_tokens": 1031,
+        "usage_complete": true,
+        "estimated_input_tokens_upper": 15681,
+        "runtime_seconds": 9.834451,
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.0008072,
+          "retrieval": 0.0,
+          "total": 0.0008072
+        }
+      },
+      "state_path": "evidence/q2_language_apps/comparison_run/baseline/state.json",
+      "report_path": "evidence/q2_language_apps/comparison_run/baseline/report.md",
+      "exit_code": 0
+    }
+  },
+  "finished_at": "2026-12-15T14:50:10.945308+00:00"
+}

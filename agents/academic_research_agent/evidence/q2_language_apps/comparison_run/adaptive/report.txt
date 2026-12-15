@@ -1,0 +1,78 @@
+# Preliminary Literature Exploration Report
+
+> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.
+
+## 1. Research Question
+
+How is the use of language learning apps such as Duolingo associated with language learning outcomes?
+
+## 2. Research Plan
+
+- **subq1:** How is use of language learning apps, including Duolingo, associated with language learning outcomes across different outcome measures and study designs?
+- **subq2:** How do patterns of language learning app use, including use of Duolingo, relate to language learning outcomes, and what factors may account for variation in these associations?
+
+## 3. Evidence Coverage and Execution
+
+- **Execution status:** `coverage_met`
+- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.
+- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.
+- **subq1:** 3 publication(s) — Meets minimum
+- **subq2:** 2 publication(s) — Meets minimum
+- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.
+- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0022, retrieval $0.0000, total $0.0022 (USD)
+
+## 4. Cross-Publication Evidence Assessment
+
+Assessment status: `completed`
+
+### Research findings
+
+- In a three-month study of 48 independent learners, about 27 hours of Duolingo Spanish use was accompanied by significant improvement across general proficiency and receptive and productive measures, including reading, writing, listening, speaking, vocabulary, grammar, and pronunciation. This is evidence of change during app use, not by itself proof that the app caused the gains. [https://openalex.org/W4413183846]
+- Controlled intervention studies report mixed, outcome-specific findings. In Chinese university EFL students, a randomized Duolingo reading intervention showed a significant group effect for reading comprehension, but no significant group-by-time interaction and no significant between-group difference in reading self-efficacy. A separate randomized study of Duolingo-based AI instruction reported greater speaking-skill improvement than traditional instruction and higher speaking self-regulation in the intervention group. [https://openalex.org/W4416949915, https://openalex.org/W4388232946]
+- Usage-related factors were associated with growth in the independent-learner study: session completion, accuracy rate, and positive user experience were linked to observed improvement. The abstracts do not establish that these factors caused the gains. [https://openalex.org/W4413183846]
+- The reading-intervention interviews described enhanced motivation and engagement, but these reported experiences should not be treated as equivalent to measured language-learning outcomes. [https://openalex.org/W4416949915]
+
+### Evidence gaps
+
+- Within this sample, evidence on how different amounts or patterns of app use relate to outcomes is limited: the independent-learner study links completion and accuracy to growth, while the reading and AI-instruction abstracts do not report outcome associations by usage intensity or pattern. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]
+- The retrieved abstracts provide little basis for comparing Duolingo with other apps or determining whether reported associations persist over the long term. The speaking study explicitly calls for longitudinal and cross-app comparisons, and the AI-instruction study identifies long-term effects as unresolved. [https://openalex.org/W4393118245, https://openalex.org/W4388232946]
+- One publication evaluates Babbel, Memrise, and Duolingo through app content and design rather than learner outcome measurements; its claims that apps may help with basic and intermediate learning therefore do not supply direct outcome evidence for this question. [https://openalex.org/W4398775903]
+
+### Evidence limitations
+
+- The independent-learner findings come from one Spanish course, a sample of 48, and a three-month period; the abstract does not establish how well they generalize to other learners, languages, or settings. [https://openalex.org/W4413183846]
+- The reading and AI-instruction studies concern Chinese university EFL learners and specific instructional interventions, limiting generalization to other populations and forms of app use. In the AI study, Duolingo was part of an AI-based instructional package, so the abstract does not isolate the app’s contribution from the other intervention features. [https://openalex.org/W4416949915, https://openalex.org/W4388232946]
+- The speaking study describes pre-, post-, and attainment tests with a control group but its abstract gives no specific test results or effect estimates, so the magnitude and direction of the measured outcome cannot be assessed from the supplied information. [https://openalex.org/W4393118245]
+
+### Contradictions
+
+None identified in the supplied evidence.
+
+### Future research recommendations
+
+- Future studies could report app-use amount and patterns alongside outcome measures, so associations between usage and learning can be distinguished from intervention effects and learner experience. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]
+- Longer-term and comparative studies across apps, learner groups, and outcome measures would address the limited duration and scope represented in these abstracts; the speaking study also explicitly recommends longitudinal and cross-app inquiry. [https://openalex.org/W4393118245, https://openalex.org/W4388232946, https://openalex.org/W4413183846]
+
+### Evidence sufficiency
+
+Sufficient for a qualified preliminary answer
+- This sample supports a qualified answer: several abstracts report improvements in particular language outcomes during or following Duolingo-based use, and one links usage indicators with growth. Findings vary by outcome, and the reading study’s lack of a significant group-by-time interaction tempers its significant group effect. The evidence does not establish a general causal effect of app use or a consistent relationship across populations, app-use patterns, and study designs. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]
+
+> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.
+
+## 5. Supporting Publications
+
+- **Investigating Mobile-Assisted Language Learning Apps: Babbel, Memrise, and Duolingo as a Case Study** — Mohamed Essafi, Latifa Belfakir, Mohammed Moubtassime; 2024  
+OpenAlex ID: https://openalex.org/W4398775903 | DOI: https://doi.org/10.5430/jct.v13n2p197
+- **The effectiveness of Duolingo in developing receptive and productive language knowledge and proficiency** — Bryan Smith, Xiangying Jiang, Ryan Ernest Peters; 2024  
+OpenAlex ID: https://openalex.org/W4413183846 | DOI: https://doi.org/10.64152/10125/73595
+- **Improve speaking skills with Duolingo’s mobile game-based language learning** — İbrahim Yaşar Kazu, Murat Kuvvetli; 2024  
+OpenAlex ID: https://openalex.org/W4393118245 | DOI: https://doi.org/10.20448/edu.v10i1.5488
+- **Exploring the potential of gamified reading: the effects of duolingo on L2 reading, self-efficacy, and learner experiences in a Chinese university EFL context** — Yang Wei-qin, Zhen Ying; 2025  
+OpenAlex ID: https://openalex.org/W4416949915 | DOI: https://doi.org/10.1186/s40359-025-03180-3
+- **Artificial intelligence-based language learning: illuminating the impact on speaking skills and self-regulation in Chinese EFL context** — Hongliang Qiao, Aruna Zhao; 2023  
+OpenAlex ID: https://openalex.org/W4388232946 | DOI: https://doi.org/10.3389/fpsyg.2023.1255594
+
+- **DOIs with Crossref metadata; a reference check only:** 5 of 5 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 0.
+
+> References and claim-to-source alignment have not been independently verified.

@@ -1,0 +1,470 @@
+{
+  "research_question": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+  "plan": {
+    "research_question": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "How is use of language learning apps, including Duolingo, associated with language learning outcomes across different outcome measures and study designs?"
+      },
+      {
+        "id": "subq2",
+        "question": "How do patterns of language learning app use, including use of Duolingo, relate to language learning outcomes, and what factors may account for variation in these associations?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "mobile-assisted language learning app effectiveness vocabulary proficiency grammar listening speaking empirical study Duolingo",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "language learning app engagement usage intensity adherence learner characteristics outcome gains Duolingo",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The RQ concerns use of language learning apps as the exposure and language learning outcomes as the outcome; Duolingo is an example, not the sole app of interest. I read “outcomes” broadly as measured language learning results, including vocabulary, proficiency, grammar, and receptive or productive skills, without assuming improvement. Subq1 covers the overall association and variation by outcome measurement and study design; subq2 adds the distinct facet of whether usage patterns and learner-related factors help explain variation in associations. The first query adds established terminology (“mobile-assisted language learning”), specific outcome measures, and “empirical study” to retrieve studies measuring app-related learning results. The second adds “engagement,” “usage intensity,” “adherence,” “learner characteristics,” and “outcome gains” to retrieve evidence on variation in app use and its relationship to outcomes. Both queries include Duolingo alongside broader app-related terms."
+  },
+  "plan_history": [
+    {
+      "research_question": "How is the use of language learning apps such as Duolingo associated with language learning outcomes?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "How is use of language learning apps, including Duolingo, associated with language learning outcomes across different outcome measures and study designs?"
+        },
+        {
+          "id": "subq2",
+          "question": "How do patterns of language learning app use, including use of Duolingo, relate to language learning outcomes, and what factors may account for variation in these associations?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "mobile-assisted language learning app effectiveness vocabulary proficiency grammar listening speaking empirical study Duolingo",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "language learning app engagement usage intensity adherence learner characteristics outcome gains Duolingo",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The RQ concerns use of language learning apps as the exposure and language learning outcomes as the outcome; Duolingo is an example, not the sole app of interest. I read “outcomes” broadly as measured language learning results, including vocabulary, proficiency, grammar, and receptive or productive skills, without assuming improvement. Subq1 covers the overall association and variation by outcome measurement and study design; subq2 adds the distinct facet of whether usage patterns and learner-related factors help explain variation in associations. The first query adds established terminology (“mobile-assisted language learning”), specific outcome measures, and “empirical study” to retrieve studies measuring app-related learning results. The second adds “engagement,” “usage intensity,” “adherence,” “learner characteristics,” and “outcome gains” to retrieve evidence on variation in app use and its relationship to outcomes. Both queries include Duolingo alongside broader app-related terms."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "mobile-assisted language learning app effectiveness vocabulary proficiency grammar listening speaking empirical study Duolingo",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "language learning app engagement usage intensity adherence learner characteristics outcome gains Duolingo",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4398775903",
+      "title": "Investigating Mobile-Assisted Language Learning Apps: Babbel, Memrise, and Duolingo as a Case Study",
+      "abstract": "The market for mobile-assisted language learning (MALL) apps has experienced remarkable growth in recent years, with many learners now relying on these apps to learn languages. However, research on the effectiveness of such language learning tools remains scant. In this study, we provide an adapted app evaluation rubric to fill the gap in the literature. We evaluate three selected apps based on the standards of design, content, and pedagogy, aiming to offer teachers and learners tools and tips for selecting effective language learning apps. We employ qualitative content analysis to examine Babbel, Memrise, and Duolingo. We first analyze the selected apps based on direct contact and then evaluate them using an app evaluation tool adapted for this purpose. The findings show that although they target language learners in general and can help in simply learning basic and intermediate language, MALL apps also offer many features that are beneficial for learners, mainly regarding offline functions, app support, learning goals, learning activities, and gamification. Finally, we propose implications of such results and put forward recommendations for future research.",
+      "authors": [
+        "Mohamed Essafi",
+        "Latifa Belfakir",
+        "Mohammed Moubtassime"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.5430/jct.v13n2p197",
+      "work_type": "article",
+      "cited_by_count": 58,
+      "relevance_score": 3,
+      "relevance_justification": "Evaluates Duolingo alongside other apps for design, content, and pedagogy, and reports their potential to support basic and intermediate learning. It does not measure learner outcomes directly, so its contribution is indirect.",
+      "key_findings": [
+        "A qualitative content analysis using an adapted evaluation rubric found that the apps may help learners acquire basic and intermediate language skills and offer features such as learning goals, activities, offline functions, and gamification.",
+        "The study focuses on app evaluation and notes that research on app effectiveness remains scant."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The study evaluates app features rather than measuring language-learning outcomes in learners.",
+          "It does not compare outcome measures or study designs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4413183846",
+      "title": "The effectiveness of Duolingo in developing receptive and productive language knowledge and proficiency",
+      "abstract": "This study aimed to evaluate the effectiveness of Duolingo's Spanish course for English speakers over a three-month period for independent learners (n=48). We examined learning outcomes in general proficiency, reading, writing, listening, speaking, vocabulary, grammar, and pronunciation. We also explored the relationship between learner usage, experience factors, and self-reported experiences using the app. After about 27 hours of study, participants significantly improved in all receptive and productive ability measures, supporting the notion that language learning apps can enhance a range of language skills. Session completion, accuracy rate, and positive user experience were linked to this observed growth.",
+      "authors": [
+        "Bryan Smith",
+        "Xiangying Jiang",
+        "Ryan Ernest Peters"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.64152/10125/73595",
+      "work_type": "article",
+      "cited_by_count": 64,
+      "relevance_score": 4,
+      "relevance_justification": "Directly evaluates Duolingo use against multiple receptive and productive language outcomes and examines how usage measures relate to observed growth.",
+      "key_findings": [
+        "In a three-month study of 48 independent learners, about 27 hours of Duolingo Spanish study was associated with significant improvement across general proficiency, reading, writing, listening, speaking, vocabulary, grammar, and pronunciation.",
+        "Session completion, accuracy rate, and positive user experience were linked to observed growth."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports one course, learner group, and study period, so it does not establish how associations vary across other populations or study designs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4393118245",
+      "title": "Improve speaking skills with Duolingo’s mobile game-based language learning",
+      "abstract": "The purpose of this research is to evaluate the effectiveness of Duolingo's game-based methodology in improving speaking proficiency within mobile language learning, while also examining the specific attributes and strategies contributing to its success and exploring implications for language education and learner optimization. Given the growing prevalence of mobile language learning platforms, the research meticulously scrutinizes the specific attributes and strategies employed by Duolingo that contribute to the refinement of oral fluency. This study employs a mixed methods design, integrating phenomenological and experimental approaches through a pre, post and attainment speaking tests with a control group design supported with metaphorical perceptions. The findings underscore the pivotal role of assimilating technological advancements and gamified pedagogical approaches within language education to expedite effective intercultural communication across multifarious linguistic landscapes. Furthermore, the results emphasize the importance of continuously adapting language learning methodologies to leverage emerging technologies and gamification strategies in order to foster effective communication skills in diverse linguistic contexts. The implications for prospective inquiries advocate for longitudinal investigations delving into the enduring implications of mobile game-based language learning on comprehensive linguistic acquisition, necessitating comparative inquiries to ascertain the comparative efficacy of diverse mobile applications in fostering distinct language proficiencies. Additionally, probing the influence of individual learner attributes and predilections in optimizing the utilization of mobile language learning applications could yield valuable insights for tailoring language acquisition paradigms.",
+      "authors": [
+        "İbrahim Yaşar Kazu",
+        "Murat Kuvvetli"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.20448/edu.v10i1.5488",
+      "work_type": "article",
+      "cited_by_count": 42,
+      "relevance_score": 4,
+      "relevance_justification": "Directly investigates Duolingo’s game-based approach and speaking proficiency using speaking tests and a control-group design, addressing a central language-learning outcome.",
+      "key_findings": [
+        "The study uses a mixed-methods design with pre-, post-, and attainment speaking tests and a control group to evaluate Duolingo’s game-based approach.",
+        "The abstract emphasizes gamification and technology as promising for communication skills, and identifies longitudinal and cross-app comparisons as directions for further inquiry; it does not report specific test results or effect estimates."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not provide specific speaking-test results or effect estimates, limiting assessment of the observed association.",
+          "The study calls for longitudinal and comparative app research, so it does not establish long-term effects or relative efficacy across apps."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4416949915",
+      "title": "Exploring the potential of gamified reading: the effects of duolingo on L2 reading, self-efficacy, and learner experiences in a Chinese university EFL context",
+      "abstract": "This mixed-methods study examined the impact of gamified reading through Duolingo on L2 reading comprehension and reading self-efficacy among Chinese university students learning English as a Foreign Language (EFL). Sixty-three participants were randomly assigned to either an experimental group, which used Duolingo for reading practice, or a control group, which received traditional reading instruction. The study followed a pre-test, post-test, and delayed post-test design. Quantitative data from L2 reading comprehension tests and reading self-efficacy scales were analyzed using mixed-design ANOVAs to examine the effects of group (experimental vs. control) and time (pre-test, post-test, delayed post-test), as well as their interaction. Qualitative data from semi-structured interviews with the experimental group were analyzed through thematic analysis to capture learner experiences. Results showed a statistically significant main effect of group for L2 reading comprehension, indicating that the Duolingo-based intervention contributed to improved reading skills. However, the lack of a significant interaction effect between group (experimental vs. control) and time (pre-test, post-test) suggested that both groups demonstrated similar patterns of improvement over time. In terms of reading self-efficacy, no significant differences were observed between the groups. The qualitative findings revealed four key themes: enhanced motivation and engagement, improved comprehension and learning efficiency, challenges and limitations, and the perceived value of gamification in language learning. These results suggest that gamified reading using Duolingo can positively influence L2 reading comprehension and learner motivation, though its effect on self-efficacy may be limited.",
+      "authors": [
+        "Yang Wei-qin",
+        "Zhen Ying"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1186/s40359-025-03180-3",
+      "work_type": "article",
+      "cited_by_count": 26,
+      "relevance_score": 4,
+      "relevance_justification": "Directly tests a Duolingo-based reading intervention and reports reading comprehension and self-efficacy outcomes, while also describing learner experiences.",
+      "key_findings": [
+        "In a randomized study of 63 Chinese university EFL students, the Duolingo group showed a significant group effect for reading comprehension, but no significant group-by-time interaction; reading self-efficacy did not differ significantly between groups.",
+        "Interviews identified increased motivation and engagement, improved perceived comprehension and learning efficiency, challenges and limitations, and perceived value of gamification."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not report app-use patterns or usage intensity, limiting analysis of how different patterns of use relate to outcomes.",
+          "The study examines one reading-focused intervention in a specific university EFL context, so it does not establish whether the associations generalize to other outcomes or learner contexts."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W7198036248",
+      "title": "How do consumers in Portugal perceive language learning APPS, and what are their preferred attributes?",
+      "abstract": "The rise of mobile technology has transformed how individuals learn new languages, with language learning (LL) apps offering flexible, user-centered alternatives to traditional methods. This study investigates how Portuguese consumers perceive LL apps, namely Duolingo, Babbel, Falou, and Buddy.ai, identifying preferred features. Marketing research techniques, including perceptual mapping, conjoint analysis, and qualitative interviews, reveal a trade off in consumers' minds between effectiveness and enjoyment, along with strong price sensitivity favoring freemium models. Duolingo dominates the market despite user dissatisfaction, driven by strong brand loyalty and platform's convenience. This research proposes launching a new entrant leveraging these insights to compete effectively.",
+      "authors": [
+        "Isabel Vilariça"
+      ],
+      "publication_year": 2024,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "The study examines consumer perceptions and preferred attributes of language-learning apps, including Duolingo, rather than language-learning outcomes. Its findings about perceived effectiveness, enjoyment, price sensitivity, and convenience offer limited context for factors that may shape app use.",
+      "key_findings": [
+        "Portuguese consumers weigh effectiveness against enjoyment and show strong price sensitivity, favoring freemium models.",
+        "Duolingo dominates despite user dissatisfaction, which the abstract attributes to brand loyalty and convenience."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study does not measure language-learning outcomes or examine how app-use patterns relate to them."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4388232946",
+      "title": "Artificial intelligence-based language learning: illuminating the impact on speaking skills and self-regulation in Chinese EFL context",
+      "abstract": "Introduction: This study investigated the effectiveness of artificial intelligence-based instruction in improving second language (L2) speaking skills and speaking self-regulation in a natural setting. The research was conducted with 93 Chinese English as a foreign language (EFL) students, randomly assigned to either an experimental group receiving AI-based instruction or a control group receiving traditional instruction. Methods: The AI-based instruction leveraged the Duolingo application, incorporating natural language processing technology, interactive exercises, personalized feedback, and speech recognition technology. Pre- and post-tests were conducted to assess L2 speaking skills and self-regulation abilities. Results: The results of the study demonstrated that the experimental group, which received AI-based instruction, exhibited significantly greater improvement in L2 speaking skills compared to the control group. Moreover, participants in the experimental group reported higher levels of self-regulation. Discussion: These findings suggest that AI-based instruction effectively enhances L2 speaking skills and fosters self-regulatory processes among language learners, highlighting the potential of AI technology to optimize language learning experiences and promote learners' autonomy and metacognitive strategies in the speaking domain. However, further research is needed to explore the long-term effects and specific mechanisms underlying these observed improvements.",
+      "authors": [
+        "Hongliang Qiao",
+        "Aruna Zhao"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.3389/fpsyg.2023.1255594",
+      "work_type": "article",
+      "cited_by_count": 503,
+      "relevance_score": 4,
+      "relevance_justification": "The study directly tests Duolingo-based instruction and reports effects on L2 speaking skills and speaking self-regulation, both relevant learning outcomes. It provides evidence from a comparison with traditional instruction, although it does not describe variation by patterns of app use.",
+      "key_findings": [
+        "In a study of 93 Chinese EFL students, the group receiving Duolingo-based AI instruction improved significantly more in L2 speaking skills than the group receiving traditional instruction.",
+        "The AI-instruction group also reported higher speaking self-regulation; the abstract notes that long-term effects and the mechanisms behind the improvements require further study."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study compares an AI-based instructional intervention with traditional instruction but does not report how different patterns or amounts of app use relate to outcomes.",
+          "The abstract identifies long-term effects and the mechanisms underlying the observed improvements as unresolved."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 3,
+      "subq2": 2
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "In a three-month study of 48 independent learners, about 27 hours of Duolingo Spanish use was accompanied by significant improvement across general proficiency and receptive and productive measures, including reading, writing, listening, speaking, vocabulary, grammar, and pronunciation. This is evidence of change during app use, not by itself proof that the app caused the gains.",
+        "citation_ids": [
+          "https://openalex.org/W4413183846"
+        ]
+      },
+      {
+        "text": "Controlled intervention studies report mixed, outcome-specific findings. In Chinese university EFL students, a randomized Duolingo reading intervention showed a significant group effect for reading comprehension, but no significant group-by-time interaction and no significant between-group difference in reading self-efficacy. A separate randomized study of Duolingo-based AI instruction reported greater speaking-skill improvement than traditional instruction and higher speaking self-regulation in the intervention group.",
+        "citation_ids": [
+          "https://openalex.org/W4416949915",
+          "https://openalex.org/W4388232946"
+        ]
+      },
+      {
+        "text": "Usage-related factors were associated with growth in the independent-learner study: session completion, accuracy rate, and positive user experience were linked to observed improvement. The abstracts do not establish that these factors caused the gains.",
+        "citation_ids": [
+          "https://openalex.org/W4413183846"
+        ]
+      },
+      {
+        "text": "The reading-intervention interviews described enhanced motivation and engagement, but these reported experiences should not be treated as equivalent to measured language-learning outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4416949915"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "Within this sample, evidence on how different amounts or patterns of app use relate to outcomes is limited: the independent-learner study links completion and accuracy to growth, while the reading and AI-instruction abstracts do not report outcome associations by usage intensity or pattern.",
+        "citation_ids": [
+          "https://openalex.org/W4413183846",
+          "https://openalex.org/W4416949915",
+          "https://openalex.org/W4388232946"
+        ]
+      },
+      {
+        "text": "The retrieved abstracts provide little basis for comparing Duolingo with other apps or determining whether reported associations persist over the long term. The speaking study explicitly calls for longitudinal and cross-app comparisons, and the AI-instruction study identifies long-term effects as unresolved.",
+        "citation_ids": [
+          "https://openalex.org/W4393118245",
+          "https://openalex.org/W4388232946"
+        ]
+      },
+      {
+        "text": "One publication evaluates Babbel, Memrise, and Duolingo through app content and design rather than learner outcome measurements; its claims that apps may help with basic and intermediate learning therefore do not supply direct outcome evidence for this question.",
+        "citation_ids": [
+          "https://openalex.org/W4398775903"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The independent-learner findings come from one Spanish course, a sample of 48, and a three-month period; the abstract does not establish how well they generalize to other learners, languages, or settings.",
+        "citation_ids": [
+          "https://openalex.org/W4413183846"
+        ]
+      },
+      {
+        "text": "The reading and AI-instruction studies concern Chinese university EFL learners and specific instructional interventions, limiting generalization to other populations and forms of app use. In the AI study, Duolingo was part of an AI-based instructional package, so the abstract does not isolate the app’s contribution from the other intervention features.",
+        "citation_ids": [
+          "https://openalex.org/W4416949915",
+          "https://openalex.org/W4388232946"
+        ]
+      },
+      {
+        "text": "The speaking study describes pre-, post-, and attainment tests with a control group but its abstract gives no specific test results or effect estimates, so the magnitude and direction of the measured outcome cannot be assessed from the supplied information.",
+        "citation_ids": [
+          "https://openalex.org/W4393118245"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": true,
+    "assessment": {
+      "text": "This sample supports a qualified answer: several abstracts report improvements in particular language outcomes during or following Duolingo-based use, and one links usage indicators with growth. Findings vary by outcome, and the reading study’s lack of a significant group-by-time interaction tempers its significant group effect. The evidence does not establish a general causal effect of app use or a consistent relationship across populations, app-use patterns, and study designs.",
+      "citation_ids": [
+        "https://openalex.org/W4413183846",
+        "https://openalex.org/W4416949915",
+        "https://openalex.org/W4388232946"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies could report app-use amount and patterns alongside outcome measures, so associations between usage and learning can be distinguished from intervention effects and learner experience.",
+        "citation_ids": [
+          "https://openalex.org/W4413183846",
+          "https://openalex.org/W4416949915",
+          "https://openalex.org/W4388232946"
+        ]
+      },
+      {
+        "text": "Longer-term and comparative studies across apps, learner groups, and outcome measures would address the limited duration and scope represented in these abstracts; the speaking study also explicitly recommends longitudinal and cross-app inquiry.",
+        "citation_ids": [
+          "https://openalex.org/W4393118245",
+          "https://openalex.org/W4388232946",
+          "https://openalex.org/W4413183846"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow is the use of language learning apps such as Duolingo associated with language learning outcomes?\n\n## 2. Research Plan\n\n- **subq1:** How is use of language learning apps, including Duolingo, associated with language learning outcomes across different outcome measures and study designs?\n- **subq2:** How do patterns of language learning app use, including use of Duolingo, relate to language learning outcomes, and what factors may account for variation in these associations?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0022, retrieval $0.0000, total $0.0022 (USD)\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- In a three-month study of 48 independent learners, about 27 hours of Duolingo Spanish use was accompanied by significant improvement across general proficiency and receptive and productive measures, including reading, writing, listening, speaking, vocabulary, grammar, and pronunciation. This is evidence of change during app use, not by itself proof that the app caused the gains. [https://openalex.org/W4413183846]\n- Controlled intervention studies report mixed, outcome-specific findings. In Chinese university EFL students, a randomized Duolingo reading intervention showed a significant group effect for reading comprehension, but no significant group-by-time interaction and no significant between-group difference in reading self-efficacy. A separate randomized study of Duolingo-based AI instruction reported greater speaking-skill improvement than traditional instruction and higher speaking self-regulation in the intervention group. [https://openalex.org/W4416949915, https://openalex.org/W4388232946]\n- Usage-related factors were associated with growth in the independent-learner study: session completion, accuracy rate, and positive user experience were linked to observed improvement. The abstracts do not establish that these factors caused the gains. [https://openalex.org/W4413183846]\n- The reading-intervention interviews described enhanced motivation and engagement, but these reported experiences should not be treated as equivalent to measured language-learning outcomes. [https://openalex.org/W4416949915]\n\n### Evidence gaps\n\n- Within this sample, evidence on how different amounts or patterns of app use relate to outcomes is limited: the independent-learner study links completion and accuracy to growth, while the reading and AI-instruction abstracts do not report outcome associations by usage intensity or pattern. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]\n- The retrieved abstracts provide little basis for comparing Duolingo with other apps or determining whether reported associations persist over the long term. The speaking study explicitly calls for longitudinal and cross-app comparisons, and the AI-instruction study identifies long-term effects as unresolved. [https://openalex.org/W4393118245, https://openalex.org/W4388232946]\n- One publication evaluates Babbel, Memrise, and Duolingo through app content and design rather than learner outcome measurements; its claims that apps may help with basic and intermediate learning therefore do not supply direct outcome evidence for this question. [https://openalex.org/W4398775903]\n\n### Evidence limitations\n\n- The independent-learner findings come from one Spanish course, a sample of 48, and a three-month period; the abstract does not establish how well they generalize to other learners, languages, or settings. [https://openalex.org/W4413183846]\n- The reading and AI-instruction studies concern Chinese university EFL learners and specific instructional interventions, limiting generalization to other populations and forms of app use. In the AI study, Duolingo was part of an AI-based instructional package, so the abstract does not isolate the app’s contribution from the other intervention features. [https://openalex.org/W4416949915, https://openalex.org/W4388232946]\n- The speaking study describes pre-, post-, and attainment tests with a control group but its abstract gives no specific test results or effect estimates, so the magnitude and direction of the measured outcome cannot be assessed from the supplied information. [https://openalex.org/W4393118245]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies could report app-use amount and patterns alongside outcome measures, so associations between usage and learning can be distinguished from intervention effects and learner experience. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]\n- Longer-term and comparative studies across apps, learner groups, and outcome measures would address the limited duration and scope represented in these abstracts; the speaking study also explicitly recommends longitudinal and cross-app inquiry. [https://openalex.org/W4393118245, https://openalex.org/W4388232946, https://openalex.org/W4413183846]\n\n### Evidence sufficiency\n\nSufficient for a qualified preliminary answer\n- This sample supports a qualified answer: several abstracts report improvements in particular language outcomes during or following Duolingo-based use, and one links usage indicators with growth. Findings vary by outcome, and the reading study’s lack of a significant group-by-time interaction tempers its significant group effect. The evidence does not establish a general causal effect of app use or a consistent relationship across populations, app-use patterns, and study designs. [https://openalex.org/W4413183846, https://openalex.org/W4416949915, https://openalex.org/W4388232946]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Investigating Mobile-Assisted Language Learning Apps: Babbel, Memrise, and Duolingo as a Case Study** — Mohamed Essafi, Latifa Belfakir, Mohammed Moubtassime; 2024  \nOpenAlex ID: https://openalex.org/W4398775903 | DOI: https://doi.org/10.5430/jct.v13n2p197\n- **The effectiveness of Duolingo in developing receptive and productive language knowledge and proficiency** — Bryan Smith, Xiangying Jiang, Ryan Ernest Peters; 2024  \nOpenAlex ID: https://openalex.org/W4413183846 | DOI: https://doi.org/10.64152/10125/73595\n- **Improve speaking skills with Duolingo’s mobile game-based language learning** — İbrahim Yaşar Kazu, Murat Kuvvetli; 2024  \nOpenAlex ID: https://openalex.org/W4393118245 | DOI: https://doi.org/10.20448/edu.v10i1.5488\n- **Exploring the potential of gamified reading: the effects of duolingo on L2 reading, self-efficacy, and learner experiences in a Chinese university EFL context** — Yang Wei-qin, Zhen Ying; 2025  \nOpenAlex ID: https://openalex.org/W4416949915 | DOI: https://doi.org/10.1186/s40359-025-03180-3\n- **Artificial intelligence-based language learning: illuminating the impact on speaking skills and self-regulation in Chinese EFL context** — Hongliang Qiao, Aruna Zhao; 2023  \nOpenAlex ID: https://openalex.org/W4388232946 | DOI: https://doi.org/10.3389/fpsyg.2023.1255594\n\n- **DOIs with Crossref metadata; a reference check only:** 5 of 5 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 0.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q2_language_apps/comparison_run/adaptive/human_review_20261215_155001_094848.csv",
+  "execution": {
+    "iteration": 1,
+    "api_calls": 6,
+    "tokens_used": 10934,
+    "runtime_seconds": 33.91,
+    "unresolved_subquestion_ids": [],
+    "input_tokens": 8087,
+    "output_tokens": 2847,
+    "retrieval_calls": 2,
+    "usage_complete": true,
+    "call_log": [
+      {
+        "stage": "planner_initial",
+        "model": "gpt-6-luna",
+        "input_tokens": 1111,
+        "output_tokens": 416
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 2404,
+        "output_tokens": 772
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 1362,
+        "output_tokens": 389
+      },
+      {
+        "stage": "assessment",
+        "model": "gpt-6-luna",
+        "input_tokens": 3210,
+        "output_tokens": 1270
+      }
+    ],
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0022321999999999997,
+      "retrieval": 0.0,
+      "total": 0.0022321999999999997
+    },
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": "individual-v3",
+  "revision_log": [],
+  "doi_check": {
+    "total_checked": 5,
+    "found": 5,
+    "not_found": 0,
+    "errors": 0,
+    "without_doi": 0,
+    "results": [
+      {
+        "doi": "10.5430/jct.v13n2p197",
+        "status": "found"
+      },
+      {
+        "doi": "10.64152/10125/73595",
+        "status": "found"
+      },
+      {
+        "doi": "10.20448/edu.v10i1.5488",
+        "status": "found"
+      },
+      {
+        "doi": "10.1186/s40359-025-03180-3",
+        "status": "found"
+      },
+      {
+        "doi": "10.3389/fpsyg.2023.1255594",
+        "status": "found"
+      }
+    ]
+  }
+}
