@@ -1,0 +1,78 @@
+# Preliminary Literature Exploration Report
+
+> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.
+
+## 1. Research Question
+
+How can households reduce food waste and single-use plastics without driving up grocery costs?
+
+## 2. Research Plan
+
+- **subq1:** What household practices and interventions are associated with changes in both food waste and single-use plastic use, and how do grocery costs change alongside those outcomes?
+- **subq2:** How do household practices that reduce food waste and single-use plastic use interact or trade off in their effects on grocery costs?
+
+## 3. Evidence Coverage and Execution
+
+- **Execution status:** `coverage_met`
+- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.
+- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.
+- **subq1:** 3 publication(s) — Meets minimum
+- **subq2:** 2 publication(s) — Meets minimum
+- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.
+- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0023, retrieval $0.0000, total $0.0023 (USD)
+
+## 4. Cross-Publication Evidence Assessment
+
+Assessment status: `completed`
+
+### Research findings
+
+- Household food-management practices associated with lower food waste in the supplied studies include proactive management and pre-purchase checks. The UK study reports proactive management as more likely to reduce food waste; the Bangkok study reports that pre-purchase checks can prevent food waste and increase reuse or recycling. Neither abstract establishes effects on grocery costs or single-use plastic use. [https://openalex.org/W4387580364, https://openalex.org/W3181396474]
+- In Bangkok, a questionnaire study found that household food and plastic waste increased during COVID-19; the shift from eating out to online delivery was associated with more plastic packaging and food waste. The abstract suggests food planning and management and delivery services as intervention points, but does not evaluate whether these reduce waste or costs. [https://openalex.org/W3187313147]
+- A UK policy analysis identifies tension between reducing plastic packaging and reducing food waste in fresh produce, with shelf-life caveats used to mitigate that tension. It does not establish household-level outcomes or grocery-cost effects. [https://openalex.org/W4402883988]
+- Interviews with 23 sustainability-oriented households found that sustainability efforts can require substantial time and money and involve trade-offs under resource and information constraints. The abstract does not specify grocery costs or connect these trade-offs to food-waste and single-use-plastic practices. [https://openalex.org/W2753623530]
+
+### Evidence gaps
+
+- The retrieved abstracts do not report whether any household practice or intervention reduces both food waste and single-use plastic use while keeping grocery costs from rising; they also do not quantify grocery-cost changes alongside either outcome. [https://openalex.org/W3187313147, https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988]
+- The retrieved sample does not establish how household food-waste and plastic-reduction practices interact or trade off in their effects on grocery costs. The policy analysis concerns UK fresh-produce packaging and the household interviews concern sustainability broadly, rather than measured household grocery outcomes. [https://openalex.org/W4402883988, https://openalex.org/W2753623530]
+
+### Evidence limitations
+
+- The Bangkok COVID-19 findings come from a semi-quantitative, face-to-face questionnaire in one city during an exceptional period. The abstract reports associations with a shift to delivery, not causal effects or evidence that the suggested intervention points would reduce waste. [https://openalex.org/W3187313147]
+- The food-management findings are from UK household data, while the pre-purchase-check findings are from a Bangkok case study; the abstracts do not establish that these findings generalize across settings or demonstrate effects on plastics or costs. [https://openalex.org/W4387580364, https://openalex.org/W3181396474]
+- The loose-produce study analyzes policy coherence and historical trials rather than reporting household-level measurements of food waste, plastic use, or grocery spending; its findings therefore support a policy-level trade-off, not a quantified household effect. [https://openalex.org/W4402883988]
+- The household trade-off evidence is based on ethnographic interviews with 23 sustainability-oriented households with young children in and near Portland, Oregon, limiting its direct applicability to households generally and to the specific food, plastic, and grocery-cost outcomes in the question. [https://openalex.org/W2753623530]
+
+### Contradictions
+
+None identified in the supplied evidence.
+
+### Future research recommendations
+
+- Future studies addressing this question should measure household food waste, single-use plastic use, and grocery spending together when evaluating practices such as proactive food management, pre-purchase checks, and packaging choices; the supplied abstracts do not provide these joint outcomes. [https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988]
+- Future evaluations of loose-produce or packaging changes should assess household outcomes alongside shelf-life and food-waste trade-offs, since the supplied policy analysis identifies this tension but does not report household-level effects or costs. [https://openalex.org/W4402883988]
+
+### Evidence sufficiency
+
+Insufficient evidence for a qualified answer
+- This sample supports only a qualified partial answer: it identifies food-management practices associated with food-waste reduction and a policy-level tension between plastic packaging and food waste. It does not answer whether households can reduce both outcomes without increasing grocery costs, because the supplied abstracts do not report the required combined household outcomes or grocery-cost changes. [https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988, https://openalex.org/W3187313147]
+
+> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.
+
+## 5. Supporting Publications
+
+- **Impact of COVID-19 on Food and Plastic Waste Generated by Consumers in Bangkok** — Chen Liu, Pongsun Bunditsakulchai, Qiannan Zhuo; 2021  
+OpenAlex ID: https://openalex.org/W3187313147 | DOI: https://doi.org/10.3390/su13168988
+- **Does household food waste prevention and reduction depend on bundled motivation and food management practices?** — Toritseju Begho, Olusegun Fadare; 2023  
+OpenAlex ID: https://openalex.org/W4387580364 | DOI: https://doi.org/10.1016/j.clrc.2023.100142
+- **Integrated Strategies for Household Food Waste Reduction in Bangkok** — Pongsun Bunditsakulchai, Chen Liu; 2021  
+OpenAlex ID: https://openalex.org/W3181396474 | DOI: https://doi.org/10.3390/su13147651
+- **Fresh produce on the loose: examining the coherence between plastic packaging and food waste policy using the case study of fruit and vegetables in the UK** — Sarah C. Greenwood, Christian John Reynolds; 2024  
+OpenAlex ID: https://openalex.org/W4402883988 | DOI: https://doi.org/10.1088/2976-601x/ad7ff3
+- **Trade-offs: The Production of Sustainability in Households** — Kirstin Munro; 2017  
+OpenAlex ID: https://openalex.org/W2753623530 | DOI: https://doi.org/10.15760/etd.3450
+
+- **DOIs with Crossref metadata; a reference check only:** 5 of 5 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 0.
+
+> References and claim-to-source alignment have not been independently verified.

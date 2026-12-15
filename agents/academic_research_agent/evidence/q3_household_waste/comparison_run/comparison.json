@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-15T14:54:38.172425+00:00",
+  "implementation_version": {
+    "git_head": "df4486c49c4ce0b861c503f44b1e2f2ff806a372",
+    "source_sha256": "2f2dd5f91c249f74fb145b80eafe19f61c2c9920dbdd1bea32dab9b34ee0e6a1",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "shared_inputs": {
+    "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_results_per_query": 3
+  },
+  "adaptive_settings": {
+    "max_iterations": 2,
+    "structured_input": true
+  },
+  "baseline_settings": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 12,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "retrieval_usd_per_call": 0.0,
+    "queries": [
+      "How can households reduce food waste and single-use plastics without driving up grocery costs?"
+    ]
+  },
+  "comparison_scope": "Complete workflows; evidence selection and synthesis differ.",
+  "runs": {
+    "adaptive": {
+      "status": "coverage_met",
+      "output_dir": "evidence/q3_household_waste/comparison_run/adaptive",
+      "exit_code": 0,
+      "execution": {
+        "iteration": 1,
+        "api_calls": 6,
+        "tokens_used": 11479,
+        "runtime_seconds": 32.94,
+        "unresolved_subquestion_ids": [],
+        "input_tokens": 8616,
+        "output_tokens": 2863,
+        "retrieval_calls": 2,
+        "usage_complete": true,
+        "call_log": [
+          {
+            "stage": "planner_initial",
+            "model": "gpt-6-luna",
+            "input_tokens": 1108,
+            "output_tokens": 417
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 2456,
+            "output_tokens": 805
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 1684,
+            "output_tokens": 391
+          },
+          {
+            "stage": "assessment",
+            "model": "gpt-6-luna",
+            "input_tokens": 3368,
+            "output_tokens": 1250
+          }
+        ],
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.0022930999999999997,
+          "retrieval": 0.0,
+          "total": 0.0022930999999999997
+        },
+        "status": "coverage_met"
+      },
+      "state_path": "evidence/q3_household_waste/comparison_run/adaptive/research_state_20261215_155511_195928.json",
+      "report_path": "evidence/q3_household_waste/comparison_run/adaptive/report.txt",
+      "human_review_path": "evidence/q3_household_waste/comparison_run/adaptive/human_review.csv"
+    },
+    "baseline": {
+      "status": "completed",
+      "output_dir": "evidence/q3_household_waste/comparison_run/baseline",
+      "execution": {
+        "status": "completed",
+        "api_calls": 2,
+        "tokens_used": 4478,
+        "retrieval_calls": 1,
+        "synthesis_calls": 1,
+        "input_tokens": 3595,
+        "output_tokens": 883,
+        "usage_complete": true,
+        "estimated_input_tokens_upper": 19759,
+        "runtime_seconds": 12.847461,
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.000801,
+          "retrieval": 0.0,
+          "total": 0.000801
+        }
+      },
+      "state_path": "evidence/q3_household_waste/comparison_run/baseline/state.json",
+      "report_path": "evidence/q3_household_waste/comparison_run/baseline/report.md",
+      "exit_code": 0
+    }
+  },
+  "finished_at": "2026-12-15T14:55:24.059739+00:00"
+}

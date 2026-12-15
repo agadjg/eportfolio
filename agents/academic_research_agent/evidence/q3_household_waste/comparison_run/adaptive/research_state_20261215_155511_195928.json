@@ -1,0 +1,470 @@
+{
+  "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+  "plan": {
+    "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What household practices and interventions are associated with changes in both food waste and single-use plastic use, and how do grocery costs change alongside those outcomes?"
+      },
+      {
+        "id": "subq2",
+        "question": "How do household practices that reduce food waste and single-use plastic use interact or trade off in their effects on grocery costs?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "household food waste prevention single-use plastic reduction grocery expenditure cost evaluation consumer behavior",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "household food waste plastic packaging avoidance grocery spending trade-off life cycle cost reusable packaging",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The defining concepts are household-level action, reduction of both food waste and single-use plastics, and grocery costs that do not increase. The wording does not specify a particular household type, intervention, or cost measure, so the searches retain the household and grocery-cost scope without assuming that costs fall or remain unchanged. The broad term “reduce” is represented with prevention and reduction; “grocery costs” is represented with grocery expenditure and grocery spending. Subq1 covers the joint outcomes and cost changes, while subq2 adds the distinct question of whether actions addressing both goals interact or trade off. Query 1 adds “prevention,” “expenditure,” “evaluation,” and “consumer behavior” to retrieve intervention and cost evidence. Query 2 adds “packaging avoidance,” “trade-off,” “life cycle cost,” and “reusable packaging” to retrieve evidence on interactions and cost comparisons; reusable packaging is a search term for possible approaches, not an assumed solution."
+  },
+  "plan_history": [
+    {
+      "research_question": "How can households reduce food waste and single-use plastics without driving up grocery costs?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What household practices and interventions are associated with changes in both food waste and single-use plastic use, and how do grocery costs change alongside those outcomes?"
+        },
+        {
+          "id": "subq2",
+          "question": "How do household practices that reduce food waste and single-use plastic use interact or trade off in their effects on grocery costs?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "household food waste prevention single-use plastic reduction grocery expenditure cost evaluation consumer behavior",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "household food waste plastic packaging avoidance grocery spending trade-off life cycle cost reusable packaging",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The defining concepts are household-level action, reduction of both food waste and single-use plastics, and grocery costs that do not increase. The wording does not specify a particular household type, intervention, or cost measure, so the searches retain the household and grocery-cost scope without assuming that costs fall or remain unchanged. The broad term “reduce” is represented with prevention and reduction; “grocery costs” is represented with grocery expenditure and grocery spending. Subq1 covers the joint outcomes and cost changes, while subq2 adds the distinct question of whether actions addressing both goals interact or trade off. Query 1 adds “prevention,” “expenditure,” “evaluation,” and “consumer behavior” to retrieve intervention and cost evidence. Query 2 adds “packaging avoidance,” “trade-off,” “life cycle cost,” and “reusable packaging” to retrieve evidence on interactions and cost comparisons; reusable packaging is a search term for possible approaches, not an assumed solution."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "household food waste prevention single-use plastic reduction grocery expenditure cost evaluation consumer behavior",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "household food waste plastic packaging avoidance grocery spending trade-off life cycle cost reusable packaging",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W3187313147",
+      "title": "Impact of COVID-19 on Food and Plastic Waste Generated by Consumers in Bangkok",
+      "abstract": "The crisis ignited by COVID-19 has transformed the volume and composition of waste generation and requires a dynamic response from policy makers. This study selected Bangkok as a case study to semi-quantitatively examine the impact of the COVID-19 outbreak on consumer-generated food and plastic waste by examining changes in lifestyles and consumption behaviour through a face-to-face questionnaire survey. Travel bans and diminished economic activity due to COVID-19 have led to a dramatic reduction in waste from the business sector and in the total amount of municipal waste generated. However, the results of the survey showed that both food and plastic waste generated by households in Bangkok increased during COVID-19. The shift from eating out to online food delivery services led to an increase in plastic bags, hot-and-cold food bags, plastic food containers, and food waste. Reasons for the increase in household food waste during COVID-19 varied, with respondents citing excessive amounts of food and unappetising taste, followed by exceeding the expiration date and rotting/foul odours. These reasons may be the result of the inability to predict quantity and quality when ordering online, and inadequate food planning and management by consumers. To achieve more effective food and plastic waste management, home delivery services, consumer food planning and management, and the formation of a circular economy based on localised supply chains may be considered as important intervention points.",
+      "authors": [
+        "Chen Liu",
+        "Pongsun Bunditsakulchai",
+        "Qiannan Zhuo"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.3390/su13168988",
+      "work_type": "article",
+      "cited_by_count": 76,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines household food and plastic waste together and identifies online food delivery and household planning as relevant factors. It does not assess grocery costs, but that does not diminish its relevance to the waste-reduction question.",
+      "key_findings": [
+        "A questionnaire survey in Bangkok found that household food and plastic waste increased during COVID-19; the shift to online food delivery was associated with more plastic packaging and food waste.",
+        "Respondents linked food waste to excessive quantities, unappetising food, expiry, and spoilage; the study identifies delivery services and household food planning and management as potential intervention points."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not report whether the identified practices or interventions change grocery costs.",
+          "It does not evaluate whether household practices can reduce both food waste and single-use plastic use; it reports increases associated with the shift to delivery."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4387580364",
+      "title": "Does household food waste prevention and reduction depend on bundled motivation and food management practices?",
+      "abstract": "The paper categorises households based on their motivations and management practices towards reducing food waste, examines the factors that differentiate households that use specific food management practices and motivation bundles, and evaluates the effect of motivations and food management practices on household food waste. Using data from households in the United Kingdom, three bundles of motivation (saving, environmental considerations and emotions) and management practices (plan, inspect and proactive) are elicited. The results show that the single predominant management practice is “inspect” while “environmental considerations” was the most common motivation. We find evidence that different motivation bundles, as well as management bundles are used in a complementary manner. The results show that of the three management bundles, being proactive is more likely to result in reducing food waste. On the other hand, considerations for the environment and negative emotion that arise after food is wasted increases the desire to reduce waste. This study highlights the interdependent nature of motivations and practices and could guide public policy and awareness campaigns for more targeted and effective waste reduction strategies. Targeted public awareness campaigns emphasising the environmental impact of food waste and educational programs integrated into existing initiatives could effectively reduce household food waste in the UK.",
+      "authors": [
+        "Toritseju Begho",
+        "Olusegun Fadare"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.1016/j.clrc.2023.100142",
+      "work_type": "article",
+      "cited_by_count": 33,
+      "relevance_score": 3,
+      "relevance_justification": "It provides meaningful evidence about household food-waste practices and motivations, including saving as a motivation, but does not examine single-use plastics or grocery costs directly.",
+      "key_findings": [
+        "Using UK household data, the study identifies motivation bundles (saving, environmental considerations, emotions) and management bundles (plan, inspect, proactive); proactive management was more likely to reduce food waste.",
+        "Motivations and management practices were complementary, and the authors suggest targeted awareness campaigns and education as potential strategies."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not report grocery-cost outcomes or establish whether food-waste reduction saves households money.",
+          "It does not examine single-use plastic use or whether the practices affect food waste and plastic use together."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W3181396474",
+      "title": "Integrated Strategies for Household Food Waste Reduction in Bangkok",
+      "abstract": "Urban food waste issues in developing economies have recently attracted the attention of policymakers, practitioners, and academics in the course of implementing the Paris Agreement and the SDGs. In our case study city of Bangkok, Thailand, household food waste generation doubled from 2003 to 2018, with a similar increase in per capita amounts. Using an extensive literature review, statistical models, and a questionnaire survey, the authors clarified factors influencing food waste generation and separation before disposal, and reuse/recycling activity in urban households. Results showed that pre-purchase checks can not only prevent food waste but can also increase the reuse/recycling of food waste. Citizens with higher levels of education and those showing more concern about social issues and global warming are more likely to separate food waste before disposal and to participate in reuse/recycling activities. Finally, this paper proposes a seven-stage action-based model of integrated strategies for improving household food and food waste management to prevent/reduce food waste generation as well as remedy existing policy gaps in Bangkok.",
+      "authors": [
+        "Pongsun Bunditsakulchai",
+        "Chen Liu"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.3390/su13147651",
+      "work_type": "article",
+      "cited_by_count": 43,
+      "relevance_score": 3,
+      "relevance_justification": "It offers transferable evidence on household food-waste prevention practices, especially pre-purchase checks, but does not directly address single-use plastics or grocery costs.",
+      "key_findings": [
+        "A Bangkok case study using a literature review, statistical models, and a questionnaire survey found that pre-purchase checks can prevent food waste and increase food-waste reuse or recycling.",
+        "The study proposes a seven-stage action-based model for household food and food-waste management."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not report grocery-cost effects of pre-purchase checks or other strategies.",
+          "It does not assess single-use plastic use or the combined effects of practices on food waste and plastics."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4402883988",
+      "title": "Fresh produce on the loose: examining the coherence between plastic packaging and food waste policy using the case study of fruit and vegetables in the UK",
+      "abstract": "The UK fresh produce sector (fruit and vegetables) uses 38 kt of plastic consumer packaging per year and is the fifth largest product category for the creation of plastic waste in the UK. One way of addressing this is to sell fresh produce loose, without packaging. This study takes a mixed methods approach of a literature search of historical loose produce trials and a policy coherence analysis of plastic packaging and food waste policy, addressing the research gaps in those areas. The results are used to check progress against UK Plastics Pact (UKPP) targets and alignment with Courtauld 2030 (C2030) and the United Nations Sustainable Development Goal (SDG) 12.3 on food waste. Both methods highlight a tension between food waste and plastics reduction policies at all levels and the literature survey shows there is now a will amongst retailers to overcome this. This incoherence is mitigated using caveats in the plastics policies, such as ‘where shelf-life is unaffected’. There is additional scope to harmonise further by addressing compostables and reduction targets. Supermarkets’ plastics policies are shown to be generally coherent with each other and the pact, but implementation of individual policies between retailers varies considerably. For the removal of consumer packaging from fresh produce to continue, food waste in the supply chain, the amount of transit packaging used, and wider social engagement on packaging and food waste must be considered. The need for better data on packaging usage is highlighted.",
+      "authors": [
+        "Sarah C. Greenwood",
+        "Christian John Reynolds"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1088/2976-601x/ad7ff3",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "relevance_score": 3,
+      "relevance_justification": "It directly examines the policy tension between plastic packaging reduction and food-waste reduction for fresh produce, offering relevant insight into potential trade-offs. Its focus is sectoral policy and supply chains rather than household practices or grocery costs.",
+      "key_findings": [
+        "A mixed-methods study of UK fruit and vegetable packaging policies and loose-produce trials finds tension between plastic-packaging and food-waste reduction policies, partly mitigated by caveats such as preserving shelf life.",
+        "The study notes that continued removal of consumer packaging should account for supply-chain food waste, transit packaging, and social engagement; it also highlights a need for better packaging-use data."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not report household-level effects of loose produce on food waste or single-use plastic use.",
+          "It does not assess how packaging choices or any resulting waste trade-offs affect grocery costs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2753623530",
+      "title": "Trade-offs: The Production of Sustainability in Households",
+      "abstract": "Over the past half-century, environmental problems have become increasingly serious and seemingly intractable, and a careless, clueless, or contemptuous consumer is often portrayed as the root cause of this environmental decline. This study takes a different approach to evaluating the demand for resources by households, assessing possible pro-environmental paths forward through a study of highly ecologically-conscious households. By modeling \"green\" households as producers of sustainability rather than consumers of environmental products, the sustainability work that takes place in households is brought into focus. An investigation of household sustainability production makes possible the evaluation of the trade-offs inherent in these pro-environmental activities. Ethnographic interviews with 23 sustainability-oriented households with young children living in and near Portland, Oregon, provide data on how households balance priorities and get things done in day-to-day life by employing the available resources, limited by constraining factors. An orienting perspective combining neoclassical and radical political economic theories of household production frames the analysis of how households make choices between alternatives. Sociological theories of consumption and theories of social practice aid in the analysis of how these choices have evolved over time, and how household members view the social meanings of these choices. Particular attention is paid to areas of day-to-day life neglected in previous research--household waste, comfort, and cleanliness. The results indicate that there is not one \"sustainability\" with varying degrees across a \"green\" spectrum, but rather varying priorities in the sustainability realm--personal health, nature, waste avoidance, technology, and community. This analysis reveals some of the negative consequences of shifting the responsibility for environmental protection to households. Ecologically-conscious households devote substantial time and money to these sustainability efforts, but their efforts frequently stimulate conflicts, and the end results are rarely perfect. Constrained resources and limited information mean household members must make trade-offs between competing priorities, often under duress. [Truncated]",
+      "authors": [
+        "Kirstin Munro"
+      ],
+      "publication_year": 2017,
+      "doi": "https://doi.org/10.15760/etd.3450",
+      "work_type": "dissertation",
+      "cited_by_count": 1,
+      "relevance_score": 4,
+      "relevance_justification": "Directly examines household sustainability practices, including waste avoidance, and the time, money, and trade-offs involved. It offers relevant evidence about household costs and competing priorities, though it does not specifically study food waste or single-use plastics together.",
+      "key_findings": [
+        "Interviews with 23 sustainability-oriented households found that households prioritize different sustainability goals and make trade-offs under constraints of time, money, and information.",
+        "The study reports that sustainability efforts can require substantial household time and money, generate conflicts, and produce imperfect outcomes."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract does not specifically examine food-waste reduction or single-use plastic reduction practices.",
+          "It does not establish how these practices interact or affect grocery costs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W1799140791",
+      "title": "Food Packaging Trends for the Refrigerator",
+      "abstract": "Issue of study: Consumers interact with primary food packaging and the refrigerator on a daily basis, although the interaction and impact food packaging has on the design of refrigerators is not clear. The Swedish home appliances company Electrolux, manufacturer’s refrigerators with the consumer needs in mind. The food packaging market is diversified in terms of formats, dimensions, functions and materials. Thus, anticipating the potential changes might help Electrolux to improve even further. Purpose: The purpose of this study was to explore the primary packaging trends of chilled and frozen foods in order to analyse how they might impact the design and development of future refrigerators. Method: A qualitative research was conducted; primary data was collected with resource to an exploratory method of in-depth semi-structured interviews of packaging professionals and to an online observation of four food categories in Sweden and in the United Kingdom; secondary data was collected by literature research. The methods resulted in inductive and deductive inferencing respectively, therefore in this study, results and discussion lead to an abductive reasoning, with conclusions generated from the collected data. Conclusions: Convenience is one of the most important drivers of packaging changes. Other trends are sustainability, health and safety, although incorporation of technology and package / product personalization are likely to grow in importance. Primary food packaging will likely become more environmental friendly, with the use of bioplastics in detriment of glass in formats such as flexible pouches. The future will potentially have both smaller and bulkier packages, as well as portion control and multipacks. In the next five to ten years, the future of packaging will not likely be focused on the older population, new formats, incorporation of radio frequency identification, edible packaging and nanotechnology. Currently, differences between the English and the Swedish market are noticeable mostly in the type [Truncated]",
+      "authors": [
+        "Elisabete Alves Da Silva Oliveira"
+      ],
+      "publication_year": 2015,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 2,
+      "relevance_score": 2,
+      "relevance_justification": "The study concerns food packaging trends and sustainability, which is related to reducing single-use plastics, but focuses on packaging and refrigerator design rather than household waste-reduction practices or grocery costs.",
+      "key_findings": [
+        "Based on interviews with packaging professionals, online observation of food categories in Sweden and the United Kingdom, and literature research, the study identifies convenience as a major driver of packaging changes, alongside sustainability, health, and safety.",
+        "The abstract anticipates more environmentally friendly packaging, including bioplastics, as well as both smaller and bulkier packages and portion-control formats."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study does not examine household food-waste reduction practices or their interaction with plastic-reduction practices.",
+          "It does not assess effects on grocery costs."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 3,
+      "subq2": 2
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "Household food-management practices associated with lower food waste in the supplied studies include proactive management and pre-purchase checks. The UK study reports proactive management as more likely to reduce food waste; the Bangkok study reports that pre-purchase checks can prevent food waste and increase reuse or recycling. Neither abstract establishes effects on grocery costs or single-use plastic use.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W3181396474"
+        ]
+      },
+      {
+        "text": "In Bangkok, a questionnaire study found that household food and plastic waste increased during COVID-19; the shift from eating out to online delivery was associated with more plastic packaging and food waste. The abstract suggests food planning and management and delivery services as intervention points, but does not evaluate whether these reduce waste or costs.",
+        "citation_ids": [
+          "https://openalex.org/W3187313147"
+        ]
+      },
+      {
+        "text": "A UK policy analysis identifies tension between reducing plastic packaging and reducing food waste in fresh produce, with shelf-life caveats used to mitigate that tension. It does not establish household-level outcomes or grocery-cost effects.",
+        "citation_ids": [
+          "https://openalex.org/W4402883988"
+        ]
+      },
+      {
+        "text": "Interviews with 23 sustainability-oriented households found that sustainability efforts can require substantial time and money and involve trade-offs under resource and information constraints. The abstract does not specify grocery costs or connect these trade-offs to food-waste and single-use-plastic practices.",
+        "citation_ids": [
+          "https://openalex.org/W2753623530"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "The retrieved abstracts do not report whether any household practice or intervention reduces both food waste and single-use plastic use while keeping grocery costs from rising; they also do not quantify grocery-cost changes alongside either outcome.",
+        "citation_ids": [
+          "https://openalex.org/W3187313147",
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W3181396474",
+          "https://openalex.org/W4402883988"
+        ]
+      },
+      {
+        "text": "The retrieved sample does not establish how household food-waste and plastic-reduction practices interact or trade off in their effects on grocery costs. The policy analysis concerns UK fresh-produce packaging and the household interviews concern sustainability broadly, rather than measured household grocery outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4402883988",
+          "https://openalex.org/W2753623530"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The Bangkok COVID-19 findings come from a semi-quantitative, face-to-face questionnaire in one city during an exceptional period. The abstract reports associations with a shift to delivery, not causal effects or evidence that the suggested intervention points would reduce waste.",
+        "citation_ids": [
+          "https://openalex.org/W3187313147"
+        ]
+      },
+      {
+        "text": "The food-management findings are from UK household data, while the pre-purchase-check findings are from a Bangkok case study; the abstracts do not establish that these findings generalize across settings or demonstrate effects on plastics or costs.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W3181396474"
+        ]
+      },
+      {
+        "text": "The loose-produce study analyzes policy coherence and historical trials rather than reporting household-level measurements of food waste, plastic use, or grocery spending; its findings therefore support a policy-level trade-off, not a quantified household effect.",
+        "citation_ids": [
+          "https://openalex.org/W4402883988"
+        ]
+      },
+      {
+        "text": "The household trade-off evidence is based on ethnographic interviews with 23 sustainability-oriented households with young children in and near Portland, Oregon, limiting its direct applicability to households generally and to the specific food, plastic, and grocery-cost outcomes in the question.",
+        "citation_ids": [
+          "https://openalex.org/W2753623530"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "This sample supports only a qualified partial answer: it identifies food-management practices associated with food-waste reduction and a policy-level tension between plastic packaging and food waste. It does not answer whether households can reduce both outcomes without increasing grocery costs, because the supplied abstracts do not report the required combined household outcomes or grocery-cost changes.",
+      "citation_ids": [
+        "https://openalex.org/W4387580364",
+        "https://openalex.org/W3181396474",
+        "https://openalex.org/W4402883988",
+        "https://openalex.org/W3187313147"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies addressing this question should measure household food waste, single-use plastic use, and grocery spending together when evaluating practices such as proactive food management, pre-purchase checks, and packaging choices; the supplied abstracts do not provide these joint outcomes.",
+        "citation_ids": [
+          "https://openalex.org/W4387580364",
+          "https://openalex.org/W3181396474",
+          "https://openalex.org/W4402883988"
+        ]
+      },
+      {
+        "text": "Future evaluations of loose-produce or packaging changes should assess household outcomes alongside shelf-life and food-waste trade-offs, since the supplied policy analysis identifies this tension but does not report household-level effects or costs.",
+        "citation_ids": [
+          "https://openalex.org/W4402883988"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 3,
+      "screened_count": 3,
+      "relevance_rate": 1.0
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow can households reduce food waste and single-use plastics without driving up grocery costs?\n\n## 2. Research Plan\n\n- **subq1:** What household practices and interventions are associated with changes in both food waste and single-use plastic use, and how do grocery costs change alongside those outcomes?\n- **subq2:** How do household practices that reduce food waste and single-use plastic use interact or trade off in their effects on grocery costs?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0023, retrieval $0.0000, total $0.0023 (USD)\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- Household food-management practices associated with lower food waste in the supplied studies include proactive management and pre-purchase checks. The UK study reports proactive management as more likely to reduce food waste; the Bangkok study reports that pre-purchase checks can prevent food waste and increase reuse or recycling. Neither abstract establishes effects on grocery costs or single-use plastic use. [https://openalex.org/W4387580364, https://openalex.org/W3181396474]\n- In Bangkok, a questionnaire study found that household food and plastic waste increased during COVID-19; the shift from eating out to online delivery was associated with more plastic packaging and food waste. The abstract suggests food planning and management and delivery services as intervention points, but does not evaluate whether these reduce waste or costs. [https://openalex.org/W3187313147]\n- A UK policy analysis identifies tension between reducing plastic packaging and reducing food waste in fresh produce, with shelf-life caveats used to mitigate that tension. It does not establish household-level outcomes or grocery-cost effects. [https://openalex.org/W4402883988]\n- Interviews with 23 sustainability-oriented households found that sustainability efforts can require substantial time and money and involve trade-offs under resource and information constraints. The abstract does not specify grocery costs or connect these trade-offs to food-waste and single-use-plastic practices. [https://openalex.org/W2753623530]\n\n### Evidence gaps\n\n- The retrieved abstracts do not report whether any household practice or intervention reduces both food waste and single-use plastic use while keeping grocery costs from rising; they also do not quantify grocery-cost changes alongside either outcome. [https://openalex.org/W3187313147, https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988]\n- The retrieved sample does not establish how household food-waste and plastic-reduction practices interact or trade off in their effects on grocery costs. The policy analysis concerns UK fresh-produce packaging and the household interviews concern sustainability broadly, rather than measured household grocery outcomes. [https://openalex.org/W4402883988, https://openalex.org/W2753623530]\n\n### Evidence limitations\n\n- The Bangkok COVID-19 findings come from a semi-quantitative, face-to-face questionnaire in one city during an exceptional period. The abstract reports associations with a shift to delivery, not causal effects or evidence that the suggested intervention points would reduce waste. [https://openalex.org/W3187313147]\n- The food-management findings are from UK household data, while the pre-purchase-check findings are from a Bangkok case study; the abstracts do not establish that these findings generalize across settings or demonstrate effects on plastics or costs. [https://openalex.org/W4387580364, https://openalex.org/W3181396474]\n- The loose-produce study analyzes policy coherence and historical trials rather than reporting household-level measurements of food waste, plastic use, or grocery spending; its findings therefore support a policy-level trade-off, not a quantified household effect. [https://openalex.org/W4402883988]\n- The household trade-off evidence is based on ethnographic interviews with 23 sustainability-oriented households with young children in and near Portland, Oregon, limiting its direct applicability to households generally and to the specific food, plastic, and grocery-cost outcomes in the question. [https://openalex.org/W2753623530]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies addressing this question should measure household food waste, single-use plastic use, and grocery spending together when evaluating practices such as proactive food management, pre-purchase checks, and packaging choices; the supplied abstracts do not provide these joint outcomes. [https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988]\n- Future evaluations of loose-produce or packaging changes should assess household outcomes alongside shelf-life and food-waste trade-offs, since the supplied policy analysis identifies this tension but does not report household-level effects or costs. [https://openalex.org/W4402883988]\n\n### Evidence sufficiency\n\nInsufficient evidence for a qualified answer\n- This sample supports only a qualified partial answer: it identifies food-management practices associated with food-waste reduction and a policy-level tension between plastic packaging and food waste. It does not answer whether households can reduce both outcomes without increasing grocery costs, because the supplied abstracts do not report the required combined household outcomes or grocery-cost changes. [https://openalex.org/W4387580364, https://openalex.org/W3181396474, https://openalex.org/W4402883988, https://openalex.org/W3187313147]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Impact of COVID-19 on Food and Plastic Waste Generated by Consumers in Bangkok** — Chen Liu, Pongsun Bunditsakulchai, Qiannan Zhuo; 2021  \nOpenAlex ID: https://openalex.org/W3187313147 | DOI: https://doi.org/10.3390/su13168988\n- **Does household food waste prevention and reduction depend on bundled motivation and food management practices?** — Toritseju Begho, Olusegun Fadare; 2023  \nOpenAlex ID: https://openalex.org/W4387580364 | DOI: https://doi.org/10.1016/j.clrc.2023.100142\n- **Integrated Strategies for Household Food Waste Reduction in Bangkok** — Pongsun Bunditsakulchai, Chen Liu; 2021  \nOpenAlex ID: https://openalex.org/W3181396474 | DOI: https://doi.org/10.3390/su13147651\n- **Fresh produce on the loose: examining the coherence between plastic packaging and food waste policy using the case study of fruit and vegetables in the UK** — Sarah C. Greenwood, Christian John Reynolds; 2024  \nOpenAlex ID: https://openalex.org/W4402883988 | DOI: https://doi.org/10.1088/2976-601x/ad7ff3\n- **Trade-offs: The Production of Sustainability in Households** — Kirstin Munro; 2017  \nOpenAlex ID: https://openalex.org/W2753623530 | DOI: https://doi.org/10.15760/etd.3450\n\n- **DOIs with Crossref metadata; a reference check only:** 5 of 5 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 0.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q3_household_waste/comparison_run/adaptive/human_review_20261215_155511_195928.csv",
+  "execution": {
+    "iteration": 1,
+    "api_calls": 6,
+    "tokens_used": 11479,
+    "runtime_seconds": 32.94,
+    "unresolved_subquestion_ids": [],
+    "input_tokens": 8616,
+    "output_tokens": 2863,
+    "retrieval_calls": 2,
+    "usage_complete": true,
+    "call_log": [
+      {
+        "stage": "planner_initial",
+        "model": "gpt-6-luna",
+        "input_tokens": 1108,
+        "output_tokens": 417
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 2456,
+        "output_tokens": 805
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 1684,
+        "output_tokens": 391
+      },
+      {
+        "stage": "assessment",
+        "model": "gpt-6-luna",
+        "input_tokens": 3368,
+        "output_tokens": 1250
+      }
+    ],
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0022930999999999997,
+      "retrieval": 0.0,
+      "total": 0.0022930999999999997
+    },
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": "individual-v3",
+  "revision_log": [],
+  "doi_check": {
+    "total_checked": 5,
+    "found": 5,
+    "not_found": 0,
+    "errors": 0,
+    "without_doi": 0,
+    "results": [
+      {
+        "doi": "10.3390/su13168988",
+        "status": "found"
+      },
+      {
+        "doi": "10.1016/j.clrc.2023.100142",
+        "status": "found"
+      },
+      {
+        "doi": "10.3390/su13147651",
+        "status": "found"
+      },
+      {
+        "doi": "10.1088/2976-601x/ad7ff3",
+        "status": "found"
+      },
+      {
+        "doi": "10.15760/etd.3450",
+        "status": "found"
+      }
+    ]
+  }
+}

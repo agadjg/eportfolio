@@ -1,0 +1,29 @@
+{
+  "total_checked": 5,
+  "found": 4,
+  "not_found": 1,
+  "errors": 0,
+  "without_doi": 3,
+  "results": [
+    {
+      "doi": "10.3390/recycling6010012",
+      "status": "found"
+    },
+    {
+      "doi": "10.1016/j.envsci.2023.04.005",
+      "status": "found"
+    },
+    {
+      "doi": "10.55248/gengpi.5.1124.3102",
+      "status": "found"
+    },
+    {
+      "doi": "10.1787/c62069e7-en",
+      "status": "found"
+    },
+    {
+      "doi": "10.15781/t21n7z35x",
+      "status": "not_found"
+    }
+  ]
+}

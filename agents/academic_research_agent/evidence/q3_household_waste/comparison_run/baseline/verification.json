@@ -1,0 +1,192 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "The supplied evidence points to reducing avoidable food purchases and waste as a relevant household strategy, but it does not establish which specific practices reduce waste while keeping grocery bills down. A qualitative study of 20 young-adult households identifies overconsumption and contextual habits among barriers to reducing food waste; it does not report grocery-cost effects.",
+      "citation_ids": [
+        "W2418300836"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "claims",
+      "text": "Reusable products are frequently identified as a way to reduce single-use plastics, but the supplied studies do not show whether adopting them raises or lowers household grocery costs. The Polish study reports stakeholder support for reusable products, while the policy analysis says outcomes depend partly on substitutes and enforcement.",
+      "citation_ids": [
+        "W4366085747",
+        "W3205242131"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "claims",
+      "text": "Meal kits may reduce food waste through pre-portioned ingredients, but the supplied comparison does not establish that they lower household grocery spending. It reports lower estimated energy use and emissions than a grocery-equivalent meal, alongside substantially more packaging per meal; its reported cost savings concern energy and emissions, not grocery bills.",
+      "citation_ids": [
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "evidence_gaps",
+      "text": "The supplied abstracts do not directly evaluate household strategies against both outcomes in the question: food waste and single-use plastic reduction, with grocery costs measured. In particular, they provide no comparative household grocery-cost results for reusable packaging or other plastic-reduction practices.",
+      "citation_ids": [
+        "W2418300836",
+        "W4366085747",
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "evidence_gaps",
+      "text": "The abstract on green and digital technologies provides no findings or methods beyond publication and disclaimer information, so it cannot establish which technologies reduce food waste or their cost implications.",
+      "citation_ids": [
+        "W4390851927"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "limitations",
+      "text": "This is a preliminary synthesis of supplied titles, metadata, and abstracts only; it is not a full-text review. The retrieved sample combines a small qualitative household study, policy and industry-focused publications, and a meal-kit comparison, and does not directly test an integrated household approach to both waste types and grocery costs.",
+      "citation_ids": [
+        "W2418300836",
+        "W4366085747",
+        "W3205242131",
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "limitations",
+      "text": "The household food-waste study concerns 20 households of young adults in one Norwegian location, limiting how broadly its reported barriers can be applied from this abstract alone.",
+      "citation_ids": [
+        "W2418300836"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C8",
+      "kind": "limitations",
+      "text": "The meal-kit comparison reports estimated energy and emissions costs, not grocery prices paid by households; its results therefore cannot answer whether meal kits reduce grocery costs.",
+      "citation_ids": [
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C9",
+      "kind": "recommendations",
+      "text": "Future studies should compare household practices that address food waste and single-use plastics together, while measuring grocery spending as well as waste outcomes; these linked outcomes are not reported in the supplied household and plastic-reduction abstracts.",
+      "citation_ids": [
+        "W2418300836",
+        "W4366085747"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C10",
+      "kind": "recommendations",
+      "text": "Cost evaluations of plastic-reduction options should distinguish household grocery prices from environmental or energy-related costs, since the supplied meal-kit study reports the latter rather than grocery spending.",
+      "citation_ids": [
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C11",
+      "kind": "assessment",
+      "text": "The sample supports only a qualified, partial answer: it identifies overconsumption as a food-waste barrier and reusable products as a proposed plastic-reduction approach, but does not establish household grocery-cost effects for these strategies or assess them together. It is therefore insufficient to answer how households can achieve both goals without higher grocery costs.",
+      "citation_ids": [
+        "W2418300836",
+        "W4366085747",
+        "W2758439376"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W3131819715",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4366085747",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2418300836",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404387285",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4390851927",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W3205242131",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2968693728",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "not_available",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W2758439376",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "827e3f30a9bfdacd6bb6a7a937495c836746155dc311dd6c6f9fac3291940b4e"
+}
