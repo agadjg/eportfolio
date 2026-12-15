@@ -115,3 +115,37 @@ Cost is now examined ("what effects do they have on grocery costs"; "whether cos
 **Observations**:
 Half of the selected publications (4 of 8) have no DOI in their OpenAlex record, so they could not be checked. A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
 
+
+## Q3 comparison run (adaptive v3 vs baseline), with DOI checks and estimated costs
+- Date: 15/12/2026; commit dd414d1 (run committed in 5956110)
+- Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.run_comparison --question "How can households reduce food waste and single-use plastics without driving up grocery costs?" --output-dir evidence/q3_household_waste/comparison_run --year-from 2015 --year-to 2026 --max-iterations 2 --max-tokens 30000 --baseline-max-results-per-query 12 --check-dois --input-usd-per-million 0.10 --output-usd-per-million 0.50 --retrieval-usd-per-call 0
+- Baseline DOI check afterwards: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q3_household_waste/comparison_run/baseline/state.json --output evidence/q3_household_waste/comparison_run/baseline_doi_check.json
+- Rates: same as the Q1 comparison run (OpenAI pricing page, OpenAI n.d.d, recorded on 14/12/2026); OpenAlex treated as free (retrieval $0)
+- Both systems: same question and year range, 20 API calls and 30,000 tokens each
+- Adaptive: 2 iterations allowed, structured input, 3 results per query. Baseline: one query (the question), 12 results, first 8 selected
+
+**Results**:
+
+| | Adaptive | Baseline |
+|---|---|---|
+| Status | coverage_met (round 1 of 2) | completed |
+| Papers | 6 retrieved, 5 relevant | 12 retrieved, 8 selected |
+| Coverage | subq1: 3, subq2: 2 (met) | n/a |
+| Evidence sufficient (model's own verdict) | False | False |
+| API calls (retrieval) | 6 (2) | 2 (1) |
+| Tokens (input / output) | 11,479 (8,616 / 2,863) | 4,478 (3,595 / 883) |
+| Estimated cost | $0.0023 | $0.0008 |
+| DOIs with a Crossref record | 5 of 5 checked; 0 without DOI | 4 of 5 checked; 3 of the 8 selected have no DOI and could not be checked; no Crossref record 1 |
+
+- No requery: coverage was met after the first round (two queries, 3 results each, no duplicates, 5 of 6 relevant), so the revision log is empty.
+- The plan follows the v2 structure: subq1 covers food waste and plastics together. subq2 covers how they interact or trade off.
+- No paper is cited by both systems.
+- The baseline DOI with no Crossref record is 10.15781/t21n7z35x. 
+
+**Observations**:
+- This run gives no evidence on the gap-driven requery: the second round was never used.
+- The life-cycle term flagged after the v2 retest appears in the subq2 query but does not suggest drift toward environmental studies (plastic packaging coherence, household sustainability trade-offs, packaging trends).
+- Retrieved evidence: 6 papers against the baseline's 12. The adaptive agent stopped after one round; the evidence used is 5 screened-relevant papers against the baseline's first 8 selected. 
+- Costs: the adaptive agent used about 2.6 times the tokens and 2.9 times the estimated cost of the baseline. Both agents judged the evidence insufficient.
+- The DOI counts are not directly comparable: the adaptive count covers its screened-relevant papers.
+

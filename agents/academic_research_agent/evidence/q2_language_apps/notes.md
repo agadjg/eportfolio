@@ -103,3 +103,34 @@ Examples is fixed. Learner groups still not covered.
 The DOI with no Crossref record is 10.5281/zenodo.24006594, a Zenodo DOI registered with DataCite, so a 404 from Crossref is expected and does not mean the DOI is wrong. A reference check only: it mostly confirms that the DOIs OpenAlex supplies have Crossref records, not that the sources are relevant or of good quality.
 
 
+## Q2 comparison run (adaptive v3 vs baseline), with DOI checks and estimated costs
+- Date: 15/12/2026; commit dd414d1 (run committed in df4486c)
+- Command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.run_comparison --question "How is the use of language learning apps such as Duolingo associated with language learning outcomes?" --output-dir evidence/q2_language_apps/comparison_run --year-from 2015 --year-to 2026 --max-iterations 2 --max-tokens 30000 --baseline-max-results-per-query 12 --check-dois --input-usd-per-million 0.10 --output-usd-per-million 0.50 --retrieval-usd-per-call 0
+- Baseline DOI check afterwards: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m evaluation.check_baseline_dois --state evidence/q2_language_apps/comparison_run/baseline/state.json --output evidence/q2_language_apps/comparison_run/baseline_doi_check.json
+- Rates: same as the Q1 comparison run (OpenAI pricing page, OpenAI n.d.d, recorded on 14/12/2026); OpenAlex treated as free (retrieval $0)
+- Both systems: same question and year range, 20 API calls and 30,000 tokens each
+- Adaptive: 2 iterations allowed, structured input, 3 results per query. Baseline: one query (the question), 12 results, first 8 selected
+
+**Results**:
+
+| | Adaptive | Baseline |
+|---|---|---|
+| Status | coverage_met (round 1 of 2) | completed |
+| Papers | 6 retrieved, 5 relevant | 12 retrieved, 8 selected |
+| Coverage | subq1: 3, subq2: 2 (met) | n/a |
+| Evidence sufficient (model's own verdict) | True | True |
+| API calls (retrieval) | 6 (2) | 2 (1) |
+| Tokens (input / output) | 10,934 (8,087 / 2,847) | 3,948 (2,917 / 1,031) |
+| Estimated cost | $0.0022 | $0.0008 |
+| DOIs with a Crossref record | 5 of 5 checked; 0 without DOI | 7 of 7 checked; 1 of 8 selected has no DOI |
+
+- No requery: coverage was met after the first round (two queries, 3 results each, no duplicates, 5 of 6 relevant), so the revision log is empty.
+- Two papers are cited by both agents (10.5430/jct.v13n2p197, 10.20448/edu.v10i1.5488).
+
+**Observations**:
+- This run gives no evidence on the gap-driven requery as the second round was never used.
+- Retrieved evidence: the adaptive agent retrieved 6 papers stopping after one round while the baseline retrieved 12 papers. The evidence used is 5 screened-relevant papers against the baseline's first 8 selected. 
+- The plan's subquestions still do not name learner groups (noted after the v2 planner retest). subq2 asks only what "factors may account for variation".
+- Costs: the adaptive agent used about 2.8 times the tokens and 2.8 times the estimated cost of the baseline. Both judged the retrieved evidence sufficient.
+- The DOI counts are not directly comparable: the adaptive count covers its screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.
+
