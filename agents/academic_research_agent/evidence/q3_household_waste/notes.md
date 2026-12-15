@@ -144,8 +144,6 @@ Half of the selected publications (4 of 8) have no DOI in their OpenAlex record,
 
 **Observations**:
 - This run gives no evidence on the gap-driven requery: the second round was never used.
-- The life-cycle term flagged after the v2 retest appears in the subq2 query but does not suggest drift toward environmental studies (plastic packaging coherence, household sustainability trade-offs, packaging trends).
 - Retrieved evidence: 6 papers against the baseline's 12. The adaptive agent stopped after one round; the evidence used is 5 screened-relevant papers against the baseline's first 8 selected. 
 - Costs: the adaptive agent used about 2.6 times the tokens and 2.9 times the estimated cost of the baseline. Both agents judged the evidence insufficient.
-- The DOI counts are not directly comparable: the adaptive count covers its screened-relevant papers.
-
+- The DOI counts are not directly comparable: the adaptive count covers its 5 screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.

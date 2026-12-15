@@ -105,24 +105,37 @@ Settings and their defaults in `agent/main.py`:
 | `--max-results-per-query` | 3 |
 | `--reports-dir` | `reports/` in this folder |
 
-The agent does not requert with the default `--max-iterations 1`, but adjusting to 2 or more will enable this option.
+The agent does not requery with the default `--max-iterations 1`, but adjusting to 2 or more will enable this option.
 
 ### 4.5. Comparison with the Baseline Agent
 
 ```bash
-python -m evaluation.run_comparison \
-  --question "How does circadian rhythm relate to employees' work performance?" \
+PYTHONDONTWRITEBYTECODE=1 python -m evaluation.run_comparison \
+  --question "How is digital game engagement associated with creative personality traits among teenagers?" \
   --year-from 2015 --year-to 2026 \
+  --max-tokens 30000 \
   --max-iterations 2 \
-  --output-dir reports/comparison_circadian_01
+  --baseline-max-results-per-query 12 \
+  --check-dois \
+  --input-usd-per-million 0.1 --output-usd-per-million 0.5 --retrieval-usd-per-call 0 \
+  --output-dir reports/<new_folder>
 ```
 
-This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. 
+This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. `reports/` is ignored by git; the recorded runs were copied to `evidence/q1_games_creativity/`, `evidence/q2_language_apps/` and `evidence/q3_household_waste/`.
 
 For comparison runs:
 
-- **`--max-iterations 2`**: with the default of 1 the requery step never runs, so the comparison would not test adaptation. A value of 2 allows the initial search plus one requery round.
+- **`--max-iterations 2`** (adaptive only): with the default of 1 the requery step never runs, so the comparison would not test adaptation. A value of 2 allows the initial search plus one requery round.
 - **`--structured-input`** (added automatically by `run_comparison`): keeps the question exactly as written, so both systems get the same input. When running `agent.main` on its own for a comparison, include this flag.
+- **`--baseline-max-results-per-query 12`** (baseline only): the shared `--max-results-per-query` (default 3) suits the adaptive agent, which runs several queries. The baseline runs a single query, so with the shared value it would see at most 3 papers, against the adaptive agent's 12 in Q1. Without the flag the baseline keeps the shared value.
+- **`--input-usd-per-million`, `--output-usd-per-million`, `--retrieval-usd-per-call`**: one set of rates is used for both cost estimates, so the costs are comparable. Any rate left out shows as unknown. The rates above are the ones used for Q1–Q3.
+- **`--check-dois`** (adaptive only): counts how many cited DOIs have a Crossref record (section 5 of the report). This is a reference check only; it does not judge validity or relevance. The baseline is checked afterwards with a separate script, which reads the saved state and never edits it:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python -m evaluation.check_baseline_dois \
+  --state reports/<new_folder>/baseline/state.json \
+  --output reports/<new_folder>/baseline_doi_check.json
+```
 
 The baseline can also be run on its own:
 

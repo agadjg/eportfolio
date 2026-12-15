@@ -182,9 +182,8 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 **Observations**:
 - Single sample, indicative only. With the same settings as the v3 run (except --max-tokens), the adaptive agent retrieved 9 papers instead of 12: the plans differed, so the retrieved sets differed. Whether OpenAlex varies for identical queries was not tested.
 - subq1 reached the threshold after the requery. The new queries also dropped the exact-phrase quotes, so one run cannot separate following the gap from a wider search.
-- Query design: the initial subq2 query chained several exact-phrase quotes and returned 0 results, and the v3 planner prompt does not prevent this. 
+- The initial subq2 query chained several exact-phrase quotes and returned 0 results, and the v3 planner prompt does not prevent this. 
 - Planner queries with several exact-phrase quotes can return nothing. Therefore, a prompt rule against chaining quoted phrases could be tested as a future improvement.
-- Retrieval volume was comparable (9 against 12), but the evidence used differs: 4 screened-relevant papers against the baseline's first 8 selected. The figures compare complete workflows, not retrieval alone; the DOI counts have different denominators for the same reason.
-- Costs: The adaptive agent used about 4.4 times the tokens and 5.5 times the estimated cost of the baseline; both judged the evidence insufficient.
-- Files: report.txt and report.md hold the report texts; human_review.csv in each folder holds one row per generated statement with the cited abstracts, for scoring claims. Both CSVs share a format, but adaptive citation IDs are full OpenAlex URLs and baseline ones are bare W IDs and needs to be normalised before scoring.
-
+- Retrieval volume was comparable (9 against 12), but the evidence used differs: 4 screened-relevant papers against the baseline's first 8 selected. 
+- Costs: The adaptive agent used about 4.4 times the tokens and 5.5 times the estimated cost of the baseline. Both agents judged the evidence insufficient.
+- The DOI counts are not directly comparable. The adaptive count covers its 4 screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.

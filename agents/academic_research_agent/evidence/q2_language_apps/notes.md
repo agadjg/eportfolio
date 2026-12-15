@@ -130,7 +130,6 @@ The DOI with no Crossref record is 10.5281/zenodo.24006594, a Zenodo DOI registe
 **Observations**:
 - This run gives no evidence on the gap-driven requery as the second round was never used.
 - Retrieved evidence: the adaptive agent retrieved 6 papers stopping after one round while the baseline retrieved 12 papers. The evidence used is 5 screened-relevant papers against the baseline's first 8 selected. 
-- The plan's subquestions still do not name learner groups (noted after the v2 planner retest). subq2 asks only what "factors may account for variation".
 - Costs: the adaptive agent used about 2.8 times the tokens and 2.8 times the estimated cost of the baseline. Both judged the retrieved evidence sufficient.
-- The DOI counts are not directly comparable: the adaptive count covers its screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.
+- The DOI counts are not directly comparable: the adaptive count covers its 5 screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.
 
