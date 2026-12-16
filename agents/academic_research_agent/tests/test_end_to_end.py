@@ -59,6 +59,13 @@ def service(monkeypatch, tmp_path):
                     queries['target_1']['query'] = 'initial 2'
             payload = {'research_question': RQ, 'subquestions': SQS, 'search_queries': queries, 'reasoning': 'Synthetic plan'}
         elif schema['name'] == 'BatchScreeningResponse':
+            if settings['bad'] == 'screening_refusal' and any(
+                    p['publication_id'].startswith('https://openalex.org/W3') for p in context['publications']):
+                # Refuse only the batch holding the subq3 papers, with a usage-policy 400.
+                return httpx.Response(400, json={'error': {
+                    'message': 'Invalid prompt: your prompt was flagged as potentially '
+                               'violating our usage policy',
+                    'type': 'invalid_request_error', 'param': None, 'code': 'invalid_prompt'}})
             payload = {'results': [{
                 'publication_id': p['publication_id'], 'relevance_score': 4,
                 'relevance_justification': 'Synthetic relevance', 'key_findings': ['Synthetic finding'],
@@ -220,6 +227,40 @@ def test_bad_api_responses_fail_with_partial_snapshot(service, bad, scenario, er
     if bad in ('unknown_id', 'duplicate_query', 'assessment_field'):
         assert saved['state']['publications'][0]['key_findings']
     assert paths[0].with_suffix('.txt').exists()
+
+
+def test_screening_refusal_after_first_batch_keeps_screened_papers(service, monkeypatch):
+    # A Q1 run was refused at screening (HTTP 400, usage policy). Here the first batch of 4 is
+    # screened and the second batch is refused, to check what the failed snapshot keeps.
+    from openai import BadRequestError
+    from agent import openalex_retrieval
+    sleeps = []
+    monkeypatch.setattr(openalex_retrieval.time, 'sleep', sleeps.append)
+    # 3 queries x 2 papers: screening batches of 4 (subq1, subq2) and 2 (subq3, refused).
+    service.update(bad='screening_refusal', scenario='coverage')
+    with pytest.raises(BadRequestError):
+        invoke(service)
+    assert service['calls'].count('BatchScreeningResponse') == 2
+    assert not list(service['reports'].glob('research_state_*.json'))
+    paths = list(service['reports'].glob('failed_research_state_*.json'))
+    assert len(paths) == 1
+    saved = json.loads(paths[0].read_text())
+    assert saved['state']['execution']['status'] == 'failed'
+    assert saved['failure'] == {'stage': 'controller', 'type': 'BadRequestError'}
+    papers = {p['publication_id']: p for p in saved['state']['publications']}
+    assert len(papers) == 6
+    first = [pid for pid in papers if not pid.startswith('https://openalex.org/W3')]
+    refused = [pid for pid in papers if pid.startswith('https://openalex.org/W3')]
+    assert len(first) == 4 and len(refused) == 2
+    for pid in first:
+        assert papers[pid]['relevance_score'] == 4
+        assert papers[pid]['key_findings'] == ['Synthetic finding']
+    for pid in refused:
+        assert papers[pid]['relevance_score'] is None
+    report = paths[0].with_suffix('.txt')
+    assert report.exists()
+    assert 'Execution failed; the report may be incomplete' in report.read_text()
+    assert sleeps == []
 
 
 def test_network_guard_blocks_accidental_connections():
