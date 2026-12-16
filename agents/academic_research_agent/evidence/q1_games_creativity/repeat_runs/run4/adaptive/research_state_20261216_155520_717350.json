@@ -1,0 +1,554 @@
+{
+  "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+  "plan": {
+    "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?"
+      },
+      {
+        "id": "subq2",
+        "question": "How do different forms or levels of digital game engagement relate to creative personality traits among teenagers, and do these associations vary across engagement measures or study designs?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "\"video game\" engagement creativity personality adolescents creative traits",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "\"digital gaming\" playtime immersion motivation openness to experience divergent thinking adolescent",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The defining concepts are digital game engagement, creative personality traits, and teenagers; the RQ does not specify a particular game genre, engagement dimension, or trait measure. I read “digital game engagement” broadly to include involvement and participation, such as playtime, immersion, and motivation, and “creative personality traits” as personality characteristics associated with creativity rather than creative performance alone. The queries use “video game” and “digital gaming” as common scholarly terms for digital games, “adolescents” for teenagers, and “openness to experience” as one relevant personality construct alongside broader creativity terminology. Query 1 adds terms for the population, exposure, and trait construct to retrieve studies directly examining their association and measurement. Query 2 adds engagement dimensions and a related creativity measure to retrieve evidence comparing operationalizations and study approaches; divergent thinking is included as a search bridge to relevant studies, not as a replacement for the RQ’s personality-trait outcome. The second subquestion adds the distinct facet of variation by engagement measure or study design."
+  },
+  "plan_history": [
+    {
+      "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?"
+        },
+        {
+          "id": "subq2",
+          "question": "How do different forms or levels of digital game engagement relate to creative personality traits among teenagers, and do these associations vary across engagement measures or study designs?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "\"video game\" engagement creativity personality adolescents creative traits",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "\"digital gaming\" playtime immersion motivation openness to experience divergent thinking adolescent",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The defining concepts are digital game engagement, creative personality traits, and teenagers; the RQ does not specify a particular game genre, engagement dimension, or trait measure. I read “digital game engagement” broadly to include involvement and participation, such as playtime, immersion, and motivation, and “creative personality traits” as personality characteristics associated with creativity rather than creative performance alone. The queries use “video game” and “digital gaming” as common scholarly terms for digital games, “adolescents” for teenagers, and “openness to experience” as one relevant personality construct alongside broader creativity terminology. Query 1 adds terms for the population, exposure, and trait construct to retrieve studies directly examining their association and measurement. Query 2 adds engagement dimensions and a related creativity measure to retrieve evidence comparing operationalizations and study approaches; divergent thinking is included as a search bridge to relevant studies, not as a replacement for the RQ’s personality-trait outcome. The second subquestion adds the distinct facet of variation by engagement measure or study design."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "\"video game\" engagement creativity personality adolescents creative traits",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "\"digital gaming\" playtime immersion motivation openness to experience divergent thinking adolescent",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 3
+    },
+    {
+      "query": "adolescent video game playing frequency duration genre gaming motivation creative personality openness creativity correlational survey longitudinal study",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 2,
+      "results_count": 3
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4241499765",
+      "title": "Investigation of the Association between Video Game Usage, Personality, Psychological Needs, and Wellbeing",
+      "abstract": "Playing computer games has often been theorised to be linked to the wellbeing of users. However, the variables involved and the relationships and interactions between them have not been established. The purpose of the present study was to investigate, whether there are core aspects of game usage that are related to increased or decreased wellbeing, and the extent to which these depend on players’ real-life situations. The project comprised three studies and used an exploratory sequential mixed-methods design. In the first study, the ways in which players use games were investigated. To identify the key aspects of game usage for distinguishing and describing how players use games, in-depth interviews were conducted with 23 players of different games. This data and two subsequent quantitative tests, the first with 314 participants and the second with 770 participants, were used to develop a game-usage questionnaire and a framework with eight factors. The relationship between game usage and wellbeing was investigated in a longitudinal study conducted over nine months with 531 participants. Personality – as proxy for internal characteristics – and basic psychological needs – as proxy for participants’ situations in life – were taken into account as potential moderators of that relationship. Results showed that the overall correlations between game usage and wellbeing are weak and subsumed by players’ needs and personality. However, there were interactions between game usage and needs: Some game usage factors seem to directly reflect real-life situations and wellbeing; others seem to be common responses to real-life situations with no impact on wellbeing; and others again appear to impact wellbeing depending on the real-life situation. Social game usage seems to be a key factor with relevance for wellbeing. The contribution of this thesis is twofold. It provides a general framework of game usage that can be used in the [Truncated]",
+      "authors": [
+        "Florian Flueggen"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.26686/wgtn.17147894",
+      "work_type": "dissertation",
+      "cited_by_count": 1,
+      "relevance_score": 3,
+      "relevance_justification": "Examines game usage alongside personality in relation to wellbeing, offering potentially transferable evidence about how game engagement and personality interact. It does not specifically study creative personality traits or teenagers.",
+      "key_findings": [
+        "An exploratory sequential mixed-methods project developed a game-usage questionnaire and an eight-factor framework, then examined game usage and wellbeing longitudinally over nine months with personality and psychological needs as potential moderators.",
+        "Overall correlations between game usage and wellbeing were weak and subsumed by needs and personality, although some associations between game-usage factors and wellbeing depended on participants’ real-life situations."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not report associations between game engagement and creative personality traits specifically.",
+          "The abstract does not establish that participants were teenagers or describe age-specific findings."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4417031401",
+      "title": "CREATIVITY WITHOUT BORDERS. OPPORTUNITIES FOR DIGITAL RESOURCES FOR THE CREATIVE DEVELOPMENT OF CUBAN ADOLESCENTS",
+      "abstract": "The International Psychological Forum \"Child in a Digital World\" is dedicated to the issues of sustainable development of young children and adolescents in the context of the transformation of childhood caused by the digitalization of modern society. The Forum is initiated by the Federal Scientific Center for Psychological and Interdisciplinary Research in cooperation with the Faculty of Psychology of the Lomonosov Moscow State University and Russian Psychological Society. The Forum is supported by the the Ministry of Science and Higher Education and Ministry of Health of the Russian Federation. The International Psychological Forum \"Child in a Digital World\" received the auspices of the Commission of the Russian Federation for UNESCO. УДК 159.922.7;08 ББК 88.41;94.",
+      "authors": [],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.61365/forum.2025.165",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "The title concerns digital resources and creative development among Cuban adolescents, which is related to the population and creativity in the research question. The supplied abstract provides no substantive information about games, engagement, or personality traits.",
+      "key_findings": [
+        "The title identifies the topic as opportunities for digital resources to support the creative development of Cuban adolescents; the supplied abstract contains only forum context and no study findings or methods."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The supplied abstract does not specify whether digital games are examined or report any association between game engagement and creative personality traits.",
+          "The supplied abstract does not describe how engagement or creative personality traits are operationalized."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4405247152",
+      "title": "Not All Games Play the Same: Specifying How Components of Video Games May be Associated With Creativity",
+      "abstract": "Understanding the impacts of digital media such as video games is critical for scholarship during the digital transformation. While the literature on the effects of video games continues to grow, there is little work on positive effects, including creativity, either as an outcome from or process within games. Video games are a media type that often requires creative problem‐solving and multiple idea generation. Importantly, adequately theorizing, measuring, and assessing creativity as both an action within video games and a possible outcome of engaging with video games necessitates a detailed understanding of what video games are. Here we propose and outline a taxonomy of the various components within video games that could impact different aspects of creativity interventions and creative processes. We then break down those components, including genre, graphics, mechanics, instructions, incentive systems, and multiplayer functionality. We apply this taxonomy briefly in several games, and Minecraft and Baldur's Gate 3 are used in more depth to show how researchers can apply our proposed framework. Knowing which video game components affect which creativity outcomes can clarify our understanding of creativity and the creative process in a digital world, and identify how gameplay itself can be a creative artifact.",
+      "authors": [
+        "Darian Stapleton",
+        "Thalia R. Goldstein"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1002/jocb.1522",
+      "work_type": "article",
+      "cited_by_count": 5,
+      "relevance_score": 3,
+      "relevance_justification": "Directly addresses video-game components and creativity, offering a framework for considering how game features may relate to creative processes or outcomes. It does not investigate creative personality traits or teenagers specifically.",
+      "key_findings": [
+        "The publication proposes a taxonomy of game components—including genre, graphics, mechanics, instructions, incentives, and multiplayer functionality—that may affect different aspects of creativity.",
+        "It illustrates the framework with several games, including more detailed examples using Minecraft and Baldur's Gate 3, and argues that distinguishing game components can clarify links between gameplay and creativity."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract proposes a framework for game components and creativity but does not report associations with creative personality traits.",
+          "The abstract does not identify teenagers as the population or describe measures of engagement and personality traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2978620120",
+      "title": "Feelings, flow, immersion, social experience, satisfaction and intention to replay: An empirical investigation of online games experience",
+      "abstract": "The market of Massively Multiplayer Online Role-Play Games {MMORPGs) has grown exponentially in the last few years. This thesis examines MMORPG players' game experiences, game satisfaction and replay intention. Results from two investigations show that positive feelings have positive effects in players' flow experience, immersion experience, social experience, game satisfaction, and replay intention. Both flow and social experiences positively influence players' satisfaction while only flow experience positively influences players' replay intention. The thesis provides both theoretical and practical insights that can assist the development of a more detailed and refined understanding of game experiences relative to the online game market.",
+      "authors": [
+        "Bader Albatati"
+      ],
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.26182/5b74edf65acf6",
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Examines several dimensions of MMORPG experience that may inform how game engagement is conceptualized, but it does not address creativity, creative personality, or teenagers.",
+      "key_findings": [
+        "Two investigations examined MMORPG players’ game experiences, satisfaction, and intention to replay; positive feelings were associated with flow, immersion, social experience, satisfaction, and replay intention.",
+        "Flow and social experience positively influenced satisfaction, while only flow experience positively influenced replay intention."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The abstract reports associations among game experiences and satisfaction or replay intention, but not with creative personality traits.",
+          "The abstract does not identify teenagers as the population or compare associations across engagement measures or study designs in relation to creative personality traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4415769272",
+      "title": "Reactions to video games that evoke a feeling of liminality",
+      "abstract": "• Liminal spaces in video games evoke emotions like anticipation, trust, and fear. • Sentiment analysis shows emotional differences between review types. • The Backrooms phenomenon shapes player perception of liminal space in video games. • Topic modeling shows immersion, puzzles, and narrative are key themes in feedback. • Negative reviews are more detailed and critical, detailing game mechanics and bugs. The concept of liminal spaces has gained increasing attention in recent years, both in digital culture and academic discourse. Video games have also embraced this concept, with some developers creating immersive digital environments that evoke feelings of liminality. This study explores player experiences and emotions associated with “games of liminality” as it focuses on video games that place players in transitional, ambiguous spaces. Using text mining and sentiment analysis techniques, 66,858 reviews from the Steam platform were analyzed to identify emotional responses and recurring themes. The study identified anticipation, trust, and joy as the most frequently evoked emotions, while fear and surprise were also common, mainly in games incorporating horror elements. The analysis revealed significant differences between positive and negative reviews, with negative reviews tending to be more detailed and critical. Additionally, the Backrooms phenomenon was shown to influence player perceptions and contribute to the growing cultural fascination with liminal spaces. The results provide a deeper understanding of how players engage emotionally with liminal space games that can be used by developers to enhance game design to optimize immersive experiences and support further research into the psychological impact of digital environments on players.",
+      "authors": [
+        "Tibor Guzsvinecz"
+      ],
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1016/j.entcom.2025.101048",
+      "work_type": "article",
+      "cited_by_count": 3,
+      "relevance_score": 2,
+      "relevance_justification": "The study examines emotional responses and themes in player reviews of liminal-space games, but does not investigate creative personality traits or teenagers. Its findings offer only indirect context about game engagement.",
+      "key_findings": [
+        "Text mining and sentiment analysis of 66,858 Steam reviews identified anticipation, trust, and joy as common responses to liminal-space games, with fear and surprise also appearing, especially in horror games.",
+        "Review themes included immersion, puzzles, and narrative; negative reviews were more detailed and critical than positive reviews."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study does not examine creative personality traits or report whether players are teenagers.",
+          "It analyzes review content rather than comparing engagement forms or levels and their associations with creative traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4403284841",
+      "title": "The Basic Needs in Games Model of Video Game Play and Mental Health",
+      "abstract": "Existing theories of how game use relates to mental health have important limitations: few account for both quantity and quality of use, differentiate components of mental health (hedonic wellbeing, eudaimonic wellbeing and illbeing), provide an explanation for both positive and negative outcomes or readily explain the well-evidenced absence of playtime effects on mental health. Many also lack the specificity to be readily falsifiable. In response, we present the Basic Needs in Games (BANG) model. Grounded in self-determination theory, BANG proposes that mental health outcomes of game use are in large part mediated by the motivational quality of play and the extent to which play quantity and quality lead to need satisfaction or frustration. We show how BANG addresses the limitations of current theories and aligns with emerging evidence on the etiologies of disordered play. Thus, BANG advances HCI theory on the impact of games and other interactive technologies on mental health.",
+      "authors": [
+        "Nick Ballou",
+        "Sebastian Deterding"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1093/iwc/iwae042",
+      "work_type": "article",
+      "cited_by_count": 28,
+      "relevance_score": 3,
+      "relevance_justification": "The proposed model distinguishes the quantity and quality of game use and explains how motivational quality and need satisfaction or frustration may relate to mental-health outcomes. This offers a potentially transferable framework for thinking about engagement, but it does not directly address creativity or teenagers.",
+      "key_findings": [
+        "The Basic Needs in Games (BANG) model proposes that game-use effects on mental health are mediated in large part by motivational quality and by whether play quantity and quality satisfy or frustrate psychological needs.",
+        "The model is grounded in self-determination theory and is presented as addressing limitations in existing accounts, including their difficulty explaining the absence of playtime effects on mental health."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The model concerns mental-health outcomes, not creative personality traits, and the abstract does not focus on teenagers.",
+          "It distinguishes play quantity and quality conceptually but does not report empirical comparisons of engagement measures or study designs in relation to creativity."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2586975547",
+      "title": "Longitudinal Analysis and Modeling of Video Game Play and Addiction Behaviours",
+      "abstract": "This longitudinal study examined Internet gaming by measuring number of days played per month of a massively multiplayer online role playing game (MMORPG), World of Warcraft (WoW), collected daily for 19 months from 216 participants. This study was an attempt to improve our understanding of long term play of a purportedly addictive game using behavioural rather than self-reports measures alone. Participants also completed online questionnaires that measured demographic, psychosocial and psychiatric variables at three time points during the study. The data was modeled using (a) cross-sectional models and (b) longitudinal models fitted to the entire participant pool and to a subset of higher use participants. The longitudinal growth curve model fitted to the complete pool of participants suggested that monthly WoW days played was related to higher income, more self-reported days playing video games per week, increasing GAIA coping subscale scores, play of a new WoW expansion pack, and higher ranking of WoW among participants‘ favourite games. The longitudinal growth curve model fitted to a subset of participants in the top 75th percentile of total days played suggested that monthly WoW days played was explained by older age, part time student status, expansion pack play, and higher ranking of WoW among participants‘ favourite games. Higher baseline GAIA addiction scores predicted higher monthly WoW days. Unexpectedly, increasing GAIA addiction scores and GAIA coping scores were related to decreasing monthly WoW days played in this subset of participants. Compared to the cross-sectional models, the longitudinal growth curve models allowed for the modeling of autocorrelated observations and play as a series of exposure and adaptation effects, likely in response to new content. The GAIA coping subscale had a robust relationship with WoW play across high and low use participants while the effects of the GAIA addiction full scale were only significant when the [Truncated]",
+      "authors": [
+        "Ulric Wong"
+      ],
+      "publication_year": 2016,
+      "doi": "https://doi.org/10.11575/prism/26782",
+      "work_type": "dissertation",
+      "cited_by_count": 1,
+      "relevance_score": 2,
+      "relevance_justification": "Examines longitudinal video-game play and addiction-related measures, which are relevant to game engagement, but does not investigate creative personality traits and its abstract does not establish that participants are teenagers.",
+      "key_findings": [
+        "Daily tracking over 19 months and longitudinal growth-curve models linked WoW play to factors including prior play, game preference, and expansion-pack release; associations differed between the full sample and higher-use subgroup.",
+        "The study reports that baseline addiction scores predicted more play, while increasing addiction and coping scores were associated with less play in the higher-use subgroup."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "Does not measure or report creative personality traits, so it cannot establish their association with game engagement.",
+          "The abstract does not identify the sample as teenagers or compare engagement measures in relation to creative traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2406719202",
+      "title": "Video game addiction and motivation in emerging adults: A person-centered approach",
+      "abstract": "This study investigated risk for problem video game play (PVGP) and motivation for play in emerging adult college students. A sample of 700 undergraduate students were recruited to participate in an online survey. A person-centered approach was utilized to examine risk for PVGP, and found three clusters of individuals representing a High Functioning/High Gaming group, A Low Functioning/Moderate Gaming group, and a High Functioning/Low Gaming group. For motivation it was found that participants who derived satisfaction of higher order needs from video game play had an increased likelihood of PVGP. In addition, individuals who had lower satisfaction with physiological needs, were more likely to play video games as a means of escape.",
+      "authors": [
+        "Amy Beth Kohl"
+      ],
+      "publication_year": 2016,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "Provides evidence about levels of gaming and motivations associated with problem play, but does not examine creative personality traits and studies emerging-adult college students rather than teenagers.",
+      "key_findings": [
+        "An online survey of 700 undergraduates identified three groups differing in functioning and gaming level: High Functioning/High Gaming, Low Functioning/Moderate Gaming, and High Functioning/Low Gaming.",
+        "Greater satisfaction of higher-order needs was associated with increased likelihood of problem video-game play, while lower satisfaction of physiological needs was associated with playing to escape."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "Does not assess creative personality traits or their relationship with gaming.",
+          "The sample is emerging-adult college students, not teenagers, and the abstract does not compare engagement measures in relation to creative traits."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 2,
+      "subq2": 2
+    },
+    "subquestions_needing_search": [],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "The supplied abstracts do not report an association between digital game engagement and creative personality traits among teenagers. The closest creativity-focused publication proposes a framework for how game components might relate to creativity, but does not report teenage participants, personality traits, or measured engagement–trait associations.",
+        "citation_ids": [
+          "https://openalex.org/W4405247152"
+        ]
+      },
+      {
+        "text": "One publication develops an eight-factor game-usage framework and reports weak overall correlations between game usage and wellbeing in a longitudinal study; these findings concern wellbeing, not creative personality traits or teenage-specific associations.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "Within this retrieved sample, no abstract reports whether or how game engagement is associated with creative personality traits among teenagers, or how either construct is operationalized for that question.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765",
+          "https://openalex.org/W4405247152",
+          "https://openalex.org/W4403284841"
+        ]
+      },
+      {
+        "text": "The abstracts do not compare forms or levels of engagement in relation to teenage creative personality traits, nor report whether such associations vary by engagement measure or study design.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765",
+          "https://openalex.org/W4405247152",
+          "https://openalex.org/W4403284841"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The creativity-focused abstract presents a conceptual taxonomy and illustrative game examples rather than reported empirical associations; it therefore cannot establish an engagement–personality relationship.",
+        "citation_ids": [
+          "https://openalex.org/W4405247152"
+        ]
+      },
+      {
+        "text": "The game-usage study's reported outcomes are wellbeing, and its abstract does not establish teenage-specific results; its findings cannot be generalized from the abstract to the requested population and outcome.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765"
+        ]
+      },
+      {
+        "text": "The BANG publication is a theoretical model about mental-health outcomes, not an empirical test of creativity or creative personality among teenagers.",
+        "citation_ids": [
+          "https://openalex.org/W4403284841"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "This retrieved sample does not support a qualified answer to the research question: none of the supplied abstracts reports the requested association for teenagers. The publications address wellbeing, mental health, or a conceptual account of creativity, rather than directly testing the target relationship.",
+      "citation_ids": [
+        "https://openalex.org/W4241499765",
+        "https://openalex.org/W4405247152",
+        "https://openalex.org/W4403284841"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future work addressing this question should directly measure game engagement and creative personality traits in teenagers, and report how both are operationalized; the supplied abstracts do not provide these target-population and outcome-specific results.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765",
+          "https://openalex.org/W4405247152",
+          "https://openalex.org/W4403284841"
+        ]
+      },
+      {
+        "text": "Future studies could distinguish engagement forms or levels and compare their associations with creative personality traits across study designs, since the supplied abstracts do not report such comparisons for the requested outcome and population.",
+        "citation_ids": [
+          "https://openalex.org/W4241499765",
+          "https://openalex.org/W4405247152",
+          "https://openalex.org/W4403284841"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 3,
+      "relevant_count": 2,
+      "screened_count": 3,
+      "relevance_rate": 0.6666666666666666
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 6,
+      "relevant_count": 2,
+      "screened_count": 6,
+      "relevance_rate": 0.3333333333333333
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow is digital game engagement associated with creative personality traits among teenagers?\n\n## 2. Research Plan\n\n- **subq1:** What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?\n- **subq2:** How do different forms or levels of digital game engagement relate to creative personality traits among teenagers, and do these associations vary across engagement measures or study designs?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `coverage_met`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 2 publication(s) — Meets minimum\n- **subq2:** 2 publication(s) — Meets minimum\n- **Caveat:** The operational coverage threshold was reached; evidence quality still requires assessment.\n- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0027, retrieval $0.0000, total $0.0027 (USD)\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- The supplied abstracts do not report an association between digital game engagement and creative personality traits among teenagers. The closest creativity-focused publication proposes a framework for how game components might relate to creativity, but does not report teenage participants, personality traits, or measured engagement–trait associations. [https://openalex.org/W4405247152]\n- One publication develops an eight-factor game-usage framework and reports weak overall correlations between game usage and wellbeing in a longitudinal study; these findings concern wellbeing, not creative personality traits or teenage-specific associations. [https://openalex.org/W4241499765]\n\n### Evidence gaps\n\n- Within this retrieved sample, no abstract reports whether or how game engagement is associated with creative personality traits among teenagers, or how either construct is operationalized for that question. [https://openalex.org/W4241499765, https://openalex.org/W4405247152, https://openalex.org/W4403284841]\n- The abstracts do not compare forms or levels of engagement in relation to teenage creative personality traits, nor report whether such associations vary by engagement measure or study design. [https://openalex.org/W4241499765, https://openalex.org/W4405247152, https://openalex.org/W4403284841]\n\n### Evidence limitations\n\n- The creativity-focused abstract presents a conceptual taxonomy and illustrative game examples rather than reported empirical associations; it therefore cannot establish an engagement–personality relationship. [https://openalex.org/W4405247152]\n- The game-usage study's reported outcomes are wellbeing, and its abstract does not establish teenage-specific results; its findings cannot be generalized from the abstract to the requested population and outcome. [https://openalex.org/W4241499765]\n- The BANG publication is a theoretical model about mental-health outcomes, not an empirical test of creativity or creative personality among teenagers. [https://openalex.org/W4403284841]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future work addressing this question should directly measure game engagement and creative personality traits in teenagers, and report how both are operationalized; the supplied abstracts do not provide these target-population and outcome-specific results. [https://openalex.org/W4241499765, https://openalex.org/W4405247152, https://openalex.org/W4403284841]\n- Future studies could distinguish engagement forms or levels and compare their associations with creative personality traits across study designs, since the supplied abstracts do not report such comparisons for the requested outcome and population. [https://openalex.org/W4241499765, https://openalex.org/W4405247152, https://openalex.org/W4403284841]\n\n### Evidence sufficiency\n\nInsufficient evidence for a qualified answer\n- This retrieved sample does not support a qualified answer to the research question: none of the supplied abstracts reports the requested association for teenagers. The publications address wellbeing, mental health, or a conceptual account of creativity, rather than directly testing the target relationship. [https://openalex.org/W4241499765, https://openalex.org/W4405247152, https://openalex.org/W4403284841]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Investigation of the Association between Video Game Usage, Personality, Psychological Needs, and Wellbeing** — Florian Flueggen; 2020  \nOpenAlex ID: https://openalex.org/W4241499765 | DOI: https://doi.org/10.26686/wgtn.17147894\n- **Not All Games Play the Same: Specifying How Components of Video Games May be Associated With Creativity** — Darian Stapleton, Thalia R. Goldstein; 2024  \nOpenAlex ID: https://openalex.org/W4405247152 | DOI: https://doi.org/10.1002/jocb.1522\n- **The Basic Needs in Games Model of Video Game Play and Mental Health** — Nick Ballou, Sebastian Deterding; 2024  \nOpenAlex ID: https://openalex.org/W4403284841 | DOI: https://doi.org/10.1093/iwc/iwae042\n\n- **DOIs with Crossref metadata; a reference check only:** 3 of 3 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 0.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q1_games_creativity/repeat_runs/run4/adaptive/human_review_20261216_155520_717350.csv",
+  "execution": {
+    "iteration": 2,
+    "api_calls": 9,
+    "tokens_used": 13781,
+    "runtime_seconds": 33.06,
+    "unresolved_subquestion_ids": [],
+    "input_tokens": 10561,
+    "output_tokens": 3220,
+    "retrieval_calls": 3,
+    "usage_complete": true,
+    "call_log": [
+      {
+        "stage": "planner_initial",
+        "model": "gpt-6-luna",
+        "input_tokens": 1105,
+        "output_tokens": 421
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 2317,
+        "output_tokens": 758
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 1450,
+        "output_tokens": 426
+      },
+      {
+        "stage": "planner_requery",
+        "model": "gpt-6-luna",
+        "input_tokens": 1815,
+        "output_tokens": 341
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 1473,
+        "output_tokens": 411
+      },
+      {
+        "stage": "assessment",
+        "model": "gpt-6-luna",
+        "input_tokens": 2401,
+        "output_tokens": 863
+      }
+    ],
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0026661000000000002,
+      "retrieval": 0.0,
+      "total": 0.0026661000000000002
+    },
+    "status": "coverage_met"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": "individual-v3",
+  "revision_log": [
+    {
+      "iteration": 1,
+      "target_subquestion_ids": [
+        "subq2"
+      ],
+      "gaps": {
+        "subq2": [
+          "The model concerns mental-health outcomes, not creative personality traits, and the abstract does not focus on teenagers.",
+          "It distinguishes play quantity and quality conceptually but does not report empirical comparisons of engagement measures or study designs in relation to creativity."
+        ]
+      },
+      "old_queries": {
+        "subq2": [
+          "\"digital gaming\" playtime immersion motivation openness to experience divergent thinking adolescent"
+        ]
+      },
+      "new_queries": [
+        {
+          "query": "adolescent video game playing frequency duration genre gaming motivation creative personality openness creativity correlational survey longitudinal study",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "planner_queries": [
+        {
+          "query": "adolescent video game playing frequency duration genre gaming motivation creative personality openness creativity correlational survey longitudinal study",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reason": "I read “creative personality traits” as personality characteristics associated with creativity, while retaining the named construct rather than treating creativity performance alone as equivalent; terms such as creative personality and openness to experience can help locate relevant operationalizations. The previous strategy used playtime, immersion, and motivation alongside divergent thinking. The new strategy shifts toward empirical comparisons across engagement dimensions and study designs, using frequency, duration, genre, correlational survey, and longitudinal study terminology. These terms should retrieve studies that relate distinct forms or levels of digital game engagement to personality measures among adolescents, rather than mental-health-focused work or conceptual distinctions without empirical comparisons. The supplied gaps indicate that retrieved work did not focus on creative personality traits or teenagers and did not report empirical comparisons of engagement measures or designs in relation to creativity; the query therefore makes the adolescent population and personality/creativity constructs explicit and adds study-design terms. Diagnostics show limited retrieval and one relevant publication, supporting a changed evidence angle rather than synonym-only reformulation."
+    }
+  ],
+  "doi_check": {
+    "total_checked": 3,
+    "found": 3,
+    "not_found": 0,
+    "errors": 0,
+    "without_doi": 0,
+    "results": [
+      {
+        "doi": "10.26686/wgtn.17147894",
+        "status": "found"
+      },
+      {
+        "doi": "10.1002/jocb.1522",
+        "status": "found"
+      },
+      {
+        "doi": "10.1093/iwc/iwae042",
+        "status": "found"
+      }
+    ]
+  }
+}

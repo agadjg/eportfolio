@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-16T14:54:47.574951+00:00",
+  "implementation_version": {
+    "git_head": "c44a8484493a3a235f47c0f4aae19b94d17dc296",
+    "source_sha256": "2f2dd5f91c249f74fb145b80eafe19f61c2c9920dbdd1bea32dab9b34ee0e6a1",
+    "scope": "agent/*.py and requirements.txt"
+  },
+  "shared_inputs": {
+    "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_results_per_query": 3
+  },
+  "adaptive_settings": {
+    "max_iterations": 2,
+    "structured_input": true
+  },
+  "baseline_settings": {
+    "model": "gpt-6-luna",
+    "max_queries": 4,
+    "max_results_per_query": 12,
+    "max_selected": 8,
+    "max_api_calls": 20,
+    "max_tokens": 30000,
+    "max_output_tokens": 2000,
+    "min_citations": 0,
+    "year_from": 2015,
+    "year_to": 2026,
+    "input_usd_per_million": 0.1,
+    "output_usd_per_million": 0.5,
+    "retrieval_usd_per_call": 0.0,
+    "queries": [
+      "How is digital game engagement associated with creative personality traits among teenagers?"
+    ]
+  },
+  "comparison_scope": "Complete workflows; evidence selection and synthesis differ.",
+  "runs": {
+    "adaptive": {
+      "status": "coverage_met",
+      "output_dir": "evidence/q1_games_creativity/repeat_runs/run4/adaptive",
+      "exit_code": 0,
+      "execution": {
+        "iteration": 2,
+        "api_calls": 9,
+        "tokens_used": 13781,
+        "runtime_seconds": 33.06,
+        "unresolved_subquestion_ids": [],
+        "input_tokens": 10561,
+        "output_tokens": 3220,
+        "retrieval_calls": 3,
+        "usage_complete": true,
+        "call_log": [
+          {
+            "stage": "planner_initial",
+            "model": "gpt-6-luna",
+            "input_tokens": 1105,
+            "output_tokens": 421
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 2317,
+            "output_tokens": 758
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 1450,
+            "output_tokens": 426
+          },
+          {
+            "stage": "planner_requery",
+            "model": "gpt-6-luna",
+            "input_tokens": 1815,
+            "output_tokens": 341
+          },
+          {
+            "stage": "openalex",
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null
+          },
+          {
+            "stage": "screening",
+            "model": "gpt-6-luna",
+            "input_tokens": 1473,
+            "output_tokens": 411
+          },
+          {
+            "stage": "assessment",
+            "model": "gpt-6-luna",
+            "input_tokens": 2401,
+            "output_tokens": 863
+          }
+        ],
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.0026661000000000002,
+          "retrieval": 0.0,
+          "total": 0.0026661000000000002
+        },
+        "status": "coverage_met"
+      },
+      "state_path": "evidence/q1_games_creativity/repeat_runs/run4/adaptive/research_state_20261216_155520_717350.json",
+      "report_path": "evidence/q1_games_creativity/repeat_runs/run4/adaptive/report.txt",
+      "human_review_path": "evidence/q1_games_creativity/repeat_runs/run4/adaptive/human_review.csv"
+    },
+    "baseline": {
+      "status": "completed",
+      "output_dir": "evidence/q1_games_creativity/repeat_runs/run4/baseline",
+      "execution": {
+        "status": "completed",
+        "api_calls": 2,
+        "tokens_used": 4022,
+        "retrieval_calls": 1,
+        "synthesis_calls": 1,
+        "input_tokens": 3268,
+        "output_tokens": 754,
+        "usage_complete": true,
+        "estimated_input_tokens_upper": 17023,
+        "runtime_seconds": 7.592841,
+        "estimated_cost": {
+          "currency": "USD",
+          "kind": "estimate_from_user_supplied_rates",
+          "llm": 0.0007038,
+          "retrieval": 0.0,
+          "total": 0.0007038
+        }
+      },
+      "state_path": "evidence/q1_games_creativity/repeat_runs/run4/baseline/state.json",
+      "report_path": "evidence/q1_games_creativity/repeat_runs/run4/baseline/report.md",
+      "exit_code": 0
+    }
+  },
+  "finished_at": "2026-12-16T14:55:28.328182+00:00"
+}

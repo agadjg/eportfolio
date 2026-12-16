@@ -1,0 +1,159 @@
+{
+  "status": "needs_human_review",
+  "human_review_required": true,
+  "citation_existence": "pass",
+  "reference_metadata": "copied_from_selected_snapshot",
+  "claim_support": "not_checked",
+  "online_reference_lookup": "not_performed",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "claims",
+      "text": "The supplied sample does not directly establish how digital game engagement is associated with creative personality traits among teenagers. The closest relevant study reports that openness to experience, extraversion, agreeableness, and conscientiousness positively predict consumer engagement among eSports users, but its abstract does not identify the participants as teenagers or measure creative personality.",
+      "citation_ids": [
+        "W3047293568"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C2",
+      "kind": "evidence_gaps",
+      "text": "The abstracts provide no study that jointly measures teenagers’ digital game engagement and creative personality traits. The eSports study measures personality factors and engagement but does not specify a teenage sample or assess creativity; the teenage-focused abstracts do not report this engagement–creativity relationship.",
+      "citation_ids": [
+        "W3047293568",
+        "W4388553721",
+        "W4417033415",
+        "W4417029459",
+        "W4404542529",
+        "W4401543756",
+        "W4388456645",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C3",
+      "kind": "limitations",
+      "text": "This is a preliminary synthesis of supplied titles, metadata, and abstracts only; it is not a full-text review. The closest engagement finding comes from a survey of 250 eSports users, and the abstract does not report their ages, limiting its relevance to teenagers.",
+      "citation_ids": [
+        "W3047293568"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C4",
+      "kind": "limitations",
+      "text": "The teenage personality study concerns bullying roles, while the video-game study concerns addiction and Big Five traits; neither abstract measures creative personality in relation to game engagement. These related constructs cannot answer the requested association.",
+      "citation_ids": [
+        "W4388553721",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C5",
+      "kind": "limitations",
+      "text": "Several supplied records are forum descriptions rather than substantive abstracts reporting study methods or findings, so they provide no usable evidence for the requested association.",
+      "citation_ids": [
+        "W4417033415",
+        "W4417029459",
+        "W4404542529"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C6",
+      "kind": "recommendations",
+      "text": "Future research addressing this question should directly assess creative personality and digital game engagement in a clearly identified teenage sample, rather than relying on general personality traits, addiction outcomes, or an age-unspecified eSports sample.",
+      "citation_ids": [
+        "W3047293568",
+        "W4388553721",
+        "W4389050369"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    },
+    {
+      "claim_id": "C7",
+      "kind": "assessment",
+      "text": "The sample supports only a limited, indirect observation: some HEXACO traits positively predict eSports consumer engagement in a sample whose age is unspecified. It does not support a qualified answer about the association between digital game engagement and creative personality traits specifically among teenagers.",
+      "citation_ids": [
+        "W3047293568"
+      ],
+      "citation_existence": "pass",
+      "claim_support": "not_checked"
+    }
+  ],
+  "metadata_consistency": [
+    {
+      "publication_id": "W4388553721",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4417033415",
+      "missing_fields": [
+        "authors"
+      ],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "incomplete"
+    },
+    {
+      "publication_id": "W4417029459",
+      "missing_fields": [
+        "authors"
+      ],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "incomplete"
+    },
+    {
+      "publication_id": "W3047293568",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4404542529",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4401543756",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4388456645",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    },
+    {
+      "publication_id": "W4389050369",
+      "missing_fields": [],
+      "mismatched_fields": [],
+      "doi_status": "present",
+      "status": "pass"
+    }
+  ],
+  "selection_valid": true,
+  "report_structure": "pass",
+  "mechanical_checks_passed": true,
+  "report_traceability": "deterministic_render_of_saved_synthesis_and_metadata",
+  "report_sha256": "66280040867fcb6d54b1770bb0a7b4184f3cacb23d7949f4633537adddf2e7a5"
+}
