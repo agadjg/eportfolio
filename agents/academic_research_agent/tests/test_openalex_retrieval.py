@@ -74,6 +74,29 @@ def test_timeout_retry(monkeypatch):
     assert t.execution['api_calls'] == 2
 
 
+@pytest.mark.parametrize('failure,error,match', [
+    (retrieval.requests.Timeout('timeout'), retrieval.requests.Timeout, 'timeout'),
+    (retrieval.requests.ConnectionError('connection'), retrieval.requests.ConnectionError, 'connection'),
+    (503, Exception, 'HTTP 503'),
+], ids=['timeout', 'connection_error', 'http_503'])
+def test_retries_exhausted_raise_and_count_every_attempt(monkeypatch, failure, error, match):
+    # Retries were tested only when one succeeds; here all 3 attempts (1 + 2 retries) fail.
+    calls, sleeps = [], []
+    def get(*args, **kwargs):
+        calls.append(1)
+        if isinstance(failure, Exception):
+            raise failure
+        return response(failure)
+    monkeypatch.setattr(retrieval.requests, 'get', get)
+    monkeypatch.setattr(retrieval.time, 'sleep', sleeps.append)
+    t = tracker()
+    with pytest.raises(error, match=match):
+        retrieval.retrieve_publications('query', tracker=t, retry_delay=0)
+    assert len(calls) == 3
+    assert t.execution['api_calls'] == 3
+    assert sleeps == []
+
+
 def test_filters_and_limits(monkeypatch):
     captured = {}
     def get(*args, **kwargs):
