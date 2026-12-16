@@ -44,17 +44,30 @@ A run works through the following stages:
 - **Crossref DOI count:** an optional check of how many cited DOIs have a Crossref record. This is a reference check, not a judgement of source quality. 
 - **Matched comparison settings:** `run_comparison.py` passes one set of cost rates to both systems, `--check-dois` to the adaptive run, and a baseline-only results limit so the baseline is not limited to 3 papers. 
 
-## 4. Installation and Run
+## 4. Repository Layout
 
-### 4.1. Requirements
+All paths are relative to `agents/academic_research_agent/`.
+
+- `agent/`: The agent itself: controller, planner, OpenAlex retrieval, screening and assessment judges, report writer, shared state, API usage log, Crossref check, and the fixed-search baseline (`baseline.py`, `baseline_report.py`, `fixed_search.py`).
+- `evaluation/`: comparison runner (`run_comparison.py`), baseline DOI check (`check_baseline_dois.py`), planner, screening and assessment evaluators, and their data (see `evaluation/README.md`).
+- `tests/`: offline tests (19 files): unit, controller integration and end-to-end; `conftest.py` blocks all network access.
+- `evidence/`: kept evidence: per-step test outputs (`*_test_output.txt`), `remediation_log.md`, `requests.md` (research questions Q1–Q3), and one folder per question (`q1_games_creativity/`, `q2_language_apps/`, `q3_household_waste/`) with planner outputs, baseline, adaptive and comparison runs, DOI checks and `notes.md`. `smoke_test_gpt6luna/` holds the model-switch smoke tests.
+- `archive/`: the group's earlier evaluation scripts and judges, kept for reference. Not used by the agent or the comparison runner; a few tests in `tests/test_evaluation_current.py` and the `evaluation/README.md` examples still read files from it.
+- `reports/`: default output folder for new runs. It is git-ignored (see 5.6).
+- `.env.example`: template for `.env` (API keys and optional settings); `.env` itself is git-ignored.
+- `requirements.txt`, `README.md`: Python packages, and this file.
+
+## 5. Installation and Run
+
+### 5.1. Requirements
 
 - **Python** 3.12. Tested with Python 3.12.10 (Python Software Foundation, n.d.a).
-- **Python packages:** listed in `requirements.txt`.
-- **pytest:** for the offline tests (pytest-dev, n.d.), tested with 9.2.0. It is installed separately, as shown below.
+- **Python packages**: listed in `requirements.txt`.
+- **pytest**: for the offline tests (pytest-dev, n.d.), tested with 9.2.0. It is installed separately, as shown below.
 - **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both are placed in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and never committed
-- **CROSSREF_MAILTO** read from the environment only, and is never saved.
+- **CROSSREF_MAILTO** (optional): a contact email sent to Crossref with `--check-dois`. It is read from the environment only and never saved.
 
-### 4.2. Installation Steps
+### 5.2. Installation Steps
 
 1. The agent run should start from the following folder: `agents/academic_research_agent/`.
 2. Next, create and activate a virtual environment, install the packages and pytest, and create your `.env` file from the template:
@@ -70,18 +83,18 @@ cp .env.example .env
 
 3. Then, open `.env` and add your `OPENAI_API_KEY`.
 
-### 4.3. Tests (offline)
+### 5.3. Tests (offline)
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests
 ```
 Compiled .pyc files are tracked in the group repository; set PYTHONDONTWRITEBYTECODE=1 for every command in this section and below; the commands in 4.5 show it below so they are not rewritten.
 
-The tests run offline: `tests/conftest.py` uses a dummy OpenAI key and blocks all network access, so no API calls are made and no real keys are needed.
+The tests run offline: tests/conftest.py (group file, unchanged) blocks outgoing connections and DNS lookups in every test, sets a dummy OpenAI key and removes the OpenAlex key. No API calls are made and no real keys are needed. If a test forgot to mock its HTTP calls, as in the Crossref and retry tests, it would fail instead of reaching the network.
 
 Latest result (16 December 2026): 442 passed. Full output: `evidence/functional_retry_exhaustion_test_output.txt`. Earlier results are in `evidence/` (one `*_test_output.txt` file per step, starting from `baseline_test_output.txt` with 325 passed), and failures and their fixes are recorded in `evidence/remediation_log.md`.
 
-### 4.4. Adaptive Agent
+### 5.4. Adaptive Agent
 
 Each run makes paid OpenAI API calls and queries OpenAlex for free. The default model, gpt-6-luna, costs $0.10 per 1M input tokens and $0.50 per 1M output tokens. The earlier gpt-4o-mini runs cost $0.15 and $0.60 respectively (OpenAI, n.d.d).
 
@@ -103,17 +116,21 @@ Settings and their defaults in `agent/main.py`:
 
 | Flag | Default |
 |---|---|
-| `--structured-input/--min-citations/--year-from/--year-to` |
+| `--question` | none: the agent asks for the question interactively |
+| `--structured-input` | off: the LLM input parser reads the question and filters |
+| `--min-citations` | 0 (only with `--structured-input`) |
+| `--year-from`, `--year-to` | no year filter (only with `--structured-input`) |
 | `--max-iterations` | 1 |
 | `--max-api-calls` | 20 |
-| `--max-tokens` | 15000 | (comparison run used 30000)
+| `--max-tokens` | 15000 (the comparison runs used 30000; a run with a requery can exceed 15000) |
 | `--max-results-per-query` | 3 |
+| `--input-usd-per-million`, `--output-usd-per-million`, `--retrieval-usd-per-call` | none: the cost estimate shows unknown parts as "unknown" |
 | `--check-dois` | off |
 | `--reports-dir` | `reports/` in this folder |
 
 The agent does not requery with the default `--max-iterations 1`, but adjusting to 2 or more will enable this option.
 
-### 4.5. Comparison with the Baseline Agent
+### 5.5. Comparison with the Baseline Agent
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python -m evaluation.run_comparison \
@@ -149,7 +166,7 @@ The baseline can also be run on its own:
 python -m agent.baseline --question "<research question>" --output-dir reports/<new_folder>
 ```
 
-### 4.6. Saved Agent Output
+### 5.6. Saved Agent Output
 
 - **Successful runs:** `research_state_<timestamp>.json` and `human_review_<timestamp>.csv` in `--reports-dir`.
 - **Literature report:** `agents/academic_research_agent/reports/literature_report_<timestamp>.txt`. This location ignores `--reports-dir`.
@@ -157,11 +174,41 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - **Comparison runs:** `comparison.json`, plus `adaptive/` and `baseline/` subfolders, inside `--output-dir`.
 - Everything in `agents/academic_research_agent/reports/` is git-ignored, so keep `--reports-dir` and `--output-dir` inside it. Runs used as evidence are copied into `evidence/` with report.txt (adaptive) alongside report.md (baseline).
 
-## 5. Results 
+## 6. Results 
+
+Comparison runs for the three research questions (Q1–Q3 in `evidence/requests.md`). Each run has the following settings (see 5.5): `--max-iterations 2`, `--max-tokens 30000`, baseline 12 results per query, rates $0.10 / $0.50 per 1M input / output tokens and $0 per retrieval call.
+
+**Table 1. Adaptive agent, one run per request**
+
+| Request | Stop status | Requery | Papers retrieved / relevant | Coverage |
+|---|---|---|---|---|
+| Q1 games and creativity | iteration limit reached | 1 | 9 / 4 | not met (subq2 had 1 paper) |
+| Q2 language apps | coverage met (round 1) | none | 6 / 5 | met |
+| Q3 household waste | coverage met (round 1) | none | 6 / 5 | met |
+
+**Table 2. Adaptive agent against baseline (adaptive / baseline)**
+
+| Request | Baseline papers (retrieved / selected) | Agent verdict: evidence sufficient | Tokens (adaptive/baseline ratio) | Estimated cost USD (adaptive/baseline ratio) | DOIs with a Crossref record (found of checked) |
+|---|---|---|---|---|---|
+| Q1 | 12 / 8 | no / no | 16,479 / 3,760 (4.4) | 0.0032 / 0.0006 (5.5) | 3 of 3 / 8 of 8 |
+| Q2 | 12 / 8 | yes / yes | 10,934 / 3,948 (2.8) | 0.0022 / 0.0008 (2.8) | 5 of 5 / 7 of 7 |
+| Q3 | 12 / 8 | no / no | 11,479 / 4,478 (2.6) | 0.0023 / 0.0008 (2.9) | 5 of 5 / 4 of 5 |
+
+Cited papers without a DOI could not be checked:
+- Q1 adaptive: 1 of 4
+- Q2 baseline: 1 of 8
+- Q3 baseline: 3 of 8 (and 1 of the 5 checked baseline DOIs had no Crossref record)
+
+These are single runs, so the results are indicative only. 
+- Only Q1 used the requery. 
+- Retrieval volume was close in Q1 (9 against 12) but not matched in Q2 and Q3 (6 against 12). 
+- The DOI counts have different denominators: the adaptive agent's screened-relevant papers against the baseline's first 8 selected. 
+- Details are captured in each question's `notes.md` and `comparison_run/` folder.
 
 
+## 7. Provenance
 
-## 6. Provenance
+Provence table captures individual changes to the group agent.
 
 | Component | Source (group or individual) | What changed and why | Evidence |
 |---|---|---|---|
@@ -187,7 +234,7 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 | Import in `agent/baseline_report.py` | Group, fixed individually | One-line import fix so the documented test and run commands work without a `PYTHONPATH` workaround | Commit `55e5e51`; `evidence/remediation_log.md`; `evidence/post_fix_test_output.txt` |
 | Setup and documentation | Individual | Added `.env.example`; git-ignored the agent's `reports/` folder and `.venv/`; rewrote the README | Commits `6d8c9f1`, `d99094d`, `d660aa3`, `8546091`; `evidence/remediation_log.md` |
 
-## 7. Limitations
+## 8. Limitations
 
 - **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan.
 - **Gaps**: Planner-only evaluation does not pass `target_gaps`, so it cannot be used to judge the gap section; only full adaptive runs can. A target with no relevant paper gets no gaps, and a paper scored 3 can still give a "different topic" gap. With `--max-iterations 2`, gaps found in iteration 2 are never used. One Q1 run is not enough to show that gaps improve coverage.
@@ -197,11 +244,11 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - **Relevance Threshold**: with score above 3 and 2 relevant papers coverage rules are fixed.
 - **Abstract-based only evidence**: Paper without an abstract are not screened and are omitted.
 
-## 8. Future Work (not implemented)
+## 9. Future Work (not implemented)
 
 **To be updated**
 
-## 9. Libraries and Tools 
+## 10. Libraries and Tools 
 
 **External services**
 - **Crossref REST API**: checks whether cited DOIs have a Crossref record (Crossref, n.d.b; Hendricks *et al*., 2020). This is a reference check, not a judgement of source quality.
@@ -230,7 +277,7 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - **Visual Studio Code** with the project's virtual environment (Microsoft, n.d.).
 - **Claude Code** (Anthropic, n.d.) (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting initial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
 
-## 10. References 
+## 11. References 
 *NOTE: to be expanded with references*
 
 Association for Computing Machinery (2018) *ACM Code of Ethics and Professional Conduct*, principles 1.5–1.7. Available at: https://www.acm.org/code-of-ethics (Accessed: 9 December 2026).
