@@ -1,7 +1,7 @@
 # Academic Research Agent - Individual Project - Intelligent Agent Module October 2026
 - The architecture and setup are based on the proposed design report (*Academic Research Assistant - System Design Proposal Report - Group B*) 
-- Individual version built on Group B proposal (`individual-agent-agnieszka`) 
-- The group version is preserved at the Git tag (`group-baseline`)
+- Individual version built on the Group B proposal (`individual-agent-agnieszka`) 
+- The group version is preserved at the Git tag `group-baseline`
 
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 
@@ -9,30 +9,31 @@
 The academic research agent supports early-stage literature discovery. It takes a research question and generates a structured report based on the publication abstracts it finds. This report is intended to guide, not replace, critical reading and independent evaluation. Researchers should validate the agent’s assumptions and check its sources for potential retrieval bias (Weidinger *et al*., 2021). Users remain responsible for their conclusions and should observe applicable licensing restrictions and source-reuse requirements (ACM, 2018; Amershi *et al*., 2019). 
 
 ## 2. Agent Architecture
-The academic research agent has a modular, single-agent design. 
--  **Decompose the question.** Inspired by "Plan-and-Solve" approach (Wang *et al*., 2023), the planner breaks the research question into subquestions before searching.
--  **Refine the queries using the screening gaps.** Following a ReAct-inspired observe–reason–act cycle (Yao *et al*., 2023), the agent retrieves and screens results, then sends subquestions with fewer than 2 relevant publications back to the planner for new queries. Unlike ReAct, a fixed rule in the controller decides when to search again, and only when `--max-iterations` is 2 or more.
-- **Coordinate execution.** A Python controller manages the workflow, applies rule-based decisions, and maintains shared state across iterations within each run (Sumers *et al*., 2024).
--  **Apply LLM judgement.** LLMs support input parsing, planning, screening, and assessment.
--  **Review the report.** The review report (CSV file) is advisory and ready for human review before use.
+The academic research agent has a modular, single-agent design, organised around five functions:
 
-## 3. How the Agent works 
+- **Decompose the question**: inspired by the Plan-and-Solve approach (Wang *et al*., 2023), the planner breaks the research question into subquestions before any search.
+- **Refine the queries using screening gaps**: In a ReAct-inspired observe–reason–act cycle (Yao *et al*., 2023), the agent retrieves and screens results, and then returns subquestions with fewer than two relevant publications to the planner for new queries. Unlike ReAct, a fixed rule in the controller decides when to search again, and only when `--max-iterations` is 2 or more.
+- **Coordinate execution**: A Python controller manages the workflow, applies rule-based decisions and keeps a shared state across iterations within each run (Sumers *et al*., 2024).
+- **Apply LLM judgement**: LLMs handle input parsing, planning, screening and assessment.
+- **Support human review**: Each completed run also writes a CSV listing every statement in the report (claims, evidence gaps, limitations, recommendations and the overall assessment), with the cited papers' IDs and abstracts and empty columns for a reviewer's score, attribution check and notes. 
+
+## 3. How the Agent Works 
 A run works through the following stages:
 
-1. **Input** The research question, including optional minimum citation count and year range, is read either by an LLM input parser or, with `--structured-input`, exactly as given.
-2. **Plan** The planner (`agent/planner.py`) splits the question into 2–4 subquestions (e.g. `subq1`, `subq2`) and writes and maps a search query for each subquestion.
-3. **Search** Each query is sent to OpenAlex (`agent/openalex_retrieval.py`). Only publications with an abstract are kept for screening and assessment. Duplicates across queries and iterations are merged (by OpenAlex ID / DOI), so a paper is screened once and keeps all subquestions it was found for.
-4. **Screen** The screening is done in batches of 4. An LLM judge (`agent/screening_judge.py`) scores each publication's relevance to the question (score 3 or higher counts as relevant). It also records key findings and, for each subquestion, what the retrieved publication does not cover. 
-5. **Count Check** Deterministic `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 relevant publications is treated as under-covered.
-6. **Requery** If some subquestions are under-covered and the iteration limit allows it, the planner writes new queries for those subquestions only, using their counts and the screening gaps from their relevant papers. Search and screening then repeat for the new queries. Each requery call is recorded in the revision log (gaps, previous queries, new queries, reason).
-7. **Assess** After the loop, the assessment judge (`agent/assessment_judge.py`) makes one LLM call that summarises the relevant evidence and decides whether it is sufficient.
-8. **Report** Deterministic report writer `agent/report_write.py` writes a text report including cost estimates and Crossref DOI line. The run's state is saved as JSON alongside a CSV for the final human review.
+1. **Input**: The research question, including optional minimum citation count and year range, is read either by an LLM input parser or, with `--structured-input`, exactly as given.
+2. **Plan**: The planner (`agent/planner.py`) splits the question into 2–4 subquestions (e.g. `subq1`, `subq2`) and writes and maps a search query for each subquestion.
+3. **Search**: Each query is sent to OpenAlex (`agent/openalex_retrieval.py`). Only publications with an abstract are kept for screening and assessment. Duplicates across queries and iterations are merged (by OpenAlex ID / DOI), so a paper is screened once and keeps all subquestions it was found for.
+4. **Screen**: The screening is done in batches of 4. An LLM judge (`agent/screening_judge.py`) scores each publication's relevance to the question (score 3 or higher counts as relevant). It also records key findings and, for each subquestion, what the retrieved publication does not cover. 
+5. **Count Check**: The deterministic `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 relevant publications is treated as under-covered.
+6. **Requery**: If some subquestions are under-covered and the iteration limit allows it, the planner writes new queries for those subquestions only, using their counts and the screening gaps from their relevant papers. Search and screening then repeat for the new queries. Each requery call is recorded in the revision log (gaps, previous queries, new queries, reason).
+7. **Assess**: After the loop, the assessment judge (`agent/assessment_judge.py`) makes one LLM call that summarises the relevant evidence and decides whether it is sufficient.
+8. **Report**: The deterministic report writer (`agent/report_write.py`) writes a text report, including a cost estimate (when rates are given) and a Crossref DOI line (with `--check-dois`). The run's state is saved as JSON alongside a CSV for the final human review.
 
-**Run Stop**: The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The following statuses are recorded: coverage_met, no_new_queries,iteration_limit_reached, budget_exhausted, failed. The failed run saves partial state and report (see 4.6 section)
+**Run Stop**: The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The following statuses are recorded: `coverage_met`, `no_new_queries`, `iteration_limit_reached`, `budget_exhausted`, `failed`. A failed run saves a partial state and report (see section 5.6).
 
-**Budget**: API calls and tokens are checked before every call. OpenAlex requests retry twice on timeouts, connection errors, 429 and 5xx.
+**Budget**: API calls and tokens are checked before every call. OpenAlex requests retry twice on timeouts, connection errors, HTTP 429 and 5xx responses.
 
-**Simple-Baseline**: The repository also contains a fixed-search baseline (`agent/baseline.py`) used for comparison. This simple agent runs fixed queries and a single synthesis step, without the planner, screening judge or assessment judge.
+**Simple Baseline**: The repository also contains a fixed-search baseline (`agent/baseline.py`) used for comparison. This simple agent runs fixed queries and a single synthesis step, without the planner, screening judge or assessment judge.
 
 ### 3.1. Individual Changes Implemented
 
@@ -64,7 +65,7 @@ All paths are relative to `agents/academic_research_agent/`.
 - **Python** 3.12. Tested with Python 3.12.10 (Python Software Foundation, n.d.a).
 - **Python packages**: listed in `requirements.txt`.
 - **pytest**: for the offline tests (pytest-dev, n.d.), tested with 9.2.0. It is installed separately, as shown below.
-- **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both are placed in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and never committed
+- **API keys:** `OPENAI_API_KEY` is required for live runs; `OPENALEX_API_KEY` is optional. Both are placed in a `.env` file in `agents/academic_research_agent/`, created from `.env.example`. The `.env` file is git-ignored and never committed.
 - **CROSSREF_MAILTO** (optional): a contact email sent to Crossref with `--check-dois`. It is read from the environment only and never saved.
 
 ### 5.2. Installation Steps
@@ -88,9 +89,9 @@ cp .env.example .env
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests
 ```
-Compiled .pyc files are tracked in the group repository; set PYTHONDONTWRITEBYTECODE=1 for every command in this section and below; the commands in 4.5 show it below so they are not rewritten.
+Compiled .pyc files are tracked in the group repository. To avoid rewriting them, set PYTHONDONTWRITEBYTECODE=1 for the commands in this section and below, as the commands in 5.5 do.
 
-The tests run offline: tests/conftest.py (group file, unchanged) blocks outgoing connections and DNS lookups in every test, sets a dummy OpenAI key and removes the OpenAlex key. No API calls are made and no real keys are needed. If a test forgot to mock its HTTP calls, as in the Crossref and retry tests, it would fail instead of reaching the network.
+The tests run offline: tests/conftest.py (group file, unchanged) blocks outgoing connections and DNS lookups in every test, sets a dummy OpenAI key and removes the OpenAlex key. No API calls are made and no real keys are needed. Tests that need HTTP use mocks, and a missing mock makes the test fail rather than reach the network.
 
 Latest result (16 December 2026): 442 passed. Full output: `evidence/functional_retry_exhaustion_test_output.txt`. Earlier results are in `evidence/` (one `*_test_output.txt` file per step, starting from `baseline_test_output.txt` with 325 passed), and failures and their fixes are recorded in `evidence/remediation_log.md`.
 
@@ -128,7 +129,7 @@ Settings and their defaults in `agent/main.py`:
 | `--check-dois` | off |
 | `--reports-dir` | `reports/` in this folder |
 
-The agent does not requery with the default `--max-iterations 1`, but adjusting to 2 or more will enable this option.
+The agent does not requery with the default `--max-iterations 1`, setting it to 2 or more enables the requery.
 
 ### 5.5. Comparison with the Baseline Agent
 
@@ -144,15 +145,15 @@ PYTHONDONTWRITEBYTECODE=1 python -m evaluation.run_comparison \
   --output-dir reports/<new_folder>
 ```
 
-This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. `reports/` is ignored by git; the recorded runs were copied to `evidence/q1_games_creativity/`, `evidence/q2_language_apps/` and `evidence/q3_household_waste/`.
+This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. `reports/` is ignored by git. the recorded runs are in `evidence/q1_games_creativity/` (including `repeat_runs/`), `evidence/q2_language_apps/` and `evidence/q3_household_waste/`.
 
 For comparison runs:
 
-- **`--max-iterations 2`** (adaptive only): with the default of 1 the requery step never runs, so the comparison would not test adaptation. A value of 2 allows the initial search plus one requery round.
-- **`--structured-input`** (added automatically by `run_comparison`): keeps the question exactly as written, so both systems get the same input. When running `agent.main` on its own for a comparison, include this flag.
-- **`--baseline-max-results-per-query 12`** (baseline only): the shared `--max-results-per-query` (default 3) suits the adaptive agent, which runs several queries. The baseline runs a single query, so with the shared value it would see at most 3 papers, against the adaptive agent's 12 in Q1. Without the flag the baseline keeps the shared value.
-- **`--input-usd-per-million`, `--output-usd-per-million`, `--retrieval-usd-per-call`**: one set of rates is used for both cost estimates, so the costs are comparable. Any rate left out shows as unknown. The rates above are the ones used for Q1–Q3.
-- **`--check-dois`** (adaptive only): counts how many cited DOIs have a Crossref record (section 5 of the report). This is a reference check only; it does not judge validity or relevance. The baseline is checked afterwards with a separate script, which reads the saved state and never edits it:
+- **`--max-iterations 2`** (adaptive only): With the default of 1 the requery step never runs, so the comparison would not test adaptation. A value of 2 allows the initial search plus one requery round.
+- **`--structured-input`** (added automatically by `run_comparison`): It keeps the question exactly as written, so both systems get the same input. When running `agent.main` on its own for a comparison, include this flag.
+- **`--baseline-max-results-per-query 12`** (baseline only): The shared `--max-results-per-query` (default 3) suits the adaptive agent, which runs several queries. The baseline runs a single query, so with the shared value it would see at most 3 papers, against the adaptive agent's 12 in the Q1 v3 run. Without the flag the baseline keeps the shared value.
+- **`--input-usd-per-million`, `--output-usd-per-million`, `--retrieval-usd-per-call`**: One set of rates is used for both cost estimates, so the costs are comparable. Any rate left out shows as unknown. The rates above are the ones used for Q1–Q3.
+- **`--check-dois`** (adaptive only): It counts how many cited DOIs have a Crossref record (section 5 of the report). This is a reference check only; it does not judge validity or relevance. The baseline is checked afterwards with a separate script, which reads the saved state and never edits it:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python -m evaluation.check_baseline_dois \
@@ -172,11 +173,10 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - **Literature report:** `agents/academic_research_agent/reports/literature_report_<timestamp>.txt`. This location ignores `--reports-dir`.
 - **Failed runs:** `failed_research_state_<timestamp>.json` and a matching `.txt` report in `--reports-dir`.
 - **Comparison runs:** `comparison.json`, plus `adaptive/` and `baseline/` subfolders, inside `--output-dir`.
-- Everything in `agents/academic_research_agent/reports/` is git-ignored, so keep `--reports-dir` and `--output-dir` inside it. Runs used as evidence are copied into `evidence/` with report.txt (adaptive) alongside report.md (baseline).
+- Everything in `agents/academic_research_agent/reports/` is git-ignored, so keep `--reports-dir` and `--output-dir` inside it. Runs used as evidence are copied into `evidence/`, with `report.txt` (adaptive) alongside `report.md` (baseline).
 
 ## 6. Results 
-
-Comparison runs for the three research questions (Q1–Q3 in `evidence/requests.md`). Each run has the following settings (see 5.5): `--max-iterations 2`, `--max-tokens 30000`, baseline 12 results per query, rates $0.10 / $0.50 per 1M input / output tokens and $0 per retrieval call.
+This section reports the comparison runs for the three research questions (Q1–Q3 in evidence/requests.md). Each run used the following settings (see 5.5): `--max-iterations 2`, `--max-tokens 30000`, baseline 12 results per query, rates $0.10 / $0.50 per 1M input / output tokens and $0 per retrieval call.
 
 **Table 1. Adaptive agent, one run per request**
 
@@ -199,16 +199,30 @@ Cited papers without a DOI could not be checked:
 - Q2 baseline: 1 of 8
 - Q3 baseline: 3 of 8 (and 1 of the 5 checked baseline DOIs had no Crossref record)
 
-These are single runs, so the results are indicative only. 
-- Only Q1 used the requery. 
-- Retrieval volume was close in Q1 (9 against 12) but not matched in Q2 and Q3 (6 against 12). 
-- The DOI counts have different denominators: the adaptive agent's screened-relevant papers against the baseline's first 8 selected. 
-- Details are captured in each question's `notes.md` and `comparison_run/` folder.
+Results are indicative only: Q2 and Q3 are single runs, and Q1 has four runs (see Table 3).
+- Only Q1 used the requery.
+- Retrieval volume was close in Q1 (9 against 12 in run 1) but not matched in Q2 and Q3 (6 against 12).
+- The DOI counts have different denominators: the adaptive agent's screened-relevant papers against the baseline's first 8 selected.
+- Details are in each question's `notes.md`, `comparison_run/` folder and, for Q1, `repeat_runs/`.
 
+**Table 3. Q1 repeated with identical settings (adaptive / baseline)**
+
+| Run | Stop status | Requery | Papers retrieved / relevant | Coverage | Sufficient | Tokens | Cost (USD) |
+|---|---|---|---|---|---|---|---|
+| 1 (comparison run) | iteration limit reached / completed | 1 (subq1, subq2) | 9 / 4 | not met (subq1 3, subq2 1) | no / no | 16,479 / 3,760 | 0.0032 / 0.0006 |
+| 2 | iteration limit reached / completed | 1 (subq2) | 9 / 4 | not met (subq1 3, subq2 1) | no / no | 14,644 / 3,889 | 0.0026 / 0.0006 |
+| 3 | iteration limit reached / completed | 1 (subq1, subq2) | 11 / 1 | not met (subq1 1, subq2 0) | no / no | 15,933 / 4,109 | 0.0029 / 0.0007 |
+| 4 | coverage met / completed | 1 (subq2) | 8 / 3 | met (subq1 2, subq2 2) | no / no | 13,781 / 4,022 | 0.0027 / 0.0007 |
+
+- The requery ran in all four runs but found new relevant papers only in runs 1 and 2. 
+- Coverage was met once (run 4), by counting a paper already found for subq1 towards subq2. 
+- The plan differed in every run, while the baseline retrieved the same 12 papers each time, although the baseline's report text differed.
+- Across the runs the adaptive agent used 3.4–4.4 times the tokens and 3.8–5.5 times the estimated cost of the baseline.
+- Both systems judged the retrieved evidence insufficient in every run.
 
 ## 7. Provenance
 
-Provence table captures individual changes to the group agent.
+The provenance table captures individual changes to the group agent.
 
 | Component | Source (group or individual) | What changed and why | Evidence |
 |---|---|---|---|
@@ -220,14 +234,14 @@ Provence table captures individual changes to the group agent.
 | Count check | Group | Unchanged (fewer than 2 relevant publications triggers requery) | `group-baseline` tag |
 | Controller | Group, adapted | Loop, count check and stop logic unchanged. It now selects the gaps for each requery target (relevant papers only), sends them to the planner, and writes one revision log entry per requery call | Commits `333c3ca`, `3638187` |
 | Shared state (`agent/shared_state.py`) | Group, adapted | New fields declared for the planned version label, revision log, DOI counts, stop statuses, call log and cost; no behaviour change. Step 4a added `planner_queries` to `RevisionRecord`; step 7 added `without_doi` and per-DOI `results` to `DoiCheck`. Older saved states still load | Commits `71ca455`, `333c3ca`, `967558d`; `tests/test_shared_state_fields.py`; `evidence/step1_test_output.txt`, `evidence/step4a_test_output.txt`, `evidence/step7_test_output.txt` |
-| Model setting | Group, adapted | The model name was previously hard-coded in 5 places and is now read by one helper that reads the optional OPENAI_MODEL setting. gpt-6-luna initially rejected temperature 0 on its own, therefore an optional OPENAI_REASONING_EFFORT setting was introduced. This allowed for successful completions of every LLM stage in smoke tests. The default model is now gpt-6-luna with reasoning effort set to "none", and "off" sends no reasoning parameter, for gpt-4o-mini. Temperature stays 0 | Commits `499360f`, `525e396`, `b4e2d47`; `evidence/model_setting_test_output.txt`, `evidence/reasoning_setting_test_output.txt`, `evidence/default_switch_test_output.txt`; `evidence/smoke_test_gpt6luna/` |
+| Model setting | Group, adapted | The model name was previously hard-coded in 5 places and is now read by one helper that reads the optional `OPENAI_MODEL` setting. gpt-6-luna initially rejected temperature 0 on its own, therefore, an optional `OPENAI_REASONING_EFFORT` setting was introduced. With it, every LLM stage completed in the smoke tests. The default model is now gpt-6-luna with reasoning effort set to "none", and "off" sends no reasoning parameter, for gpt-4o-mini. Temperature stays 0 | Commits `499360f`, `525e396`, `b4e2d47`; `evidence/model_setting_test_output.txt`, `evidence/reasoning_setting_test_output.txt`, `evidence/default_switch_test_output.txt`; `evidence/smoke_test_gpt6luna/` |
 | Requery logging | Individual | Each requery call appends one entry to `revision_log`: targets, gaps, old queries, the planner's raw queries (`planner_queries`, new field) and the queries actually queued, and the planner's reason, which was previously discarded. No entry when coverage is met or the iteration limit stops the loop | Commit `333c3ca`; `tests/test_controller_integration.py`, `tests/test_shared_state_fields.py`; `evidence/step4a_test_output.txt` |
-| Gap-driven requery | Individual (added to the group's requery) | The requery planner now receives `target_gaps`: screening gaps from relevant papers only, the same gaps the revision log records. A new gap section in REQUERY MODE asks the planner to turn gaps into query-term changes and to name in its reasoning the gap each change responds to. Prompt version `individual-v3`. One Q1 run: gaps were passed, used and named in the reasoning, but coverage was not met. Only full adaptive runs can show the effect; planner-only evaluation does not pass gaps | Commit `3638187`; `evidence/step4b_test_output.txt`; `evidence/q1_games_creativity/adaptive_run_v3_attempt2/`, `adaptive_run_v3/` (failed attempt); `evidence/q1_games_creativity/notes.md` |
+| Gap-driven requery | Individual (added to the group's requery) | The requery planner now receives `target_gaps`: screening gaps from relevant papers only, the same gaps the revision log records. A new gap section in REQUERY MODE asks the planner to turn gaps into query-term changes and to name in its reasoning the gap each change responds to. Prompt version `individual-v3`. Four Q1 runs with v3: the requery ran in all four and found new relevant papers in two; the effect of gaps could not be judged (see **Limitations**). Only full adaptive runs can show the effect; planner-only evaluation does not pass gaps | Commit `3638187`; `evidence/step4b_test_output.txt`; `evidence/q1_games_creativity/adaptive_run_v3_attempt2/`, `adaptive_run_v3/` (failed attempt); `evidence/q1_games_creativity/notes.md` |
 | Post-loop assessment | Group | Unchanged | `group-baseline` tag |
 | Stop status | Group, adapted | `operational_limit_reached` did not say which limit stopped a run, so new runs report `iteration_limit_reached` or `budget_exhausted`; the old value is kept so older saved states still load. When both apply, detection order decides: a budget crossed by the final iteration's last call is reported as the iteration limit, and the skipped assessment is shown as `skipped_budget`. The report writer has a caveat for each new status | Commit `261b2a0`; `tests/test_controller_integration.py`, `tests/test_end_to_end.py`, `tests/test_report_writer_unit.py`; `evidence/step5_test_output.txt` |
-| Comparison runner (`evaluation/run_comparison.py`) | Group, adapted | Added flags, each forwarded only when given, so default runs and manifests are unchanged: `--check-dois` (adaptive only; the baseline's saved state is checked afterwards with `evaluation/check_baseline_dois.py`); the three rate flags, sent to both systems so both cost estimates use the same rates; and `--baseline-max-results-per-query` (baseline only), because with one query and 3 results the baseline would see at most 3 papers against the adaptive agent's 12 in Q1, which would confound the comparison with retrieval volume. Comparison runs recorded for Q1–Q3. Only Q1 used the requery; Q2 and Q3 met coverage in the first round. One run per question; results are indicative, not conclusive. | Commits `6e7cf94`, `dd414d1`, `fb67b40`, `df4486c`, `5956110`; `tests/test_run_comparison.py`; `evidence/step8a_test_output.txt`, `evidence/step8b_test_output.txt`; `comparison_run/` in the Q1–Q3 folders; Q1–Q3 `notes.md` |
+| Comparison runner (`evaluation/run_comparison.py`) | Group, adapted | Added flags, each forwarded only when given, so default runs and manifests are unchanged: `--check-dois` (adaptive only; the baseline's saved state is checked afterwards with `evaluation/check_baseline_dois.py`); the three rate flags, sent to both systems so both cost estimates use the same rates; and `--baseline-max-results-per-query` (baseline only), because with one query and 3 results the baseline would see at most 3 papers against the adaptive agent's 12 in Q1, which would confound the comparison with retrieval volume. Comparison runs recorded for Q1–Q3. Only Q1 used the requery; Q2 and Q3 met coverage in the first round. Q2 and Q3 one run each, Q1 four runs (three repeats); results are indicative, not conclusive. | Commits `6e7cf94`, `dd414d1`, `fb67b40`, `df4486c`, `5956110`, `bb893b4`, `fac1a7a`; `tests/test_run_comparison.py`; `evidence/step8a_test_output.txt`, `evidence/step8b_test_output.txt`; `comparison_run/` in the Q1–Q3 folders; `repeat_runs/` in the Q1 folder; Q1–Q3 `notes.md` |
 | Call log and cost | Individual (cost method reused from the group baseline) | Each API call is logged in `call_log` with stage, model, and input and output tokens (OpenAlex calls counted separately), through one central recorder. Cost is estimated with the baseline's `estimate_cost` before the report is written, from rates given with `--input-usd-per-million`, `--output-usd-per-million` and `--retrieval-usd-per-call`; it is labelled as an estimate from user-supplied rates, and unknown parts show as "unknown", never 0. Not logged: the input parser call and failed or refused calls; failed runs get no estimate | Commit `dcc7118`; `tests/test_api_usage.py`, `tests/test_end_to_end.py`; `evidence/step6_test_output.txt` |
-| Crossref DOI count | Individual | Opt-in (`--check-dois`, off by default): counts how many DOIs of cited publications (the report's Supporting Publications) have a Crossref record, and saves the counts and per-DOI results in `doi_check`. A reference check only: "no Crossref record" does not mean a wrong DOI (DataCite DOIs return 404) and says nothing about quality, relevance or sufficiency. One lookup at a time with a 0.25 s pause, to stay under the public pool's 5 requests per second (Crossref, n.d.a), no retries, outside the API and token budget; an optional contact email is read only from `CROSSREF_MAILTO`. `evaluation/check_baseline_dois.py` applies the same rule to a baseline's `selected_publications` without changing baseline code. Run on the Q1–Q3 baseline states; Run live in the Q1–Q3 comparison runs (adaptive) and on the Q1–Q3 baseline states | Commits `967558d`, `3c1eec0`; `tests/test_crossref_check.py`, `tests/test_controller_integration.py`; `evidence/step7_test_output.txt`; `baseline_doi_check.json` in the Q1–Q3 `comparison_run/` folders | 
+| Crossref DOI count | Individual | Opt-in (`--check-dois`, off by default): counts how many DOIs of cited publications (the report's Supporting Publications) have a Crossref record, and saves the counts and per-DOI results in `doi_check`. A reference check only: "no Crossref record" does not mean a wrong DOI (DataCite DOIs return 404) and says nothing about quality, relevance or sufficiency. One lookup at a time with a 0.25 s pause, to stay under the public pool's 5 requests per second (Crossref, n.d.a), no retries, outside the API and token budget; an optional contact email is read only from `CROSSREF_MAILTO`. `evaluation/check_baseline_dois.py` applies the same rule to a baseline's `selected_publications` without changing baseline code. Run live in the Q1–Q3 comparison runs (adaptive) and on the Q1–Q3 baseline states | Commits `967558d`, `3c1eec0`; `tests/test_crossref_check.py`, `tests/test_controller_integration.py`; `evidence/step7_test_output.txt`; `baseline_doi_check.json` in the Q1–Q3 `comparison_run/` folders | 
 | Version label | Individual | Saves PLANNER_PROMPT_VERSION, currently `individual-v3`, in the adaptive agent's saved state (including failed snapshots and comparison runs), tying the output to the planner prompt that produced it. Earlier values: `group` (the group's prompt, never run with a label), `individual-v1` (`936883d`), `individual-v2` (`b227401`); the requery gap section was added in v3 (`3638187`). Baseline and planner-only runs carry no label. Runs before step 3 are unlabelled and identified by the commit recorded in their notes (group prompt up to `1d025d3`) | Commits `73d1ed0`, `3638187`; `tests/test_main.py`; `evidence/step3_test_output.txt` |
 | Report writer | Group, adapted | Structure unchanged. Added lines: a caveat for each new stop status (section 3); the cost estimate, labelled as an estimate from user-supplied rates with unknown parts shown as "unknown" (section 3); and, when `--check-dois` is used, the line "DOIs with Crossref metadata; a reference check only" with checked, found, no-Crossref-record, error and without-DOI counts (section 5). No LLM calls | Commits `261b2a0`, `dcc7118`, `967558d`; `tests/test_report_writer_unit.py`; `evidence/step5_test_output.txt`, `evidence/step6_test_output.txt`, `evidence/step7_test_output.txt` |
 | Tests | Group, extended | All tests are in `tests/` (19 files) and run offline: `tests/conftest.py` blocks network access and sets a dummy key. Unit tests per module, controller integration tests (`test_controller_integration.py`) and end-to-end tests with mocked HTTP and SDK transports (`test_end_to_end.py`). New files: `test_api_usage.py`, `test_crossref_check.py`, `test_model_setting.py`, `test_shared_state_fields.py`. Extended: `test_controller_integration.py`, `test_end_to_end.py`, `test_main.py`, `test_planner.py`, `test_report_writer_unit.py`, `test_run_comparison.py`. Changed expected values were planned replacements, not loosened assertions (see the step 5 and step 7 commit messages and the planner-split row). Functional test added after the Q1 screening refusal: the second screening batch is refused with a usage-policy 400, and the failed snapshot keeps the first batch's scores and findings, leaves the refused papers unscreened, and its report states that execution failed. Test only; the agent code was unchanged and the test passed, so no remediation entry. Retry exhaustion (unit test, no agent change): a timeout, a connection error or an HTTP 503 on all three attempts raises the error, and every attempt is counted in `api_calls`. Before this, retries were tested only where one succeeded. The test passed on its first run, so there is no remediation entry. Tests: 325 at the group baseline, 442 now | `evidence/baseline_test_output.txt`, `evidence/post_fix_test_output.txt`, `evidence/step1_test_output.txt` to `evidence/step8b_test_output.txt`, the three model-setting outputs; commits `43915d3`, `12fa488`; `evidence/functional_screening_refusal_test_output.txt`, `evidence/functional_retry_exhaustion_test_output.txt`; `evidence/remediation_log.md` |
@@ -236,17 +250,41 @@ Provence table captures individual changes to the group agent.
 
 ## 8. Limitations
 
-- **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan.
-- **Gaps**: Planner-only evaluation does not pass `target_gaps`, so it cannot be used to judge the gap section; only full adaptive runs can. A target with no relevant paper gets no gaps, and a paper scored 3 can still give a "different topic" gap. With `--max-iterations 2`, gaps found in iteration 2 are never used. One Q1 run is not enough to show that gaps improve coverage.
-- **Content filter**: The first v3 Q1 run was refused at screening by OpenAI's content filter (`evidence/q1_games_creativity/adaptive_run_v3/`). The refusal did not repeat, but the agent has no fallback: one refused screening batch fails the whole run.
+- **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs, but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan (see **Variation**).
+- **Content filter**: The first v3 Q1 run was refused at screening by OpenAI's content filter (`evidence/q1_games_creativity/adaptive_run_v3/`). The refusal did not repeat, but the agent has no fallback: one refused screening batch fails the whole run. A test confirms that a refused screening batch keeps the papers already screened in the failed state.
 - **Citation verification**: Citation IDs in the assessment are restricted to the relevant papers by the response schema (a fixed list of allowed IDs), enforced by the API's structured output and checked again when the reply is parsed. An ID outside that set stops the run (status failed) rather than reaching the report. Unlike the baseline, the adaptive path has no separate after-the-fact citation check. Neither check shows that a cited paper supports the claim; claim-support verification is proposed future work, not built.
-- **Costs**: Input parser and failed/refused calls are not logged including failed runs that do not get estimate.
-- **Relevance Threshold**: with score above 3 and 2 relevant papers coverage rules are fixed.
-- **Abstract-based only evidence**: Paper without an abstract are not screened and are omitted.
+- **Costs**: The input parser call and failed or refused calls are not logged, and failed runs get no cost estimate.
+- **Relevance threshold**: A paper counts as relevant with a score of 3 or more, and a subquestion as covered with 2 relevant papers. These thresholds were not tuned and could be optimised in future work.
+- **Abstract-only evidence**: Only papers with an abstract are retrieved. Full texts are not read, and papers without an abstract are never screened.
+- **Gaps**: The effect of gaps could not be judged, because the six requery targets in the four Q1 runs show no pattern. Planner-only evaluation does not pass gaps, and gaps found in the last round are never used.
+- **Count rule**: A paper is screened once, for the subquestions it was first found for. If a later query for another subquestion finds it again, it is counted for that subquestion too without being judged against it, so coverage can be met without new evidence. This happened in Q1 run 4.
+- **Variation**: Both systems vary between runs with identical settings. The baseline's synthesis differed even though the model received exactly the same request each time (same papers, same prompt, temperature 0), and one paper's screening score changed from 2 to 3, at the relevance threshold, under different plans. Each run is therefore one sample.
 
-## 9. Future Work (not implemented)
+## 9. Future Work (not implemented or tested)
 
-**To be updated**
+Each item follows from a limitation (see section 8) or a result (see section 6).
+
+**1. Retrieval and planning**
+- **Query rule against chained exact phrases:** An initial Q1 query joining several quoted phrases returned no results. A planner rule against chaining quotes could be tested.
+- **Gaps for targets with no relevant paper:** These targets get no gaps (subq2 in Q1 runs 1–3). Gaps from the papers screened as not relevant mostly describe off-topic content and could be tested as drift terms, meaning topics to avoid.
+- **Leveraging gaps from every round:** Gaps found in the last round are never used, and the final assessment's evidence gaps are not fed back into the loop.
+
+**2. Agent loop**
+- **Distinct papers per subquestion:** Check a re-found paper's fit to the new subquestion before counting it, or require distinct papers per subquestion (Q1 run 4 met coverage by counting one paper twice).
+- **Reporting empty retrieval:** A run that finds nothing ends as `iteration_limit_reached`; the status and report should say that no papers were retrieved.
+- **Fallback for a refused screening batch:** Retry the batch in smaller parts or skip it with a note, instead of failing the whole run.
+
+**3. Verification and evaluation**
+- **Human review:** Score the claims in the `human_review` CSVs to check whether cited papers support the claims.
+- **Paper-level labels:** Testing the relevance threshold needs paper-level labels, for example a small pooled labelled set.
+- **Claim-support verification:** An automatic check that each cited abstract supports its claim.
+- **Repeated screening scores:** One paper moved from 2 to 3, at the threshold, under different plans; a direct test with identical input would settle whether screening scores vary.
+- **Re-validating the judges on gpt-6-luna:** Recheck the screening and sufficiency metrics against the existing labels, since they were computed on the earlier`gpt-4o-mini` model (commit b41483f).
+- **More runs and questions:** Several runs per question for Q2 and Q3, and more questions, to measure variation and the effect of the requery and gaps.
+
+**4. Cost and token caps**
+- **Cost against the baseline:** Across Q1–Q3 the adaptive agent used 2.6–4.4 times the tokens and up to 5.5 times the estimated cost of the baseline, without a better sufficiency verdict in these runs; more runs with human review would show whether the extra cost buys better evidence.
+- **Hard token cap:** The budget is checked before each call, so a run can end above it (Q1 v3 attempt 2 used 17,393 tokens against a limit of 15,000).
 
 ## 10. Libraries and Tools 
 
@@ -255,7 +293,7 @@ Provence table captures individual changes to the group agent.
 - **OpenAI API**: `gpt-6-luna` by default (OpenAI, n.d.b), reasoning effort "none", for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/` (see Limitations).
 - **OpenAlex API**: the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022). 
 
-**Python** 3.12.10 (3.11 also supported), with the packages in `requirements.txt` (Python Software Foundation, n.d.a):
+**Python** 3.12.10 with the packages in `requirements.txt` (Python Software Foundation, n.d.a):
 - `openai`: OpenAI Python SDK for all model calls (OpenAI, n.d.c).
 - `pydantic`: schemas and validation for the research state, plans and model responses (Pydantic, n.d.).
 - `requests`: HTTP calls to OpenAlex and Crossref (Requests, n.d.). 
@@ -275,14 +313,13 @@ Provence table captures individual changes to the group agent.
 **Development tools**
 - **git**: version control (Git, n.d.).
 - **Visual Studio Code** with the project's virtual environment (Microsoft, n.d.).
-- **Claude Code** (Anthropic, n.d.) (Anthropic Opus 5.5 Medium) was used for development assistance supporting reading and checking the code, running the offline tests, and drafting initial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
+- **Claude Code** (Anthropic, n.d.) with the Opus 5.5 model, was used for development assistance supporting reading and checking the code, running the offline tests, and drafting initial documentation. The design choices, test design, the comparison runs, scoring and analysis are my own, and I reviewed and tested all output including documentation.
 
 ## 11. References 
-*NOTE: to be expanded with references*
 
 Association for Computing Machinery (2018) *ACM Code of Ethics and Professional Conduct*, principles 1.5–1.7. Available at: https://www.acm.org/code-of-ethics (Accessed: 9 December 2026).
 
-Amershi, S. et al. (2019) ‘Guidelines for human-AI interaction’, in *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems*, paper 3, pp. 1–13. Available at: https://doi.org/10.1145/3290605.3300233
+Amershi, S. et al. (2019) 'Guidelines for human-AI interaction', in *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems*, paper 3, pp. 1–13. Available at: https://doi.org/10.1145/3290605.3300233
 
 Anthropic (n.d.) 'Claude Code overview'. Available at: https://docs.anthropic.com/en/docs/claude-code/overview (Accessed: 13 December 2026).
 
@@ -312,8 +349,7 @@ OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/p
 
 Pedregosa, F. *et al*. (2011) 'Scikit-learn: Machine Learning in Python', *Journal of Machine Learning Research*, 12, pp. 2825–2830. Available at: https://www.jmlr.org/papers/volume12/pedregosa11a/pedregosa11a.pdf (Accessed: 13 December 2026).
 
-Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly
-works, authors, venues, institutions, and concepts’, *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2205.01833
+Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts’, *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2205.01833
 
 Pydantic (n.d.) 'Pydantic documentation' (version 2.14.4). Available at: https://docs.pydantic.dev/ (Accessed: 13 December 2026).
 
@@ -325,10 +361,10 @@ Python Software Foundation (n.d.b) 'unittest.mock — mock object library'. Avai
 
 Requests (n.d.) 'Requests: HTTP for Humans' (version 2.34.2). Available at: https://requests.readthedocs.io/ (Accessed: 13 December 2026).
 
-Sumers, T.R. et al. (2024) ‘Cognitive Architectures for Language Agents’, *Transactions on Machine Learning Research*. Available at: https://arxiv.org/abs/2309.02427 (Accessed: 9 December 2026)
+Sumers, T.R. et al. (2024) 'Cognitive Architectures for Language Agents', *Transactions on Machine Learning Research*. Available at: https://arxiv.org/abs/2309.02427 (Accessed: 9 December 2026).
 
 Wang, L. *et al*. (2023) 'Plan-and-solve prompting: improving zero-shot chain-of-thought reasoning by large language models', *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics* (Volume 1: Long Papers). Toronto, Canada: Association for Computational Linguistics, pp. 2609-2634. Available at: https://doi.org/10.18653/v1/2023.acl-long.147
 
-Weidinger, L. et al. (2021) ‘Ethical and social risks of harm from language models’, *arXiv* preprint, Available at: https://doi.org/10.48550/arXiv.2112.04359
+Weidinger, L. et al. (2021) 'Ethical and social risks of harm from language models', *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2112.04359
 
 Yao, S. *et al*. (2023) 'ReAct: synergizing reasoning and acting in language models', *The Eleventh International Conference on Learning Representations (ICLR 2023)*. Available at: https://arxiv.org/abs/2210.03629 (Accessed: 9 December 2026).
