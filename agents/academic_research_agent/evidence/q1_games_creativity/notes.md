@@ -187,3 +187,37 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 - Retrieval volume was comparable (9 against 12), but the evidence used differs: 4 screened-relevant papers against the baseline's first 8 selected. 
 - Costs: The adaptive agent used about 4.4 times the tokens and 5.5 times the estimated cost of the baseline. Both agents judged the evidence insufficient.
 - The DOI counts are not directly comparable. The adaptive count covers its 4 screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.
+
+
+## Q1 repeat comparison runs (run 2, run 3, run 4). The same setting was used as the Q1 comparison run, which counts as run 1. 
+- Date: 16/12/2026; commit c44a848
+- Command: as for the Q1 comparison run, with --output-dir evidence/q1_games_creativity/repeat_runs/run2 (run3, run4); baseline DOI check run afterwards for each folder.
+- Goal: more evidence on the requery. All three runs completed, with no failed attempts.
+
+
+**Results**:
+
+| | Run 1 (comparison_run) | Run 2 | Run 3 | Run 4 |
+|---|---|---|---|---|
+| Adaptive status | iteration_limit_reached | iteration_limit_reached | iteration_limit_reached | coverage_met (round 2) |
+| Requery targets | subq1, subq2 | subq2 | subq1, subq2 | subq2 |
+| Gaps passed | subq1 only (2) | none | subq1 only (2) | subq2 (2) |
+| New relevant papers from the requery | 3 (subq1 2, subq2 1) | 1 (subq2) | 0 | 0 |
+| Papers retrieved / relevant | 9 / 4 | 9 / 4 | 11 / 1 | 8 / 3 |
+| Coverage (subq1, subq2) | 3, 1 | 3, 1 | 1, 0 | 2, 2 |
+| API calls (retrieval) | 10 (4) | 9 (3) | 11 (4) | 9 (3) |
+| Adaptive tokens / estimated cost | 16,479 / $0.0032 | 14,644 / $0.0026 | 15,933 / $0.0029 | 13,781 / $0.0027 |
+| Baseline tokens / estimated cost | 3,760 / $0.0006 | 3,889 / $0.0006 | 4,109 / $0.0007 | 4,022 / $0.0007 |
+| Evidence sufficient (adaptive / baseline) | False / False | False / False | False / False | False / False |
+| Adaptive DOIs with a Crossref record | 3 of 3 (1 without DOI) | 3 of 4 | 1 of 1 | 3 of 3 |
+| Baseline DOIs with a Crossref record | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 |
+
+- Run 4 met coverage without a new relevant paper: round 2 found again a paper already counted for subq1, and it was then also counted for subq2.
+- In run 2, one DOI had no Crossref record (10.17605/osf.io/gxafn). It is an OSF DOI registered with DataCite, not Crossref, so this does not mean it is wrong.
+- In all four runs the baseline retrieved the same 12 papers in the same order and sent the model the same request. The difference was only in the model's answer, and so the report text.
+
+**Observations**:
+- The requery ran in every run but found new relevant papers only in runs 1 and 2. Coverage was met only once (run 4), by counting an existing paper for a second subquestion.
+- Targets that received gaps did not do better than targets without gaps, so four runs cannot show whether gaps help.
+- The plan was different in every run, while the baseline's identical query returned the same papers each time. The different plans may suggest the difference in the results. As seen in the baseline, the model's output can also vary with the same input, and one paper was scored 2 in run 1 but 3 in runs 2 and 4.
+- Both systems judged the evidence insufficient in every run, including run 4, where coverage was met.
