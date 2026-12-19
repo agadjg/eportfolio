@@ -7,6 +7,7 @@ assets/.DS_Store
 !.env.example
 /reports/
 /agents/academic_research_agent/reports/
+/agents/academic_research_agent/scoring_key/
 # Compiled Python caches. Files already tracked in the group repository stay tracked;
 # this only stops new cache files from being added by accident.
 __pycache__/
