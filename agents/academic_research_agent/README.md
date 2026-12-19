@@ -14,7 +14,7 @@ The academic research agent has a modular, single-agent design, organised around
 - **Decompose the question**: inspired by the Plan-and-Solve approach (Wang *et al*., 2023), the planner breaks the research question into subquestions before any search.
 - **Refine the queries using screening gaps**: In a ReAct-inspired observe–reason–act cycle (Yao *et al*., 2023), the agent retrieves and screens results, and then returns subquestions with fewer than two relevant publications to the planner for new queries. Unlike ReAct, a fixed rule in the controller decides when to search again, and only when `--max-iterations` is 2 or more.
 - **Coordinate execution**: A Python controller manages the workflow, applies rule-based decisions and keeps a shared state across iterations within each run (Sumers *et al*., 2024).
-- **Apply LLM judgement**: LLMs handle input parsing, planning, screening and assessment.
+- **Apply LLM judgement**: LLMs handle input parsing, planning, screening and assessment. Screening and assessment use the LLM-as-a-judge approach (Zheng *et al*., 2023).
 - **Support human review**: Each completed run also writes a CSV listing every statement in the report (claims, evidence gaps, limitations, recommendations and the overall assessment), with the cited papers' IDs and abstracts and empty columns for a reviewer's score, attribution check and notes. 
 
 ## 3. How the Agent Works 
@@ -250,15 +250,15 @@ The provenance table captures individual changes to the group agent.
 
 ## 8. Limitations
 
-- **Model changes**: The group version used gpt-4o-mini. Given that OpenAI has deprecated gpt-4o-mini, with a shutdown date of 14 January 2027 (OpenAI, n.d.a), the agent now uses gpt-6-luna by default, with reasoning effort "none" (`evidence/smoke_test_gpt6luna/`). The earlier runs (old-prompt plans and Q1–Q3 baselines) used gpt-4o-mini, so they are not directly comparable with later runs, but until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`. In the smoke tests gpt-6-luna produced two different plans for the same question at temperature 0, so repeated runs may not give the same plan (see **Variation**).
+- **Model changes**: The group version used gpt-4o-mini, which OpenAI shuts down on 14 January 2027 (OpenAI, n.d.a), so the agent now defaults to gpt-6-luna with reasoning effort "none". Earlier runs (old-prompt plans, the first Q1–Q3 baselines and the group's evaluation metrics) used gpt-4o-mini and are not directly comparable with later runs; until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`.
 - **Content filter**: The first v3 Q1 run was refused at screening by OpenAI's content filter (`evidence/q1_games_creativity/adaptive_run_v3/`). The refusal did not repeat, but the agent has no fallback: one refused screening batch fails the whole run. A test confirms that a refused screening batch keeps the papers already screened in the failed state.
-- **Citation verification**: Citation IDs in the assessment are restricted to the relevant papers by the response schema (a fixed list of allowed IDs), enforced by the API's structured output and checked again when the reply is parsed. An ID outside that set stops the run (status failed) rather than reaching the report. Unlike the baseline, the adaptive path has no separate after-the-fact citation check. Neither check shows that a cited paper supports the claim; claim-support verification is proposed future work, not built.
+- **Citation verification**: The assessment can only cite papers that were screened as relevant, but currently nothing checks whether a cited paper supports its claim, which is a known weakness of LLM-generated citations (Gao *et al*., 2023). Claim-support verification is suggested as future work.
 - **Costs**: The input parser call and failed or refused calls are not logged, and failed runs get no cost estimate.
 - **Relevance threshold**: A paper counts as relevant with a score of 3 or more, and a subquestion as covered with 2 relevant papers. These thresholds were not tuned and could be optimised in future work.
 - **Abstract-only evidence**: Only papers with an abstract are retrieved. Full texts are not read, and papers without an abstract are never screened.
 - **Gaps**: The effect of gaps could not be judged, because the six requery targets in the four Q1 runs show no pattern. Planner-only evaluation does not pass gaps, and gaps found in the last round are never used.
 - **Count rule**: A paper is screened once, for the subquestions it was first found for. If a later query for another subquestion finds it again, it is counted for that subquestion too without being judged against it, so coverage can be met without new evidence. This happened in Q1 run 4.
-- **Variation**: Both systems vary between runs with identical settings. The baseline's synthesis differed even though the model received exactly the same request each time (same papers, same prompt, temperature 0), and one paper's screening score changed from 2 to 3, at the relevance threshold, under different plans. Each run is therefore one sample.
+- **Variation**: Both systems vary between runs with identical settings. The baseline's synthesis differed even though the model received exactly the same request each time (same papers, same prompt, temperature 0), and one paper's screening score changed from 2 to 3, at the relevance threshold, under different plans. This is consistent with the known inconsistency of LLM judges (Zheng *et al*., 2023). Each run is therefore one sample.
 
 ## 9. Future Work (not implemented or tested)
 
@@ -329,6 +329,8 @@ Crossref (n.d.b) 'REST API'. Available at: https://www.crossref.org/documentatio
 
 Encode (n.d.) 'HTTPX'. Available at: https://www.python-httpx.org/ (Accessed: 13 December 2026).
 
+Gao, T. *et al*. (2023) 'Enabling large language models to generate text with citations', in Bouamor, H., Pino, J. and Bali, K. (eds.) *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*. Singapore: Association for Computational Linguistics, pp. 6465–6488. Available at: https://doi.org/10.18653/v1/2023.emnlp-main
+
 Gazoni, E. and Clark, C. (2024) 'openpyxl: A Python library to read/write Excel 2010 xlsx/xlsm files' (version 3.1.5). Available at: https://openpyxl.readthedocs.io/ (Accessed: 13 December 2026).
 
 Git (n.d.) 'Git'. Available at: https://git-scm.com/ (Accessed: 13 December 2026).
@@ -368,3 +370,5 @@ Wang, L. *et al*. (2023) 'Plan-and-solve prompting: improving zero-shot chain-of
 Weidinger, L. et al. (2021) 'Ethical and social risks of harm from language models', *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2112.04359
 
 Yao, S. *et al*. (2023) 'ReAct: synergizing reasoning and acting in language models', *The Eleventh International Conference on Learning Representations (ICLR 2023)*. Available at: https://arxiv.org/abs/2210.03629 (Accessed: 9 December 2026).
+
+Zheng, L. *et al*. (2023) 'Judging LLM-as-a-judge with MT-Bench and Chatbot Arena', in *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track*. Available at: https://doi.org/10.48550/arXiv.2306.05685
