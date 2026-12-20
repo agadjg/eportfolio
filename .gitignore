@@ -8,6 +8,7 @@ assets/.DS_Store
 /reports/
 /agents/academic_research_agent/reports/
 /agents/academic_research_agent/scoring_key/
+/agents/academic_research_agent/scoring/
 # Compiled Python caches. Files already tracked in the group repository stay tracked;
 # this only stops new cache files from being added by accident.
 __pycache__/
@@ -19,8 +20,3 @@ __pycache__/
 *.swp
 *.swo
 *~
-
-# Ignore local files
-/agents/academic_research_agent/scoring/
-
-
