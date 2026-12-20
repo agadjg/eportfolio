@@ -33,11 +33,11 @@ class APIUsageTracker:
         if self.execution["tokens_used"] >= self.limits.max_tokens:
             raise BudgetExceededError("Token limit reached.")
 
-    # Pilot: the adaptive agent cost more than the baseline and nothing recorded how, so every
-    # call is logged here with its stage, model and tokens. The log is written only when the
-    # execution state has a call_log (the adaptive ResearchState does; the baseline's execution
-    # dict does not, so baseline output is unchanged). Limitation: a failed or refused call
-    # returns no response, so it is neither counted nor logged.
+    # Early test runs showed the adaptive agent cost more than the baseline and nothing recorded
+    # how, so every call is logged here with its stage, model and tokens. The log is written
+    # only when the execution state has a call_log (the adaptive ResearchState does; the
+    # baseline's execution dict does not, so baseline output is unchanged). Limitation: a failed
+    # or refused call returns no response, so it is neither counted nor logged.
 
     def _log_call(self, stage, model=None, input_tokens=None, output_tokens=None):
         log = self.execution.get("call_log")

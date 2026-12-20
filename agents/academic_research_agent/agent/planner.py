@@ -215,10 +215,10 @@ _OUTPUT = """OUTPUT (both modes)
 
 # Saved runs did not record which prompt produced them, so outputs could not be tied to the
 # prompt under test. Labels: "group" = the group's original prompt (never ran with a label);
-# "individual-v1" = my first rewrite (superseded before any labelled run); "individual-v2" =
-# the refined rewrite; "individual-v3" = current: v2 plus the gap section in the requery
-# prompt. Edited by hand: change it whenever the prompt text changes. main.py writes it into
-# every saved research state.
+# "individual-v1" = the first individual rewrite, superseded by individual-v2 (see the step 2
+# evidence); "individual-v2" = the refined rewrite; "individual-v3" = current: v2 plus the gap
+# section in the requery prompt. Edited by hand: change it whenever the prompt text changes.
+# main.py writes it into every saved research state.
 PLANNER_PROMPT_VERSION = "individual-v3"
 
 _SHARED_SECTIONS = (_INTRO, _SCOPE, _NEUTRAL_WORDING, _VAGUE_CONSTRUCTS, _QUERIES, _REASONING)

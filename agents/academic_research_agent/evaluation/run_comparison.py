@@ -39,8 +39,9 @@ def build_parser():
     parser.add_argument('--max-queries', type=int, default=4, help='Baseline only.')
     parser.add_argument('--max-selected', type=int, default=8, help='Baseline only.')
     parser.add_argument('--max-output-tokens', type=int, default=2000, help='Baseline synthesis only.')
-    # With one query and the shared 3 results per query, the baseline sees at most 3 papers
-    # against the adaptive agent's 12 in Q1, which would confound the comparison with retrieval
+    # With one query and the shared 3 results per query, the baseline sees at most 3 papers,
+    # against the 8–12 the adaptive agent retrieved in the Q1 runs
+    # (evidence/q1_games_creativity/notes.md), which would confound the comparison with retrieval
     # volume. This raises the baseline's retrieval only; the adaptive run never receives it.
     parser.add_argument('--baseline-max-results-per-query', type=int, help='Baseline only.')
     # One set of rates for both systems, so both cost estimates use the same rates and method.
@@ -122,12 +123,12 @@ def main(argv=None):
                  'max_tokens', 'max_results_per_query'):
         if shared[name] is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(shared[name])])
-    # Forwarded only when given, so one recorded run holds both systems' outputs. The baseline
-    # has no Crossref check in its own code; its saved state is checked afterwards with
-    # evaluation/check_baseline_dois.py, so baseline code stays unchanged.
+    # Adaptive only: baseline code has no Crossref check, so its saved state is checked afterwards
+    # with evaluation/check_baseline_dois.py and baseline code stays unchanged.
     if args.check_dois:
         adaptive_args.append('--check-dois')
-    # Rates are forwarded only when given; the same values are in the baseline's config above.
+    # Forwarded only when given, so runs without rates and their manifests are unchanged; the
+    # baseline receives the same values above.
     for name in RATE_FLAGS:
         if getattr(args, name) is not None:
             adaptive_args.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])

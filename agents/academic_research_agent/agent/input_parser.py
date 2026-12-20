@@ -78,7 +78,9 @@ def parse_research_input(
     user_request: str,
     model: str | None = None
 ) -> ResearchInput:
-    """Convert a natural-language research request into structured input."""
+    """Convert a natural-language research request into structured input.
+
+    model defaults to model_name(), so OPENAI_MODEL applies."""
 
     if not user_request.strip():
         raise ValueError("Please provide a research question.")

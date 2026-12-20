@@ -28,7 +28,7 @@ class ResearchController:
         cost_config=None,
         check_dois=False,
     ):
-        # Rates for the cost estimate; None means no rates were supplied (cost parts unknown).
+        # None falls back to BaselineConfig(), whose rates are unset, so cost parts show as unknown.
         self.cost_config = cost_config or BaselineConfig()
         # Opt-in Crossref reference check; off by default so runs make no extra network calls.
         self.check_dois = check_dois
@@ -113,7 +113,7 @@ class ResearchController:
                 if not targets:
                     state["execution"]["status"] = "coverage_met"
                     break
-                # Pilot: operational_limit_reached did not say whether the iteration limit or the
+                # operational_limit_reached did not say whether the iteration limit or the
                 # API/token budget stopped a run, so each stop reason now has its own status.
                 # Detection order decides when both apply: the budget is checked before each call,
                 # so a budget crossed by the final iteration's last call is reported here as the
@@ -219,8 +219,9 @@ class ResearchController:
             raise
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_path = Path(__file__).resolve().parents[1] / "reports" / f"literature_report_{timestamp}.txt"
-        # Pilot: adaptive cost more than the baseline with no record of how; estimated here,
-        # after the last call, with the baseline's own method so the two compare directly.
+        # In early test runs the adaptive agent cost more than the baseline with no record of how;
+        # estimated here, after the last call, with the baseline's own method so the two compare
+        # directly.
         state["execution"]["estimated_cost"] = estimate_cost(state["execution"], self.cost_config)
         if self.check_dois:
             # A reference check: how many cited DOIs have a Crossref record. "Cited" uses the
@@ -235,6 +236,10 @@ class ResearchController:
 
     def _target_gaps(self, state, targets):
         """Screening gaps per target, from relevant publications only, deduplicated.
+
+        Relevant only: gaps from non-relevant papers mostly said the paper was off-topic, which
+        gives the planner nothing to change (evidence/q1_games_creativity/notes.md, Gap
+        selection (step 4b)).
 
         No cap: a target is requeried only while it has fewer than 2 relevant papers, so
         at most one paper's gaps reach the planner. This holds only while the coverage

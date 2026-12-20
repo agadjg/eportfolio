@@ -17,6 +17,7 @@ from agent.report_write import format_doi_check_line
 
 
 def cited_dois(state):
+    """The baseline's cited DOIs: its selected_publications, matching what its report lists."""
     return [publication.get("doi") for publication in state.get("selected_publications", [])]
 
 

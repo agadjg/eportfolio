@@ -124,7 +124,6 @@ def test_saved_state_carries_planner_prompt_version(harness):
     assert invoke(harness) == 0
     text = next(harness["dir"].glob("research_state_*.json")).read_text(encoding="utf-8")
     assert json.loads(text)["planner_prompt_version"] == PLANNER_PROMPT_VERSION
-    # Loading the saved file back keeps the label.
     assert ResearchState.model_validate(json.loads(text)).planner_prompt_version == PLANNER_PROMPT_VERSION
 
 

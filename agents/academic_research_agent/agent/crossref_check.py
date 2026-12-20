@@ -21,7 +21,8 @@ CROSSREF_WORKS_URL = "https://api.crossref.org/works/"
 DOI_PATTERN = re.compile(r"^10\.\d{4,9}/\S+$")
 # Crossref REST API documentation (access and authentication) limits the public pool to
 # 5 requests per second. Lookups are sequential, and this fixed pause between them keeps
-# the check under that limit. A 429 is still recorded as an error; there are no retries.
+# the check under that limit. A 429 or other failure is recorded as an error and not retried,
+# so the check makes at most one request per DOI and an error is not counted as a missing record.
 PAUSE_SECONDS = 0.25
 
 
