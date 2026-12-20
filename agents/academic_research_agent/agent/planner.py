@@ -5,7 +5,9 @@ and maps each query to its target subquestion(s).
 
 Requery mode preserves the original subquestions and generates new,
 targeted search queries for undercovered subquestions, maintaining
-explicit query-to-subquestion mappings.
+explicit query-to-subquestion mappings; it also receives, for each target
+subquestion, the screening gaps taken from relevant papers (prompt version
+individual-v3).
 
 Each mode has its own system prompt (INITIAL_PROMPT, REQUERY_PROMPT), built
 from shared sections plus that mode's section; both use the same output schema.

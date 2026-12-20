@@ -1,4 +1,7 @@
-"""Run both complete workflows with matching inputs; live runs incur API usage.
+"""Run both complete workflows on the same research request; live runs incur API usage.
+
+Some settings are specific to one system: see the flag help for the adaptive-only and
+baseline-only flags.
 
 Run from the repository root: python -m evaluation.run_comparison --help
 """

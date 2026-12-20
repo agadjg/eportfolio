@@ -1,5 +1,5 @@
-# Comment audit test run, agent/controller.py (row 7 follow-up; comment and docstring changes only, AST identical) on top of 785e188
-# Date (UTC): 2026-12-20T16:38:31Z
+# Comment audit test run, evaluation/run_comparison.py (group docstrings: planner.py and run_comparison.py; comment and docstring changes only, AST identical) on top of ee972f2
+# Date (UTC): 2026-12-20T16:51:59Z
 # Environment: project .venv (Python 3.12.10 pytest 9.2.0 ); packages from requirements.txt; clean shell, PYTHONPATH not set
 # Offline: tests/conftest.py blocks all sockets and DNS; OpenAI, OpenAlex and Crossref responses are mocked; no API or network calls are made and no API keys are needed.
 # Working directory: agents/academic_research_agent
@@ -455,4 +455,4 @@ tests/test_shared_state_fields.py::test_old_revision_entry_without_planner_queri
 tests/test_shared_state_fields.py::test_default_execution_has_keys_read_by_estimate_cost PASSED [ 99%]
 tests/test_shared_state_fields.py::test_old_saved_state_without_call_log_still_loads PASSED [100%]
 
-============================= 442 passed in 3.96s ==============================
+============================= 442 passed in 4.11s ==============================
