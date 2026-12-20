@@ -221,3 +221,31 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 - Targets that received gaps did not do better than targets without gaps, so four runs cannot show whether gaps help.
 - The plan was different in every run, while the baseline's identical query returned the same papers each time. The different plans may suggest the difference in the results. As seen in the baseline, the model's output can also vary with the same input, and one paper was scored 2 in run 1 but 3 in runs 2 and 4.
 - Both systems judged the evidence insufficient in every run, including run 4, where coverage was met.
+
+## Q1 blinded paper labelling (comparison run 1)
+- Date: built 19/12/2026, labelled 20/12/2026
+- Commit: 6754b93 (builder script); evidence c237eb5
+- Command: PYTHONDONTWRITEBYTECODE=1 python -m evaluation.build_scoring_workbook (random seed, recorded only in key.json)
+- Pool: All 20 papers retrieved in run 1: adaptive 9, baseline 12 (8 selected, 4 excluded), 1 in both
+- Output files: evidence/q1_games_creativity/paper_labelling/ (blank and scored workbook, scoring.csv, key.json)
+
+**Method**: 20 papers were shuffled into P01–P20 and shown with title and abstract only, without the paper IDs or the screening judge's scores. Each paper was labelled 1–4 against the overall research question, on the same scale the judge uses, or NA where there was no real abstract. The key was opened only after the scored files were saved.
+
+**Results**:
+- My labels for all 20 papers: 4 × 1, 7 × 2, 5 × 3, 1 × 4, 3 × NA. The three NA papers are the identical forum descriptions selected by the baseline.
+- Only the adaptive run scores papers (the baseline does not screen), so my labels can be compared with the judge on its 9 papers only. 6 papers have the same label as the judge's score and for the other 3 (P05, P14, P20) my label was one point higher.
+- Relevant papers (labelled or scored 3 or 4).
+
+| Papers | Relevant (my labels) | Relevant (judge's scores) |
+|---|---|---|
+| Adaptive run, 9 retrieved | 5 | 4 |
+| Baseline, 8 used in its report | 1 | not scored |
+| Baseline, all 12 retrieved | 2 | not scored |
+
+The one relevant paper in the baseline's report is the HEXACO paper, which both systems found. The second relevant baseline paper was among the 4 it retrieved but left out of its report.
+
+**Observations and limitations**:
+- Overall, my labels agree with the screening judge's scores. Also, the adaptive run found more relevant papers than the baseline did.
+- Caveat: the labelling was only partially blinded, as I had already read some of the papers while writing earlier notes. It is also one run, 20 papers and one human rater.
+
+
