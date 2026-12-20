@@ -1,0 +1,126 @@
+{
+  "seed": 3400797219,
+  "git_head": "6754b93453b816bf86d36871f2e5d80c7352f66e",
+  "papers": {
+    "P01": {
+      "publication_id": "W4214572295",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 2
+    },
+    "P02": {
+      "publication_id": "W4388553721",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P03": {
+      "publication_id": "W4417029459",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P04": {
+      "publication_id": "W4404542529",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P05": {
+      "publication_id": "W4241499765",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 2
+    },
+    "P06": {
+      "publication_id": "W2965393639",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 1
+    },
+    "P07": {
+      "publication_id": "W3126000578",
+      "retrieved_by": "baseline",
+      "baseline": "excluded",
+      "adaptive_score": null
+    },
+    "P08": {
+      "publication_id": "W2794465332",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 3
+    },
+    "P09": {
+      "publication_id": "W4388503942",
+      "retrieved_by": "baseline",
+      "baseline": "excluded",
+      "adaptive_score": null
+    },
+    "P10": {
+      "publication_id": "W3179209389",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 2
+    },
+    "P11": {
+      "publication_id": "W4401543756",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P12": {
+      "publication_id": "W4389050369",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P13": {
+      "publication_id": "W4417033415",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P14": {
+      "publication_id": "W7203467449",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 1
+    },
+    "P15": {
+      "publication_id": "W4388456645",
+      "retrieved_by": "baseline",
+      "baseline": "selected",
+      "adaptive_score": null
+    },
+    "P16": {
+      "publication_id": "W7242189173",
+      "retrieved_by": "baseline",
+      "baseline": "excluded",
+      "adaptive_score": null
+    },
+    "P17": {
+      "publication_id": "W7240341852",
+      "retrieved_by": "baseline",
+      "baseline": "excluded",
+      "adaptive_score": null
+    },
+    "P18": {
+      "publication_id": "W2945345573",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 3
+    },
+    "P19": {
+      "publication_id": "W3047293568",
+      "retrieved_by": "both",
+      "baseline": "selected",
+      "adaptive_score": 3
+    },
+    "P20": {
+      "publication_id": "W4405247152",
+      "retrieved_by": "adaptive",
+      "baseline": null,
+      "adaptive_score": 3
+    }
+  }
+}
