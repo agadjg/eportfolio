@@ -11,9 +11,9 @@
 
 **Notes:** The initial planner generated 2 subquestions, the minimum allowed.
 Overall, a good basis; the questions are distinct and useful and capture the important aspects of the research question, but do not mention specific trait examples (e.g. openness, divergent thinking) or specific engagement metrics (e.g. types of games and time played). While subq1 is neutral, subq2 assumes a positive developmental effect ("influence the development of creative personality traits"), not allowing for negative or null findings. It matches the predicted assumption of positivity bias as per initial pilot testing.
-Each query is just the subquestion turned into search words, and the reasoning repeats the subquestions rather than justifying the choices. Plan lean positive. 
+Each query is just the subquestion turned into search words, and the reasoning repeats the subquestions rather than justifying the choices. The plan leans positive. 
 
-**Observations:** Q1 positivity predicted and confirmed
+**Observations:** As predicted, the old prompt produced a positively framed plan.
 
 ## Baseline run on gpt-4o-mini
 - Date:  9/12/2026
@@ -23,65 +23,66 @@ Each query is just the subquestion turned into search words, and the reasoning r
 - API calls / retrieval calls: 2 / 1 (one OpenAlex search with the question as the only query, one synthesis call)
 - Input / output tokens: 3,270 / 492 (usage complete)
 - Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.b, accessed 9 December 2026)
-- Estimated cost: LLM $0.00079; retrieval and total not computed
+- Estimated cost: $0.00079 (LLM only)
 - Runtime: 14.2 s
 
 **Notes:** 20 publications found, 8 were selected. None of the 8 is about creativity or creative traits. Two are about game or gadget addiction, one is about HEXACO personality and eSports engagement, while the others are about teenagers' digital socialisation, bullying or financial behaviour. Additionally, 3 of the 8 publications have no real abstract. Their "abstract" is the same description of the "Child in a Digital World" forum. Also one publication has UNEP disclaimer instead of an abstract.
 The synthesis judged the evidence insufficient stating that the literature "lacks a direct focus on creative personality traits". 
 4 claims, 2 evidence gaps, 2 limitations, 0 contradictions. 
 
-**Observations**: Baseline: evidence insufficient. It drifts into addiction and general digital life. 
+**Observations**: The baseline judged the evidence insufficient. Its papers drift into addiction and general digital life rather than creativity. 
 
 # New Model: gpt-6-luna, reasoning effort none
 
-## Adaptive run based on the smoke_test NEW MODEL gpt-6-luna
+## Adaptive run (gpt-6-luna smoke test)
 
-- Date: 2026-12-10
+- Date: 10/12/2026
 - Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is digital game engagement associated with creative personality traits among teenagers?" --reports-dir evidence/smoke_test_gpt6luna/q1_adaptive_run
 - Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
-- Cost estimate: Cost range $0.0013-$0.0067 
 - API calls / tokens: 9 / 13,321 (limit 15,000)
+- Cost: not recorded (the adaptive agent logged costs only from commit dcc7118)
 - Result: finished, status operational_limit_reached (iteration limit, 2 of 2), subq1 unresolved
-- Output files: evidence/smoke_test_gpt6luna/q1_adaptive_run/research_state_20261210_094909_647338.json and human_review_20261210_094909_647338.csv; literature report in reports/literature_report_20261210_094909.txt
+- Runtime: 26.2 s
+- Output files: `evidence/smoke_test_gpt6luna/q1_adaptive_run/` (research_state_20261210_094909_647338.json, human_review_20261210_094909_647338.csv, report.txt)
 
 **Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
 **Evidence found**: 8 publications
-**Results**: One requery ran for subq1 added "correlational study", but resulted in one relevant paper, while subq2 had 3 relevant papers. Most papers center around gaming disorder, general personality, streaming or mindfulness but none covers on creative traits. Also, there is a record duplication that was not merged. The title is the same "Does video game playing stimulate mindfulness?" but it has different OpenAlex IDs (W7117548651, W7118985357) linking to different publication pages. 
+**Results**: One requery ran for subq1 added "correlational study", but resulted in one relevant paper, while subq2 had 3 relevant papers. Most papers centre on gaming disorder, general personality, streaming or mindfulness but none covers creative traits. Also, there is a record duplication that was not merged. The title is the same "Does video game playing stimulate mindfulness?" but it has different OpenAlex IDs (W7117548651, W7118985357) linking to different publication pages. 
 **Comparison**: The assessment judge concluded that evidence is insufficient "none of the abstracts reports the requested association", which is consistent with gpt-4o-mini Q1 baseline.
 
-## Q1 baseline run
-- Date: 2026-12-10
+## Q1 baseline run (gpt-6-luna)
+- Date: 10/12/2026
 - Commit: 525e396
 - Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.baseline --question "How is digital game engagement associated with creative personality traits among teenagers?" --output-dir evidence/smoke_test_gpt6luna/q1_baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.10 --output-usd-per-million 0.50
 - Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
 - Calls / tokens: 2 (1 retrieval, 1 synthesis) / 3,268 in, 678 out
-- Cost estimate: $0.00067 (LLM only, total null, no retrieval rate given)
+- Cost estimate: $0.00067 (LLM only)
 - Result: completed
-- Stages exercised: OpenAlex retrieval, synthesis (Responses API)
-- Output folder: evidence/smoke_test_gpt6luna/q1_baseline_run/
+- Runtime: 7.5 s
+- Output folder: `evidence/smoke_test_gpt6luna/q1_baseline_run/` (state.json, report.md, evidence.json)
 
 **Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers?"
 **Evidence found**: 8 publications
 **Results**: gpt-6-luna is more specific in naming the missing aspects such as no teenage sample, no creativity measures. It also labels the addiction study as "not the requested outcome" vs focusing wrongly on addiction. It also warns that the eSports survey does not show causation.
-**Comparison**: The same 8 selected papers were retrieved as in the gpt-4o-mini Q1 baseline results. The input tokens are also almost identical (3,268 vs 3,270), so the differences come from the model itself and reasoning setting only. The evidence was judged as insufficient on both cases.
+**Comparison**: The same 8 selected papers were retrieved as in the gpt-4o-mini Q1 baseline results. The input tokens are also almost identical (3,268 vs 3,270), so the differences come from the model itself and reasoning setting only. The evidence was judged as insufficient in both cases.
 
 ## Q1 adaptive run with input parser
-- Date: 2026-12-10
+- Date: 10/12/2026
 - Commit: 525e396
 - Parser output printed in terminal only:
 Interpreted research request: "research_question": "How is digital game engagement associated with creative personality traits among teenagers?", "min_citations": 0, "year_from": 2015, "year_to": 2026
 - Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.main --max-iterations 2 --question "How is digital game engagement associated with creative personality traits among teenagers? Only publications from 2015 to 2026." --reports-dir evidence/smoke_test_gpt6luna/q1_parser_run
 - API calls / tokens: 9 / 13,757 recorded; the input parser call is not counted in the state, so 10 calls in total
-- Cost estimate: $0.0014–$0.0069 (only total tokens recorded, parser call excluded)
+- Cost: not recorded (the adaptive agent logged costs only from commit dcc7118)
 - Result: status coverage_met after 2 iterations: coverage subq1: 3, subq2: 2
-- Output files: evidence/smoke_test_gpt6luna/q1_parser_run/research_state_20261210_111844_296262.json and human_review_20261210_111844_296262.csv
+- Runtime: 30.4 s
+- Output files: `evidence/smoke_test_gpt6luna/q1_parser_run/research_state_20261210_111844_296262.json` and `human_review_20261210_111844_296262.csv`
 
 **Question Q1:** "How is digital game engagement associated with creative personality traits among teenagers? Only publications from 2015 to 2026."
 **Evidence found**: 8 publications from 2018–2023.
-**Results**: The parser separated the year range from the question. The planner received the same question as in the structured-input run, however, it generated different subquestions and queries. 
+**Results**: The parser separated the year range from the question. The planner received the same question as in the structured-input run. However, it generated different subquestions and queries. 
 Interestingly, the new model did not provide the same plan twice. Only 4 of 8 publications overlap with that run. There are 3 qualified claims focused on broad personality traits in teenage samples (aged 16–19 and 12–17) and gaps stating that no study measures creative personality directly.
 **Comparison**: The evidence was still insufficient.
-
 
 ## New-prompt plan with gpt-6-luna (v1: run 1 and 2)
 - Date: 11/12/2026
@@ -104,7 +105,7 @@ Positive bias was corrected; reworded queries, vague construct was mapped and st
 - Result: accepted, 2 subquestions
 
 **Results**: 
-Still neutral results, construct mapping stated (openness, creative self-concept, divergent thinking "as a search term, not substituted").
+The subquestions stayed neutral, and the plan stated how the vague construct was mapped (openness, creative self-concept, divergent thinking 'as a search term, not substituted').
 
 **Observations and Improvements vs v1 run**:
 No regression. Game types (phone, computer, console) still only partly covered ("forms"). 
@@ -128,8 +129,9 @@ gaps are passed to the planner. Small sample: only the two Q1 runs requeried.
   screening batch (4 papers; the other 2 were never sent), and it is not clear which
   paper or combination triggered it. The refusal did not repeat in attempt 2.
 - API calls / tokens: 11 / 17,393 (above the 15,000 default)
-- Cost estimate: $0.0017–$0.0087
+- Cost: not recorded (the adaptive agent logged costs only from commit dcc7118)
 - Result: operational_limit_reached (before the step 5 split; the iteration limit stopped it, 2 of 2); coverage subq1: 1, subq2: 1
+- Runtime: 33.4 s (attempt 1 failed; not recorded)
 
 **Results**:
 One requery, logged in revision_log. 
@@ -172,6 +174,7 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 | API calls (retrieval) | 10 (4) | 2 (1) |
 | Tokens (input / output) | 16,479 (12,719 / 3,760) | 3,760 (3,268 / 492) |
 | Estimated cost | $0.0032 | $0.0006 |
+| Runtime | 36.5 s | 5.6 s |
 | DOIs with a Crossref record | 3 of 3 checked; 1 of 4 cited papers has no DOI | 8 of 8 checked; 0 without DOI |
 
 - Requery (one call, both subquestions targeted): before it, subq1 had 1 relevant paper and subq2 had 0 (both below 2); subq1 received gaps, which come only from relevant papers; subq2 received none, and its initial query returned 0 results. In the next round: subq1: 3, subq2: 1. Since each paper is screened once and there were no duplicates, the 3 additional relevant papers came from the requery queries.
@@ -189,11 +192,10 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 - The DOI counts are not directly comparable. The adaptive count covers its 4 screened-relevant papers, the baseline count its first 8 selected, so the denominators differ.
 
 
-## Q1 repeat comparison runs (run 2, run 3, run 4). The same setting was used as the Q1 comparison run, which counts as run 1. 
+## Q1 repeat comparison runs (runs 2–4)
 - Date: 16/12/2026; commit c44a848
 - Command: as for the Q1 comparison run, with --output-dir evidence/q1_games_creativity/repeat_runs/run2 (run3, run4); baseline DOI check run afterwards for each folder.
-- Goal: more evidence on the requery. All three runs completed, with no failed attempts.
-
+- Goal: more evidence on the requery, with the same settings as the Q1 comparison run (which counts as run 1). All three runs completed, with no failed attempts.
 
 **Results**:
 
@@ -208,18 +210,20 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 | API calls (retrieval) | 10 (4) | 9 (3) | 11 (4) | 9 (3) |
 | Adaptive tokens / estimated cost | 16,479 / $0.0032 | 14,644 / $0.0026 | 15,933 / $0.0029 | 13,781 / $0.0027 |
 | Baseline tokens / estimated cost | 3,760 / $0.0006 | 3,889 / $0.0006 | 4,109 / $0.0007 | 4,022 / $0.0007 |
+| Adaptive runtime | 36.5 s | 33.1 s | 33.7 s | 33.1 s |
+| Baseline runtime | 5.6 s | 6.6 s | 8.4 s | 7.6 s |
 | Evidence sufficient (adaptive / baseline) | False / False | False / False | False / False | False / False |
 | Adaptive DOIs with a Crossref record | 3 of 3 (1 without DOI) | 3 of 4 | 1 of 1 | 3 of 3 |
 | Baseline DOIs with a Crossref record | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 |
 
-- Run 4 met coverage without a new relevant paper: round 2 found again a paper already counted for subq1, and it was then also counted for subq2.
+- Run 4 met coverage without a new relevant paper: round 2 found a paper already counted for subq1 again, and it was then also counted for subq2.
 - In run 2, one DOI had no Crossref record (10.17605/osf.io/gxafn). It is an OSF DOI registered with DataCite, not Crossref, so this does not mean it is wrong.
-- In all four runs the baseline retrieved the same 12 papers in the same order and sent the model the same request. The difference was only in the model's answer, and so the report text.
+- In all four runs the baseline retrieved the same 12 papers in the same order and sent the model the same request. Only the model's answer varied, and with it the report text.
 
 **Observations**:
 - The requery ran in every run but found new relevant papers only in runs 1 and 2. Coverage was met only once (run 4), by counting an existing paper for a second subquestion.
 - Targets that received gaps did not do better than targets without gaps, so four runs cannot show whether gaps help.
-- The plan was different in every run, while the baseline's identical query returned the same papers each time. The different plans may suggest the difference in the results. As seen in the baseline, the model's output can also vary with the same input, and one paper was scored 2 in run 1 but 3 in runs 2 and 4.
+- The plan was different in every run, while the baseline's identical query returned the same papers each time. The differing plans are the likely reason the results varied. As seen in the baseline, the model's output can also vary with the same input, and one paper was scored 2 in run 1 but 3 in runs 2 and 4.
 - Both systems judged the evidence insufficient in every run, including run 4, where coverage was met.
 
 ## Q1 blinded paper labelling (comparison run 1)
@@ -233,8 +237,8 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 
 **Results**:
 - My labels for all 20 papers: 4 × 1, 7 × 2, 5 × 3, 1 × 4, 3 × NA. The three NA papers are the identical forum descriptions selected by the baseline.
-- Only the adaptive run scores papers (the baseline does not screen), so my labels can be compared with the judge on its 9 papers only. 6 papers have the same label as the judge's score and for the other 3 (P05, P14, P20) my label was one point higher.
-- Relevant papers (labelled or scored 3 or 4).
+- Only the adaptive run scores papers (the baseline does not screen), so my labels can be compared with the judge on its 9 papers only. 6 papers have the same label as the judge's score; for the other 3 (P05, P14, P20) my label was one point higher.
+- Relevant papers (labelled or scored 3 or 4):
 
 | Papers | Relevant (my labels) | Relevant (judge's scores) |
 |---|---|---|
@@ -245,9 +249,10 @@ A reference check only: it mostly confirms that the DOIs OpenAlex supplies have 
 The one relevant paper in the baseline's report is the HEXACO paper, which both systems found. The second relevant baseline paper was among the 4 it retrieved but left out of its report.
 
 **Observations and limitations**:
-- Overall, my labels agree with the screening judge's scores. Also, the adaptive run found more relevant papers than the baseline did.
-- Caveat: the labelling was only partially blinded, as I had already read some of the papers while writing earlier notes. It is also one run, 20 papers and one human rater.
-
+- My labels largely agree with the screening judge (precision 1.00, recall 0.80, F1 0.89, MAE 0.33; n = 9).
+- Every paper the adaptive report cites (4) is one I labelled relevant. Of the 8 the baseline report cites, 1 is.
+- 3 of the 5 relevant adaptive papers came from the requery.
+- The labelling was only partially blinded, as I had already read some of the papers while writing earlier notes. It is also one run, 20 papers and one human rater.
 
 ## Q1 report rubric (comparison run 1)
 
@@ -255,7 +260,7 @@ The one relevant paper in the baseline's report is the HEXACO paper, which both 
 - Reports: `comparison_run/baseline/report.md` and `comparison_run/adaptive/report.txt`
 - Output file: `evidence/q1_games_creativity/report_rubric/rubric_scoring.xlsx` (scores and the rubric definitions)
 
-**Method**: The baseline and the adaptive agent report were scored 0–2 on four dimensions with a reason for each score. The definitions were written before scoring. Scoring was unblinded, because too much in length and layout to hide which system wrote them. 
+**Method**: The baseline and the adaptive agent report were scored 0–2 on four dimensions with a reason for each score. The definitions were written before scoring. Scoring was unblinded, because the reports differ too much in length and layout to hide which system wrote them. 
 
 **Results**:
 
