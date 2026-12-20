@@ -249,3 +249,25 @@ The one relevant paper in the baseline's report is the HEXACO paper, which both 
 - Caveat: the labelling was only partially blinded, as I had already read some of the papers while writing earlier notes. It is also one run, 20 papers and one human rater.
 
 
+## Q1 report rubric (comparison run 1)
+
+- Date: 20/12/2026
+- Reports: `comparison_run/baseline/report.md` and `comparison_run/adaptive/report.txt`
+- Output file: `evidence/q1_games_creativity/report_rubric/rubric_scoring.xlsx` (scores and the rubric definitions)
+
+**Method**: The baseline and the adaptive agent report were scored 0–2 on four dimensions with a reason for each score. The definitions were written before scoring. Scoring was unblinded, because too much in length and layout to hide which system wrote them. 
+
+**Results**:
+
+| Dimension | Baseline | Adaptive |
+|---|---|---|
+| Coverage | 1 | 1 |
+| Neutrality | 0 | 1 |
+| Sufficiency | 2 | 2 |
+| Query usefulness | 1 | 2 |
+| **Total (of 8)** | **4** | **6** |
+
+**Observations and limitations**:
+- Both reports cover gaming and personality but not creative traits in teenagers, and both justify their "insufficient" verdict clearly.
+- The adaptive report scored higher on neutrality and query usefulness. Its queries added terms such as divergent thinking and openness, while the baseline searched with the question itself.
+- Caveat: small sample, unblinded, one rater, one run, hence results are indicative only.
