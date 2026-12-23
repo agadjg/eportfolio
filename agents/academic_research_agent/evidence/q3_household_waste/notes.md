@@ -1,6 +1,6 @@
 # Run notes
 
-# Original model: gpt-4o-mini, OPENAI_REASONING_EFFORT=off"
+# Original model: gpt-4o-mini, OPENAI_REASONING_EFFORT=off
 
 ## Old-prompt plan run on gpt-4o-mini
 - Date: 9/12/2026
@@ -26,7 +26,6 @@ Each query is just the subquestion turned into search words, and the reasoning r
 - Cost: $0.00083 (LLM only)
 - Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.d)
 - Runtime: 11.7 s
-- Verification: mechanical checks passed; claim support not checked, human review required
 
 **Results**:
 Notes: 20 publications found, 8 were selected: 
@@ -54,9 +53,9 @@ The baseline judged the evidence insufficient: no paper addresses grocery costs,
 
 **Results**: 
 - The same 8 papers were selected as in the gpt-4o-mini baseline (3,292 vs 3,294 input tokens).
-gpt-6-luna names the missing aspects: no abstract evaluates household strategies for both goals while measuring grocery costs, and none compares the cost of reusable and single-use options. It also flags one abstract as containing no findings (green and digital technologies). The policy paper is used for bans and market instruments, not household practice. 4 claims, 3 evidence gaps, 3 limitations, 2 recommendations. 
+- gpt-6-luna names the missing aspects: no abstract evaluates household strategies for both goals while measuring grocery costs, and none compares the cost of reusable and single-use options. It also flags one abstract as containing no findings (green and digital technologies). The policy paper is used for bans and market instruments, not household practice. 4 claims, 3 evidence gaps, 3 limitations, 2 recommendations. 
 - Both models judged the evidence insufficient. 
-- gpt-6-luna's output output was about 1.9 times longer than gpt-4o-mini's (1,052 vs 568 tokens).
+- gpt-6-luna's output was about 1.9 times longer than gpt-4o-mini's (1,052 vs 568 tokens).
 
 **Observations**: 
 - gpt-6-luna also judged the evidence insufficient and named the cost gap explicitly, but the paper sample still drifts to industry and policy.
@@ -102,11 +101,11 @@ gpt-6-luna names the missing aspects: no abstract evaluates household strategies
 - Result: both accepted, 2 subquestions each
 
 **Results**: 
-Cost is now examined ("what effects do they have on grocery costs"; "whether costs rise, remain stable, or fall"). subq2 covers how the strategies interact or trade off.
+Cost is now examined ("what effects do they have on grocery costs"; "whether costs rise, remain stable, or fall").The subq2 covers how the strategies interact or trade off.
 
 **Observations and Improvements**: 
 - The cost-neutral assumption is corrected. Interacting goals are covered by their effect on costs. 
-- Food waste and plastics combined in one subquestion, with the interaction as a separate subquestion, as intended.
+- Food waste and plastics are combined in one subquestion, with the interaction as a separate subquestion, as intended.
 - Run 2: the combined subquestion's query has only food-waste terms (meal planning, food storage, leftovers), so plastic reduction is searched only through the interaction query.
 - The life-cycle term may drift toward environmental-impact studies (not checked).
 - The plans differ between runs (v1 subquestions and queries were identical twice).
@@ -141,7 +140,7 @@ Cost is now examined ("what effects do they have on grocery costs"; "whether cos
 | API calls (retrieval) | 6 (2) | 2 (1) |
 | Tokens (input / output) | 11,479 (8,616 / 2,863) | 4,478 (3,595 / 883) |
 | Estimated cost | $0.0023 | $0.0008 |
-| DOIs with a Crossref record | 5 of 5 checked; 0 without DOI | 4 of 5 checked; 3 of the 8 selected have no DOI and could not be checked; no Crossref record 1 |
+| DOIs with a Crossref record | 5 of 5 checked; 0 without DOI | 4 of 5 checked; 3 of the 8 selected have no DOI and could not be checked; 1 has no Crossref record |
 
 - No requery: coverage was met after the first round (two queries, 3 results each, no duplicates, 5 of 6 relevant), so the revision log is empty.
 - The plan follows the v2 structure: subq1 covers food waste and plastics together. subq2 covers how they interact or trade off.

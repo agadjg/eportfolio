@@ -22,7 +22,7 @@ Each query is just the subquestion turned into search words, and the reasoning r
 - Stop status: completed
 - API calls / retrieval calls: 2 / 1 (one OpenAlex search with the question as the only query, one synthesis call)
 - Input / output tokens: 3,270 / 492 (usage complete)
-- Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.b, accessed 9 December 2026)
+- Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.d)
 - Estimated cost: $0.00079 (LLM only)
 - Runtime: 14.2 s
 
@@ -38,7 +38,7 @@ The synthesis judged the evidence insufficient stating that the literature "lack
 
 - Date: 10/12/2026
 - Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.main --structured-input --max-iterations 2 --year-from 2015 --year-to 2026 --question "How is digital game engagement associated with creative personality traits among teenagers?" --reports-dir evidence/smoke_test_gpt6luna/q1_adaptive_run
-- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
+- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.d)
 - API calls / tokens: 9 / 13,321 (limit 15,000)
 - Cost: not recorded (the adaptive agent logged costs only from commit dcc7118)
 - Result: finished, status operational_limit_reached (iteration limit, 2 of 2), subq1 unresolved
@@ -54,7 +54,7 @@ The synthesis judged the evidence insufficient stating that the literature "lack
 - Date: 10/12/2026
 - Commit: 525e396
 - Command: OPENAI_MODEL=gpt-6-luna OPENAI_REASONING_EFFORT=none PYTHONDONTWRITEBYTECODE=1 python -m agent.baseline --question "How is digital game engagement associated with creative personality traits among teenagers?" --output-dir evidence/smoke_test_gpt6luna/q1_baseline_run --year-from 2015 --year-to 2026 --input-usd-per-million 0.10 --output-usd-per-million 0.50
-- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.b)
+- Rates: input $0.10 / output $0.50 per 1M tokens (OpenAI, n.d.d)
 - Calls / tokens: 2 (1 retrieval, 1 synthesis) / 3,268 in, 678 out
 - Cost estimate: $0.00067 (LLM only)
 - Result: completed
@@ -252,6 +252,7 @@ The one relevant paper in the baseline's report is the HEXACO paper, which both 
 - My labels largely agree with the screening judge (precision 1.00, recall 0.80, F1 0.89, MAE 0.33; n = 9).
 - Every paper the adaptive report cites (4) is one I labelled relevant. Of the 8 the baseline report cites, 1 is.
 - 3 of the 5 relevant adaptive papers came from the requery.
+- Retrieval (my labels, 3–4 relevant, NA left out): baseline precision 0.22, recall 0.33, F1 0.27; adaptive 0.56, 0.83, 0.67; pool 6 relevant.
 - The labelling was only partially blinded, as I had already read some of the papers while writing earlier notes. It is also one run, 20 papers and one human rater.
 
 ## Q1 report rubric (comparison run 1)

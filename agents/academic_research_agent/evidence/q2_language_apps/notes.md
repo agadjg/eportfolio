@@ -22,7 +22,7 @@ Each query is just the subquestion turned into search words, and the reasoning r
 - Stop status: completed
 - API calls / retrieval calls: 2 / 1
 - Input / output tokens: 3,049 / 540 (usage complete)
-- Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.d.)
+- Price rates used and source: $0.15 / $0.60 per 1M input / output tokens (OpenAI, n.d.d)
 - Estimated cost: LLM $0.00078; retrieval and total not computed (OpenAlex is free)
 - Runtime: 13.1 s
 
@@ -41,7 +41,7 @@ The synthesis judged the evidence sufficient, concluding the apps are "associate
 - Stop status: completed
 - API calls / retrieval calls: 2 / 1
 - Input / output tokens: 3,047 / 1,349 (usage complete)
-- Price rates used and source: $0.10 / $0.50 per 1M input / output tokens (OpenAI, n.d.b)
+- Price rates used and source: $0.10 / $0.50 per 1M input / output tokens (OpenAI, n.d.d)
 - Estimated cost: $0.00098 (LLM only)
 - Runtime: 12.7 s
 

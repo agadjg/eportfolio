@@ -6,15 +6,15 @@
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 
 ## 1. Project Purpose and Overview
-The academic research agent supports early-stage literature discovery. It takes a research question and generates a structured report based on the publication abstracts it finds. This report is intended to guide, not replace, critical reading and independent evaluation. Researchers should validate the agent’s assumptions and check its sources for potential retrieval bias (Weidinger *et al*., 2021). Users remain responsible for their conclusions and should observe applicable licensing restrictions and source-reuse requirements (ACM, 2018; Amershi *et al*., 2019). 
+The academic research agent supports early-stage literature discovery. It takes a research question and generates a structured report based on the publication abstracts it finds. This report is intended to guide, not replace, critical reading and independent evaluation. Researchers should validate the agent’s assumptions and check its sources for potential retrieval bias (Weidinger *et al.*, 2021). Users remain responsible for their conclusions and should observe applicable licensing restrictions and source-reuse requirements (ACM, 2018; Amershi *et al.*, 2019). 
 
 ## 2. Agent Architecture
 The academic research agent has a modular, single-agent design, organised around five functions:
 
 - **Decompose the question**: inspired by the Plan-and-Solve approach (Wang *et al*., 2023), the planner breaks the research question into subquestions before any search.
 - **Refine the queries using screening gaps**: In a ReAct-inspired observe–reason–act cycle (Yao *et al*., 2023), the agent retrieves and screens results, and then returns subquestions with fewer than two relevant publications to the planner for new queries. Unlike ReAct, a fixed rule in the controller decides when to search again, and only when `--max-iterations` is 2 or more.
-- **Coordinate execution**: A Python controller manages the workflow, applies rule-based decisions and keeps a shared state across iterations within each run (Sumers *et al*., 2024).
-- **Apply LLM judgement**: LLMs handle input parsing, planning, screening and assessment. Screening and assessment use the LLM-as-a-judge approach (Zheng *et al*., 2023).
+- **Coordinate execution**: A Python controller manages the workflow, applies rule-based decisions and keeps a shared state across iterations within each run (Sumers *et al.*, 2024).
+- **Apply LLM judgement**: LLMs handle input parsing, planning, screening and assessment. Screening and assessment use the LLM-as-a-judge approach (Zheng *et al.*, 2023).
 - **Support human review**: Each completed run also writes a CSV listing every statement in the report (claims, evidence gaps, limitations, recommendations and the overall assessment), with the cited papers' IDs and abstracts and empty columns for a reviewer's score, attribution check and notes. 
 
 ## 3. How the Agent Works 
@@ -145,7 +145,7 @@ PYTHONDONTWRITEBYTECODE=1 python -m evaluation.run_comparison \
   --output-dir reports/<new_folder>
 ```
 
-This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. `reports/` is ignored by git. the recorded runs are in `evidence/q1_games_creativity/` (including `repeat_runs/`), `evidence/q2_language_apps/` and `evidence/q3_household_waste/`.
+This runs the adaptive agent and then the baseline with the same question, filters and limits. The limits apply to each workflow separately. The output directory must not already exist. `reports/` is ignored by git. The recorded runs are in `evidence/q1_games_creativity/` (including `repeat_runs/`), `evidence/q2_language_apps/` and `evidence/q3_household_waste/`.
 
 For comparison runs:
 
@@ -220,6 +220,42 @@ Results are indicative only: Q2 and Q3 are single runs, and Q1 has four runs (se
 - Across the runs the adaptive agent used 3.4–4.4 times the tokens and 3.8–5.5 times the estimated cost of the baseline.
 - Both systems judged the retrieved evidence insufficient in every run.
 
+### 6.1. Human review (Q1 question: games and creativity)
+**Scope**: I compared the baseline with the adaptive agent on Q1 only, the one question where the requery triggered. Q2 and Q3 are reported from the run logs and were not manually scored. 
+
+The evaluation builds on the group's design for checking the screening judge against human labels. I added a human comparison of the two systems' retrieval and a rubric for report quality, based on my pilot findings.
+
+**Method**:
+- *Retrieval*: I pooled and shuffled the 20 unique papers retrieved by the two systems (Buckley *et al.*, 2007), shown with title and abstract only, with the system key kept separately. I scored each paper on the screening judge's 1–4 relevance scale, or NA where there was no real abstract (a forum description). Scores of 3 and 4 count as relevant. Precision, recall and F1 are calculated per system. Recall only counts the 20 papers I labelled. Relevant papers that neither system found are not in this set, so the true recall might be lower (Buckley *et al.*, 2007).
+- *Screening*: I compared the screening judge's scores with mine on 9 adaptive papers, using precision, recall and F1 (scores 3–4 as relevant) and mean absolute error. The check matters because LLM judges can be biased (Zheng *et al.*, 2023). The baseline has no screening step, so this check covers the adaptive agent only.
+- *Report quality*: I scored both reports 0–2 on coverage, neutrality, sufficiency and query usefulness, based on findings from my pilot runs and the expected coverage in `evidence/requests.md`. The rubric has not been validated.
+
+**Results** (Q1, comparison run 1):
+Note: NA papers (3, all from the baseline) are left out of precision.
+
+| Measure | Baseline | Adaptive |
+|---|---|---|
+| Precision | 0.22 | 0.56 |
+| Recall | 0.33 | 0.83 |
+| F1 | 0.27 | 0.67 |
+
+Screening judge against my labels, 9 adaptive papers:
+- Precision 1.00, recall 0.80, F1 0.89, MAE 0.33
+
+| Rubric dimension (0–2) | Baseline | Adaptive |
+|---|---|---|
+| Coverage | 1 | 1 |
+| Neutrality | 0 | 1 |
+| Sufficiency | 2 | 2 |
+| Query usefulness | 1 | 2 |
+| Totals (of 8) | 4 | 6 |
+
+**Limits**:
+- One rater, one question, one run per system. Repeat runs vary, so the results are indicative only.
+- Partly blinded: I did not see the system or model score when labelling, but I had already analysed the runs, which may have influenced my labels. The reports were scored unblinded.
+- Only 20 papers, no consistency check on my labels, and recall is an upper bound. Rubric not validated.
+- Not scored: planning, evidence extraction, synthesis and claim-level support.
+
 ## 7. Provenance
 
 The provenance table captures individual changes to the group agent.
@@ -253,13 +289,13 @@ The provenance table captures individual changes to the group agent.
 
 - **Model changes**: The group version used gpt-4o-mini, which OpenAI shuts down on 14 January 2027 (OpenAI, n.d.a), so the agent now defaults to gpt-6-luna with reasoning effort "none". Earlier runs (old-prompt plans, the first Q1–Q3 baselines and the group's evaluation metrics) used gpt-4o-mini and are not directly comparable with later runs; until the shutdown date they can be reproduced with `OPENAI_MODEL=gpt-4o-mini` and `OPENAI_REASONING_EFFORT=off`.
 - **Content filter**: The first v3 Q1 run was refused at screening by OpenAI's content filter (`evidence/q1_games_creativity/adaptive_run_v3/`). The refusal did not repeat, but the agent has no fallback: one refused screening batch fails the whole run. A test confirms that a refused screening batch keeps the papers already screened in the failed state.
-- **Citation verification**: The assessment can only cite papers that were screened as relevant, but currently nothing checks whether a cited paper supports its claim, which is a known weakness of LLM-generated citations (Gao *et al*., 2023). Claim-support verification is suggested as future work.
+- **Citation verification**: The assessment can only cite papers that were screened as relevant, but currently nothing checks whether a cited paper supports its claim, which is a known weakness of LLM-generated citations (Gao *et al.*, 2023). Claim-support verification is suggested as future work.
 - **Costs**: The input parser call and failed or refused calls are not logged, and failed runs get no cost estimate.
 - **Relevance threshold**: A paper counts as relevant with a score of 3 or more, and a subquestion as covered with 2 relevant papers. These thresholds were not tuned and could be optimised in future work.
 - **Abstract-only evidence**: Only papers with an abstract are retrieved. Full texts are not read, and papers without an abstract are never screened.
 - **Gaps**: The effect of gaps could not be judged, because the six requery targets in the four Q1 runs show no pattern. Planner-only evaluation does not pass gaps, and gaps found in the last round are never used.
 - **Count rule**: A paper is screened once, for the subquestions it was first found for. If a later query for another subquestion finds it again, it is counted for that subquestion too without being judged against it, so coverage can be met without new evidence. This happened in Q1 run 4.
-- **Variation**: Both systems vary between runs with identical settings. The baseline's synthesis differed even though the model received exactly the same request each time (same papers, same prompt, temperature 0), and one paper's screening score changed from 2 to 3, at the relevance threshold, under different plans. This is consistent with the known inconsistency of LLM judges (Zheng *et al*., 2023). Each run is therefore one sample.
+- **Variation**: Both systems vary between runs with identical settings. The baseline's synthesis differed even though the model received exactly the same request each time (same papers, same prompt, temperature 0), and one paper's screening score changed from 2 to 3, at the relevance threshold, under different plans. This is consistent with the known inconsistency of LLM judges (Zheng *et al.*, 2023). Each run is therefore one sample.
 
 ## 9. Future Work (not implemented or tested)
 
@@ -290,7 +326,7 @@ Each item follows from a limitation (see section 8) or a result (see section 6).
 ## 10. Libraries and Tools 
 
 **External services**
-- **Crossref REST API**: checks whether cited DOIs have a Crossref record (Crossref, n.d.b; Hendricks *et al*., 2020). This is a reference check, not a judgement of source quality.
+- **Crossref REST API**: checks whether cited DOIs have a Crossref record (Crossref, n.d.b; Hendricks *et al.*, 2020). This is a reference check, not a judgement of source quality.
 - **OpenAI API**: `gpt-6-luna` by default (OpenAI, n.d.b), reasoning effort "none", for input parsing, planning, screening, assessment and the baseline synthesis. `gpt-4o-mini` was used for the earlier runs in `evidence/` (see Limitations).
 - **OpenAlex API**: the open scholarly database used for all literature searches (Priem, Piwowar and Orr, 2022). 
 
@@ -300,7 +336,7 @@ Each item follows from a limitation (see section 8) or a result (see section 6).
 - `requests`: HTTP calls to OpenAlex and Crossref (Requests, n.d.). 
 - `python-dotenv`: loads the API keys and optional settings from `.env` (Kumar, n.d.).
 - `openpyxl`: reads and writes the evaluation workbooks (`evaluation/`) (Gazoni and Clark, 2024).
-- `scikit-learn`: precision, recall and F1 for evaluation (Pedregosa *et al*., 2011).
+- `scikit-learn`: used only by the archived `archive/evaluate_relevance.py` (precision, recall and F1), which one test still imports (Pedregosa *et al.*, 2011).
 
 **Testing** (offline; no API keys or network needed)
 - `pytest`, installed separately, runs the unit, integration (`tests/test_controller_integration.py`) and end-to-end (`tests/test_end_to_end.py`) tests (pytest-dev, n.d.).
@@ -320,9 +356,11 @@ Each item follows from a limitation (see section 8) or a result (see section 6).
 
 Association for Computing Machinery (2018) *ACM Code of Ethics and Professional Conduct*, principles 1.5–1.7. Available at: https://www.acm.org/code-of-ethics (Accessed: 9 December 2026).
 
-Amershi, S. et al. (2019) 'Guidelines for human-AI interaction', in *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems*, paper 3, pp. 1–13. Available at: https://doi.org/10.1145/3290605.3300233
+Amershi, S. *et al.* (2019) 'Guidelines for human-AI interaction', in *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems*, paper 3, pp. 1–13. Available at: https://doi.org/10.1145/3290605.3300233
 
 Anthropic (n.d.) 'Claude Code overview'. Available at: https://docs.anthropic.com/en/docs/claude-code/overview (Accessed: 13 December 2026).
+
+Buckley, C. *et al.* (2007) 'Bias and the limits of pooling for large collections', *Information Retrieval*, 10(6), pp. 491–508. Available at: https://doi.org/10.1007/s10791-007-9032-x
 
 Crossref (n.d.a) 'Access and authentication'. Available at: https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/ (Accessed: 14 December 2026).
 
@@ -330,7 +368,7 @@ Crossref (n.d.b) 'REST API'. Available at: https://www.crossref.org/documentatio
 
 Encode (n.d.) 'HTTPX'. Available at: https://www.python-httpx.org/ (Accessed: 13 December 2026).
 
-Gao, T. *et al*. (2023) 'Enabling large language models to generate text with citations', in Bouamor, H., Pino, J. and Bali, K. (eds.) *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*. Singapore: Association for Computational Linguistics, pp. 6465–6488. Available at: https://doi.org/10.18653/v1/2023.emnlp-main
+Gao, T. *et al.* (2023) 'Enabling large language models to generate text with citations', in Bouamor, H., Pino, J. and Bali, K. (eds.) *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing*. Singapore: Association for Computational Linguistics, pp. 6465–6488. Available at: https://doi.org/10.18653/v1/2023.emnlp-main
 
 Gazoni, E. and Clark, C. (2024) 'openpyxl: A Python library to read/write Excel 2010 xlsx/xlsm files' (version 3.1.5). Available at: https://openpyxl.readthedocs.io/ (Accessed: 13 December 2026).
 
@@ -350,7 +388,7 @@ OpenAI (n.d.c) 'OpenAI Python API library' (version 3.66.0). Available at: https
 
 OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
 
-Pedregosa, F. *et al*. (2011) 'Scikit-learn: Machine Learning in Python', *Journal of Machine Learning Research*, 12, pp. 2825–2830. Available at: https://www.jmlr.org/papers/volume12/pedregosa11a/pedregosa11a.pdf (Accessed: 13 December 2026).
+Pedregosa, F. *et al.* (2011) 'Scikit-learn: Machine Learning in Python', *Journal of Machine Learning Research*, 12, pp. 2825–2830. Available at: https://jmlr.org/papers/volume12/pedregosa11a/pedregosa11a.pdf (Accessed: 13 December 2026).
 
 Priem, J., Piwowar, H. and Orr, R. (2022) ‘OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts’, *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2205.01833
 
@@ -364,12 +402,12 @@ Python Software Foundation (n.d.b) 'unittest.mock — mock object library'. Avai
 
 Requests (n.d.) 'Requests: HTTP for Humans' (version 2.34.2). Available at: https://requests.readthedocs.io/ (Accessed: 13 December 2026).
 
-Sumers, T.R. et al. (2024) 'Cognitive Architectures for Language Agents', *Transactions on Machine Learning Research*. Available at: https://arxiv.org/abs/2309.02427 (Accessed: 9 December 2026).
+Sumers, T.R. *et al.* (2024) 'Cognitive Architectures for Language Agents', *Transactions on Machine Learning Research*. Available at: https://arxiv.org/abs/2309.02427 (Accessed: 9 December 2026).
 
-Wang, L. *et al*. (2023) 'Plan-and-solve prompting: improving zero-shot chain-of-thought reasoning by large language models', *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics* (Volume 1: Long Papers). Toronto, Canada: Association for Computational Linguistics, pp. 2609-2634. Available at: https://doi.org/10.18653/v1/2023.acl-long.147
+Wang, L. *et al.* (2023) 'Plan-and-solve prompting: improving zero-shot chain-of-thought reasoning by large language models', *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics* (Volume 1: Long Papers). Toronto, Canada: Association for Computational Linguistics, pp. 2609-2634. Available at: https://doi.org/10.18653/v1/2023.acl-long.147
 
-Weidinger, L. et al. (2021) 'Ethical and social risks of harm from language models', *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2112.04359
+Weidinger, L. *et al.* (2021) 'Ethical and social risks of harm from language models', *arXiv* preprint. Available at: https://doi.org/10.48550/arXiv.2112.04359
 
-Yao, S. *et al*. (2023) 'ReAct: synergizing reasoning and acting in language models', *The Eleventh International Conference on Learning Representations (ICLR 2023)*. Available at: https://arxiv.org/abs/2210.03629 (Accessed: 9 December 2026).
+Yao, S. *et al.* (2023) 'ReAct: synergizing reasoning and acting in language models', *The Eleventh International Conference on Learning Representations (ICLR 2023)*. Available at: https://arxiv.org/abs/2210.03629 (Accessed: 9 December 2026).
 
-Zheng, L. *et al*. (2023) 'Judging LLM-as-a-judge with MT-Bench and Chatbot Arena', in *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track*. Available at: https://doi.org/10.48550/arXiv.2306.05685
+Zheng, L. *et al.* (2023) 'Judging LLM-as-a-judge with MT-Bench and Chatbot Arena', in *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track*. Available at: https://doi.org/10.48550/arXiv.2306.05685
