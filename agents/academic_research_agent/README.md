@@ -27,7 +27,7 @@ A run works through the following stages:
 5. **Count Check**: The deterministic `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 relevant publications is treated as under-covered.
 6. **Requery**: If some subquestions are under-covered and the iteration limit allows it, the planner writes new queries for those subquestions only, using their counts and the screening gaps from their relevant papers. Search and screening then repeat for the new queries. Each requery call is recorded in the revision log (gaps, previous queries, new queries, reason).
 7. **Assess**: After the loop, the assessment judge (`agent/assessment_judge.py`) makes one LLM call that summarises the relevant evidence and decides whether it is sufficient.
-8. **Report**: The deterministic report writer (`agent/report_write.py`) writes a text report, including a cost estimate (when rates are given) and a Crossref DOI line (with `--check-dois`). The run's state is saved as JSON alongside a CSV for the final human review.
+8. **Report**: The deterministic report writer (`agent/report_write.py`) writes a text report, including a cost estimate when rates are given, and a Crossref DOI line (with `--check-dois`). The run's state is saved as JSON alongside a CSV for the final human review.
 
 **Run Stop**: The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The following statuses are recorded: `coverage_met`, `no_new_queries`, `iteration_limit_reached`, `budget_exhausted`, `failed`. A failed run saves a partial state and report (see section 5.6).
 
@@ -178,7 +178,7 @@ python -m agent.baseline --question "<research question>" --output-dir reports/<
 - Everything in `agents/academic_research_agent/reports/` is git-ignored, so keep `--reports-dir` and `--output-dir` inside it. Runs used as evidence are copied into `evidence/`, with `report.txt` (adaptive) alongside `report.md` (baseline).
 
 ## 6. Results 
-This section reports the comparison runs for the three research questions (Q1–Q3 in evidence/requests.md). Each run used the following settings (see 5.5): `--max-iterations 2`, `--max-tokens 30000`, baseline 12 results per query, rates $0.10 / $0.50 per 1M input / output tokens and $0 per retrieval call.
+This section reports the comparison runs for the three research questions (Q1–Q3 in evidence/requests.md). Each run used the following settings (see 5.5): `--max-iterations 2`, `--max-tokens 30000`, baseline 12 results per query, rates $0.10 / $0.50 per 1M input / output tokens (OpenAI, n.d.d) and $0 per retrieval call.
 
 **Table 1. Adaptive agent, one run per request**
 
@@ -209,7 +209,7 @@ Results are indicative only: Q2 and Q3 are single runs, and Q1 has four runs (se
 
 **Table 3. Q1 repeated with identical settings (adaptive / baseline)**
 
-| Run | Stop status | Requery | Papers retrieved / relevant | Coverage | Sufficient | Tokens | Cost (USD) |
+| Run | Stop status | Requery | Papers retrieved / relevant | Coverage | Sufficient | Tokens | Estimated cost (USD) |
 |---|---|---|---|---|---|---|---|
 | 1 (comparison run) | iteration limit reached / completed | 1 (subq1, subq2) | 9 / 4 | not met (subq1 3, subq2 1) | no / no | 16,479 / 3,760 | 0.0032 / 0.0006 |
 | 2 | iteration limit reached / completed | 1 (subq2) | 9 / 4 | not met (subq1 3, subq2 1) | no / no | 14,644 / 3,889 | 0.0026 / 0.0006 |
