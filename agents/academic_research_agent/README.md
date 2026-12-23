@@ -388,7 +388,7 @@ OpenAI (n.d.b) 'GPT-6 Luna'. Available at: https://developers.openai.com/api/doc
 
 OpenAI (n.d.c) 'OpenAI Python API library' (version 3.66.0). Available at: https://github.com/openai/openai-python (Accessed: 13 December 2026).
 
-OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 9 December 2026).
+OpenAI (n.d.d) 'Pricing'. Available at: https://developers.openai.com/api/docs/pricing (Accessed: 14 December 2026).
 
 Pedregosa, F. *et al.* (2011) 'Scikit-learn: Machine Learning in Python', *Journal of Machine Learning Research*, 12, pp. 2825–2830. Available at: https://jmlr.org/papers/volume12/pedregosa11a/pedregosa11a.pdf (Accessed: 13 December 2026).
 
