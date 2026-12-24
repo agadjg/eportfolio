@@ -33,4 +33,4 @@ The new queries added measurement and study-design terms for subq1 (creative per
 - `human_review_20261224_120053_603683.csv`: human-review export
 - `literature_report_20261224_120051.txt`: literature report (the agent writes it to `reports/`; copied here)
 
-The state's `human_review_path` was changed from the local absolute path to the repository-relative path; the files are otherwise unchanged. 
+The state's `human_review_path` was changed from the local absolute path to the repository-relative path; the files are otherwise unchanged. An earlier run of the same question was used to prepare the recording; it is not part of the evidence but is kept locally as a backup. 
