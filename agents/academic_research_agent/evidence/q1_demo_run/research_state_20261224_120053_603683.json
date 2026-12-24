@@ -1,0 +1,605 @@
+{
+  "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+  "plan": {
+    "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+    "subquestions": [
+      {
+        "id": "subq1",
+        "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?"
+      },
+      {
+        "id": "subq2",
+        "question": "How do associations between digital game engagement and creative personality traits among teenagers vary by forms or intensity of engagement and by dimensions of creative personality?"
+      }
+    ],
+    "search_queries": [
+      {
+        "query": "\"video game\" OR videogame OR \"digital gaming\" adolescent creativity personality engagement",
+        "subquestion_ids": [
+          "subq1"
+        ]
+      },
+      {
+        "query": "\"gaming frequency\" OR \"play time\" OR immersion adolescents \"openness to experience\" creativity personality",
+        "subquestion_ids": [
+          "subq2"
+        ]
+      }
+    ],
+    "reasoning": "The defining scope is digital game engagement, creative personality traits, and teenagers; the question asks about association and does not specify a direction or a particular game genre, engagement measure, or trait model. I read “creative personality traits” as personality characteristics linked to creativity, while keeping it distinct from creativity performance or general creative output. Query 1 adds common scholarly variants for digital games and adolescents, plus creativity/personality vocabulary, to retrieve studies examining the overall association and its measures. Query 2 adds engagement indicators (gaming frequency, play time, immersion) and a personality dimension often examined in relation to creativity (openness to experience), to retrieve evidence on variation across engagement and trait operationalizations; these are search terms, not assumptions that they exhaust the constructs."
+  },
+  "plan_history": [
+    {
+      "research_question": "How is digital game engagement associated with creative personality traits among teenagers?",
+      "subquestions": [
+        {
+          "id": "subq1",
+          "question": "What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?"
+        },
+        {
+          "id": "subq2",
+          "question": "How do associations between digital game engagement and creative personality traits among teenagers vary by forms or intensity of engagement and by dimensions of creative personality?"
+        }
+      ],
+      "search_queries": [
+        {
+          "query": "\"video game\" OR videogame OR \"digital gaming\" adolescent creativity personality engagement",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "\"gaming frequency\" OR \"play time\" OR immersion adolescents \"openness to experience\" creativity personality",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reasoning": "The defining scope is digital game engagement, creative personality traits, and teenagers; the question asks about association and does not specify a direction or a particular game genre, engagement measure, or trait model. I read “creative personality traits” as personality characteristics linked to creativity, while keeping it distinct from creativity performance or general creative output. Query 1 adds common scholarly variants for digital games and adolescents, plus creativity/personality vocabulary, to retrieve studies examining the overall association and its measures. Query 2 adds engagement indicators (gaming frequency, play time, immersion) and a personality dimension often examined in relation to creativity (openness to experience), to retrieve evidence on variation across engagement and trait operationalizations; these are search terms, not assumptions that they exhaust the constructs."
+    }
+  ],
+  "pending_search_queries": [],
+  "search_history": [
+    {
+      "query": "\"video game\" OR videogame OR \"digital gaming\" adolescent creativity personality engagement",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 1,
+      "results_count": 2
+    },
+    {
+      "query": "\"gaming frequency\" OR \"play time\" OR immersion adolescents \"openness to experience\" creativity personality",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 1,
+      "results_count": 2
+    },
+    {
+      "query": "adolescent video game players creative personality scale psychometric measurement gaming engagement correlational study",
+      "subquestion_id": "subq1",
+      "subquestion_ids": [
+        "subq1"
+      ],
+      "iteration": 2,
+      "results_count": 2
+    },
+    {
+      "query": "teenagers digital gaming play duration genre gameplay motivation creative personality openness divergent thinking trait dimensions dose response",
+      "subquestion_id": "subq2",
+      "subquestion_ids": [
+        "subq2"
+      ],
+      "iteration": 2,
+      "results_count": 2
+    }
+  ],
+  "publications": [
+    {
+      "publication_id": "https://openalex.org/W4247993605",
+      "title": "Personality and Video Games: The role of personality in normal and disordered videogaming, motives to play, and aggression",
+      "abstract": "Video games are popular patimes in the developed world. Despite not having negative efects for the vast majority of people, a minority of players can display a disordered use with an addictive symptomatology. Furthermore, it has been claimed violent video game use could make young players more aggressive. Video gaming is a complex behavior and is influenced by the interplay of factors of different nature. From these factors, personality arises as a key element in explaining video game-related behaviors. This doctoral thesis aims to provide empirical data about the associations between personality, motives to play and video game related behaviors, as well as about the role of personality and video game use in aggression. The findings highlight the importance of studying individual differences in videogaming.",
+      "authors": [
+        "Francisco Javier López-Fernández"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.6035/14109.2020.428077",
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 3,
+      "relevance_justification": "The thesis empirically examines associations between personality and video-game-related behaviors, motives, and use, offering transferable insight into individual differences in gaming. The abstract does not specify creative personality traits or focus on teenagers’ creativity.",
+      "key_findings": [
+        "The thesis reports empirical work on associations between personality, motives to play, and video-game-related behaviors, as well as personality and game use in relation to aggression.",
+        "Its findings highlight the importance of studying individual differences in videogaming."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not identify creative personality traits or report their associations with game engagement.",
+          "It does not specify how engagement or personality traits were operationalized, or provide teenager-specific results."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4319027410",
+      "title": "THE DIGITAL GAMING REVOLUTION: AN ANALYSIS OF CURRENT TRENDS, ISSUES, AND FUTURE PROSPECTS",
+      "abstract": "Digital gaming has become a major form of entertainment and a significant part of popular culture. The gaming industry has grown exponentially in recent years, with the global market for video games projected to reach $159 billion by 2022. The rise of digital gaming can be attributed to several factors, including advancements in technology, the increasing accessibility of high-speed internet, and the proliferation of smartphones and other mobile devices. Digital gaming can be divided into several categories, including console gaming, PC gaming, and mobile gaming. Console gaming, which is played on dedicated gaming devices such as the Xbox and PlayStation, has been around for decades and continues to be popular. PC gaming, which is played on personal computers, has also been around for a long time but has seen a resurgence in recent years due to the popularity of online multiplayer games and the increasing power of personal computers. Mobile gaming, which is played on smartphones and tablets, has seen the greatest growth in recent years due to the increasing popularity of mobile devices and the accessibility of mobile gaming apps. One of the major advantages of digital gaming is the ability to connect with other players from around the world in real-time. Online multiplayer games allow players to compete against each other in virtual worlds, and social gaming platforms such as Facebook allow players to connect with friends and play games together. Additionally, many digital games offer in-game purchase options, which allow players to purchase virtual items such as weapons, armor, and other items to enhance their gaming experience. However, digital gaming also has its drawbacks. Many players become so engrossed in the game that they neglect other responsibilities, such as school or work. Additionally, some studies have linked excessive gaming to addiction and other mental health issues. Furthermore, [Truncated]",
+      "authors": [
+        "Karun Sanjaya",
+        "Rushil Chandra",
+        "JIMMY JOSE"
+      ],
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.52783/rlj.v11i1.288",
+      "work_type": "article",
+      "cited_by_count": 27,
+      "relevance_score": 2,
+      "relevance_justification": "The article describes digital gaming formats, social features, and concerns about excessive use, but the supplied abstract does not examine personality, creativity, or teenagers’ traits.",
+      "key_findings": [
+        "The article surveys console, PC, and mobile gaming and notes online multiplayer and social gaming as features of digital gaming.",
+        "It describes potential drawbacks of excessive gaming, including neglect of responsibilities and links reported between excessive gaming and addiction or other mental-health issues."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports no association between game engagement and creative personality traits.",
+          "It does not describe measures of engagement or personality, or provide findings specific to teenagers."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W3171966103",
+      "title": "Testing Creativity and Personality to Explore Creative Potentials in the Science Classroom",
+      "abstract": "Integrating creativity into science classes may pave the way to tapping complex scientific phenomena. Although not yet conclusively defined nor assessed using standardized measures, creativity is understood to support cognitive learning in formal and informal settings. However, the successful integration of creativity in educational modules depends on many factors. As our knowledge of how to identify these factors is still limited, teachers may have difficulties effectively monitoring and fostering creativity. Consequently, a valid means to measure creativity would help teachers to identify creativity and its influencing factors within the limited scope of science lessons. In the present study, we collected data from 538 Bavarian secondary school students (M ± SD = 16.96 ± 2.99; 65.4%, female) focussing on personality and creativity measures. Comparable to previous studies, two subscales for creativity were applied: act, comprising conscious and adaptable cognitive processes, and flow, describing a creative mental state of full immersion. Since personality is understood to be linked to creativity, we used the Big Five scale with its shortened item battery to assess personality. We found that personal characteristics such as conscientiousness and flow, openness and agreeableness, and extraversion and neuroticism were significantly correlated. Anticipated gender and age differences were only evident when extreme groups were compared: age influenced act in younger male students and flow in older female students. Drawing on the literature and our results, we suggest pedagogical approaches to provide opportunities for creativity in science classrooms.",
+      "authors": [
+        "Tamara Roth",
+        "Cathérine Conradty",
+        "Franz Xaver Bogner"
+      ],
+      "publication_year": 2021,
+      "doi": "https://doi.org/10.1007/s11165-021-10005-x",
+      "work_type": "article",
+      "cited_by_count": 52,
+      "relevance_score": 3,
+      "relevance_justification": "This study examines creativity and personality among secondary-school students, including dimensions of creativity and Big Five traits. It offers relevant evidence about adolescent creative personality, but does not investigate digital game engagement.",
+      "key_findings": [
+        "Among 538 Bavarian secondary-school students, the study measured creativity using act and flow subscales and personality using a shortened Big Five scale.",
+        "It reports significant correlations among personality characteristics and creativity measures, including conscientiousness with flow, openness with act, agreeableness with flow, and extraversion and neuroticism with creativity measures; age and gender differences appeared only in comparisons of extreme groups."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study does not examine digital game engagement or compare forms or intensity of gaming.",
+          "Although it measures creativity and personality dimensions, it does not report how these dimensions relate to gaming engagement."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W4399356495",
+      "title": "The well-being benefits of virtual art galleries: Examining the roles of emotion, immersion, and individual differences",
+      "abstract": "A wealth of research suggests that engaging with visual art and visiting art museums is beneficial to flourishing; however, less is known about the potential benefits of digital forms of engagement. An emerging literature provides preliminary evidence of the benefits of digital art engagement, but additional research on mechanisms and potential moderators of the benefits is necessary. The present study examines the impacts of repeated visitation to a virtual art gallery to address three questions: 1) Do well-being, emotion, and immersion differ between those in a digital art gallery versus those reading about art?; 2) Do personality and interest in art influence virtual art gallery visit qualities (i.e., emotion and immersion)?; and 3) Do visit qualities and individual differences predict well-being? A sample of 890 U.S. adults was recruited from Prolific. The findings suggest that: 1) People in a virtual gallery show greater well-being, immersion, and aesthetic emotion than those reading about art; 2) Openness to experience is most strongly linked with visit qualities; and 3) Immersion, positive and aesthetic emotion, extraversion, and neuroticism are associated with well-being. This work suggests that repeated engagement with art in a digital format has benefits and that future research should continue to examine the underlying mechanisms and ways digital art experiences can be best designed to be effective well-being interventions.",
+      "authors": [
+        "Katherine N. Cotter",
+        "Ainur Alpys",
+        "Jordan Rosenberg",
+        "Rebekah M. Rodriguez-Boerwinkle",
+        "James O. Pawelski"
+      ],
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.5502/ijw.v14i2.3603",
+      "work_type": "article",
+      "cited_by_count": 20,
+      "relevance_score": 2,
+      "relevance_justification": "The study examines digital engagement, immersion, and openness to experience, which are potentially transferable concepts, but its activity is virtual art-gallery visitation rather than gaming and its sample consists of adults.",
+      "key_findings": [
+        "In a sample of 890 U.S. adults, virtual-gallery visitors showed greater well-being, immersion, and aesthetic emotion than people reading about art; openness to experience was most strongly linked with visit qualities.",
+        "Immersion, positive and aesthetic emotion, extraversion, and neuroticism were associated with well-being."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study concerns virtual art galleries rather than digital games, so it does not compare forms or intensity of game engagement.",
+          "The sample comprises adults, and the abstract does not examine creative personality dimensions or their association with gaming."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W3047293568",
+      "title": "Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports",
+      "abstract": "This article aims to uncover novel insights into personality factors and consumer video game engagement modeling. This research empirically validates the role of specific HEXACO personality factors that foster consumer engagement (CE) in electronic sports (eSports) users. Using a survey-based approach, we incorporated the HEXACO 60 items and consumer video game engagement scales for data collection. Data were collected from eSports users, with 250 valid responses. WarpPLS 6.0 was used for partial least squares-structural equation modeling analyses comprising measurement and structural model assessment. The results showed that the reflective measurement model is reliable and sound, whereas the second-order formative measurement model also meets the criteria of indicator weights and collinearity values variance inflation factor (VIF). The results based on the structural model indicate that openness to experience, extraversion, agreeableness, and conscientiousness positively predict CE in eSports. This article is first among others that conceptualizes and validates the HEXACO personality traits as a reflective formative model using the hierarchical component model approach. The research model carries the explanatory capacity for CE in eSports concerning personality dimensions as indicated by the HEXACO model. It highlights the potential benefits of such research especially to marketers who could potentially employ personality modeling to develop tailored strategies to increase CE in video games.",
+      "authors": [
+        "Amir Zaib Abbasi",
+        "Saima Nisar",
+        "Umair Rehman",
+        "Ding Hooi Ting"
+      ],
+      "publication_year": 2020,
+      "doi": "https://doi.org/10.3389/fpsyg.2020.01831",
+      "work_type": "article",
+      "cited_by_count": 47,
+      "relevance_score": 3,
+      "relevance_justification": "Examines associations between personality dimensions and video game engagement, offering transferable evidence, but it studies eSports users rather than teenagers and does not specifically assess creative personality traits.",
+      "key_findings": [
+        "In a survey of 250 eSports users, openness to experience, extraversion, agreeableness, and conscientiousness positively predicted consumer engagement.",
+        "The study operationalized personality with HEXACO-60 items and engagement with consumer video game engagement scales, analyzing responses using partial least squares structural equation modeling."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract does not identify participants as teenagers, so the reported associations cannot establish whether they apply to adolescents.",
+          "The study reports openness to experience but does not directly measure creativity or a creative personality trait."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2896618584",
+      "title": "Personality & Game Design Preference: Towards Understanding Player Engagement and Behavior",
+      "abstract": "A study was conducted in two parts to first validate a new questionnaire, the GDP-I, measuring game design preferences amongst gamers, and then secondly, to explore the relationship between game design preference and personality traits as per the HEXACO model of personality. Principal components analysis of a sample of gamers (N = 149) found three dimensions of game design preference, labeled narrative design preference, social design preference, and reward design preference. In the second part of the study a sample of gamers (N = 245) were asked to take both the GDP-I and the HEXACO-PR-I (100-item). Correlational analysis indicated that preference for narrative design was significantly related to higher levels of emotionality, openness, and conscientiousness. Preference for social design was significantly related to higher levels of extraversion and lower levels of honesty-humility and openness. Preference for reward based design was significantly related to lower levels of honesty-humility and openness. These findings suggest a strong need for future research into the relationship between personality and video game design preference.",
+      "authors": [
+        "Kourtnie Hollie Kitten Andrus"
+      ],
+      "publication_year": 2018,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 9,
+      "relevance_score": 3,
+      "relevance_justification": "Reports relationships between personality traits and game-related preferences that may inform engagement research, but it does not directly measure engagement or focus on teenagers.",
+      "key_findings": [
+        "The GDP-I identified narrative, social, and reward game-design preference dimensions; narrative preference was associated with higher openness, while social and reward preferences were associated with lower openness.",
+        "The study used the GDP-I and HEXACO-PR-I with gamer samples and concluded that further research on personality and video game design preference is needed."
+      ],
+      "gaps_by_subquestion": {
+        "subq1": [
+          "The abstract reports game-design preferences rather than a direct measure of game engagement.",
+          "The samples are described as gamers, with no indication that participants were teenagers; openness is measured but creativity is not directly assessed."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq1"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W7236247799",
+      "title": "Video Game Preferences, Behaviors, Motivations, and Empathy Development in Adults With and Without Autism Spectrum Disorder: A Cross‐Sectional and Experimental Pilot Study",
+      "abstract": "This study examined video game use, motivations, and effects among adults with and without autism spectrum disorder (ASD). We compared gaming practices and motivations (Study 1) and evaluated whether playing the social simulation game The Sims was linked to changes in psychosocial skills, particularly empathy (Study 2). Study 1 used a cross-sectional design with 126 typically developing (TD) adults and 77 adults with ASD, who completed measures of gaming habits, the Videogaming Motives Questionnaire, the Empathy Quotient (EQ), and the Systemizing Quotient (SQ). Study 2 was an intervention in which 43 participants (13 ASD, 30 TD) played The Sims for 20 min daily over 5 weeks. EQ and SQ were assessed pre- and post-intervention. In Study 1, adults with ASD preferred simulation games (p = 0.024), while TD adults favored action/adventure (p = 0.017) and sports (p = 0.010). Adults with ASD reported lower motivations for violent rewards (p = 0.028), competition (p = 0.004), and social interaction (p = 0.004), but higher coping motivation (p = 0.006). No differences emerged for gaming time or platform use. In Study 2, the ASD group showed a within-group increase in cognitive empathy (one-tailed p = 0.026), while no other significant effects were found. In this pilot study, limited exposure to a commercial game was associated with an exploratory increase in cognitive empathy in autistic adults; this finding should be interpreted cautiously given the small sample and absence of a control condition. These results highlight the potential of video games as tools for socio-emotional development in ASD.",
+      "authors": [
+        "Kevin Rebecchi",
+        "Valentin Flaudias",
+        "Quentin Hallez",
+        "Anna Rita Galiano"
+      ],
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1111/sjop.70162",
+      "work_type": "article",
+      "cited_by_count": 0,
+      "relevance_score": 2,
+      "relevance_justification": "It examines gaming practices, motivations, and a psychosocial outcome, but the participants are adults and the study does not investigate creative personality traits.",
+      "key_findings": [
+        "The cross-sectional study compared gaming practices and motivations in adults with and without ASD; the intervention examined playing The Sims and empathy-related measures.",
+        "The authors report an exploratory within-group increase in cognitive empathy among autistic adults after the intervention, while noting the small sample and absence of a control condition."
+      ],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The study concerns adults, not teenagers, and does not measure creative personality dimensions.",
+          "Although it examines gaming practices, motivations, and a limited game-playing intervention, it does not report associations between engagement intensity or form and creative personality."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    },
+    {
+      "publication_id": "https://openalex.org/W2585287437",
+      "title": "Game on: De relatie tussen gamen en de ontwikkeling van emotieregulatie vaardigheden",
+      "abstract": "Contains fulltext : 162584.pdf (Publisher’s version ) (Open Access)",
+      "authors": [
+        "Adam Lobel"
+      ],
+      "publication_year": 2017,
+      "doi": null,
+      "work_type": "dissertation",
+      "cited_by_count": 0,
+      "relevance_score": 1,
+      "relevance_justification": "The title concerns gaming and emotion-regulation skill development, but the supplied abstract contains no study details or findings that meaningfully address game engagement and creative personality among teenagers.",
+      "key_findings": [],
+      "gaps_by_subquestion": {
+        "subq2": [
+          "The supplied abstract provides no information about participants, engagement measures, or findings, so relevance to engagement forms or intensity cannot be assessed.",
+          "The supplied abstract does not report measurement or findings concerning creative personality dimensions."
+        ]
+      },
+      "retrieved_for_subquestion_ids": [
+        "subq2"
+      ]
+    }
+  ],
+  "publication_mappings": {},
+  "assessment_results": {
+    "coverage_counts": {
+      "subq1": 3,
+      "subq2": 1
+    },
+    "subquestions_needing_search": [
+      "subq2"
+    ],
+    "justification": "Operational coverage only; semantic evidence assessment pending.",
+    "assessment_format_version": 2,
+    "assessment_status": "completed",
+    "claims": [
+      {
+        "text": "The retrieved sample does not directly report associations between digital game engagement and creative personality traits among teenagers. The closest gaming evidence is a survey of eSports users in which openness, extraversion, agreeableness, and conscientiousness positively predicted consumer engagement; the abstract does not identify participants as teenagers or measure creativity, so this cannot answer the question directly.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568"
+        ]
+      },
+      {
+        "text": "A study of Bavarian secondary-school students measured creativity using act and flow subscales and personality using a shortened Big Five scale, reporting correlations among personality characteristics and creativity measures. It did not examine gaming, so it does not establish whether those traits are associated with game engagement.",
+        "citation_ids": [
+          "https://openalex.org/W3171966103"
+        ]
+      },
+      {
+        "text": "Other retrieved work links personality with video-game-related behaviors or game-design preferences, but does not directly measure creative personality in relation to engagement among teenagers. In particular, the game-design study reports associations between HEXACO traits and narrative, social, and reward preferences, which are preferences rather than direct measures of engagement.",
+        "citation_ids": [
+          "https://openalex.org/W4247993605",
+          "https://openalex.org/W2896618584"
+        ]
+      }
+    ],
+    "evidence_gaps": [
+      {
+        "text": "Within this retrieved sample, no abstract reports a study jointly measuring teenagers’ digital game engagement and creative personality traits. Consequently, the sample does not establish the requested association or how it varies by engagement form or intensity and by creative-personality dimension.",
+        "citation_ids": [
+          "https://openalex.org/W3171966103",
+          "https://openalex.org/W3047293568",
+          "https://openalex.org/W2896618584",
+          "https://openalex.org/W4247993605"
+        ]
+      },
+      {
+        "text": "The abstracts do not provide a directly comparable operationalization of both game engagement and creative personality for teenagers: the eSports study measures consumer engagement and HEXACO traits, while the student study measures creativity and personality without gaming.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568",
+          "https://openalex.org/W3171966103"
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "The eSports engagement findings come from 250 eSports users, with no teenager-specific results stated in the abstract; their applicability to teenagers is therefore uncertain.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568"
+        ]
+      },
+      {
+        "text": "The student creativity findings are correlations among measured characteristics in Bavarian secondary-school students, not evidence about gaming engagement or causal effects.",
+        "citation_ids": [
+          "https://openalex.org/W3171966103"
+        ]
+      },
+      {
+        "text": "The game-design study uses gamer samples and measures design preferences alongside HEXACO traits; its reported associations should not be treated as associations with engagement or creative personality.",
+        "citation_ids": [
+          "https://openalex.org/W2896618584"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "evidence_sufficient": false,
+    "assessment": {
+      "text": "This sample does not support a qualified direct answer to the research question: the abstracts provide separate evidence about gaming and personality, and about creativity and personality, but do not report the requested joint association among teenagers. The available findings are indirect and do not establish causation.",
+      "citation_ids": [
+        "https://openalex.org/W3047293568",
+        "https://openalex.org/W3171966103",
+        "https://openalex.org/W2896618584",
+        "https://openalex.org/W4247993605"
+      ]
+    },
+    "recommendations": [
+      {
+        "text": "Future studies addressing this question should measure digital game engagement and creative personality traits in the same teenager sample, and report how both constructs are operationalized; this responds to the separation of gaming-engagement and creativity evidence in the retrieved abstracts.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568",
+          "https://openalex.org/W3171966103"
+        ]
+      },
+      {
+        "text": "Future work could distinguish engagement forms or intensity and creative-personality dimensions, since the retrieved abstracts either examine consumer engagement without creativity or creativity without gaming.",
+        "citation_ids": [
+          "https://openalex.org/W3047293568",
+          "https://openalex.org/W3171966103",
+          "https://openalex.org/W2896618584"
+        ]
+      }
+    ]
+  },
+  "retrieval_diagnostics": {
+    "subq1": {
+      "subquestion_id": "subq1",
+      "retrieved_count": 4,
+      "relevant_count": 3,
+      "screened_count": 4,
+      "relevance_rate": 0.75
+    },
+    "subq2": {
+      "subquestion_id": "subq2",
+      "retrieved_count": 4,
+      "relevant_count": 1,
+      "screened_count": 4,
+      "relevance_rate": 0.25
+    }
+  },
+  "draft_report": "# Preliminary Literature Exploration Report\n\n> Unverified draft based on retrieved metadata and abstracts; not a systematic literature review.\n\n## 1. Research Question\n\nHow is digital game engagement associated with creative personality traits among teenagers?\n\n## 2. Research Plan\n\n- **subq1:** What associations are reported between digital game engagement and creative personality traits among teenagers, including how engagement and traits are operationalized?\n- **subq2:** How do associations between digital game engagement and creative personality traits among teenagers vary by forms or intensity of engagement and by dimensions of creative personality?\n\n## 3. Evidence Coverage and Execution\n\n- **Execution status:** `iteration_limit_reached`\n- **Operational coverage threshold:** 2 distinct relevant publications retrieved per subquestion.\n- **Interpretation:** Meeting the threshold is not proof of scientific evidence sufficiency.\n- **subq1:** 3 publication(s) — Meets minimum\n- **subq2:** 1 publication(s) — Below minimum\n- **Unresolved subquestions:** subq2\n- **Caveat:** The iteration limit stopped retrieval; evidence gaps may remain.\n- **Estimated cost (estimate, rates supplied by the user):** LLM $0.0027, retrieval $0.0000, total $0.0027 (USD)\n\n## 4. Cross-Publication Evidence Assessment\n\nAssessment status: `completed`\n\n### Research findings\n\n- The retrieved sample does not directly report associations between digital game engagement and creative personality traits among teenagers. The closest gaming evidence is a survey of eSports users in which openness, extraversion, agreeableness, and conscientiousness positively predicted consumer engagement; the abstract does not identify participants as teenagers or measure creativity, so this cannot answer the question directly. [https://openalex.org/W3047293568]\n- A study of Bavarian secondary-school students measured creativity using act and flow subscales and personality using a shortened Big Five scale, reporting correlations among personality characteristics and creativity measures. It did not examine gaming, so it does not establish whether those traits are associated with game engagement. [https://openalex.org/W3171966103]\n- Other retrieved work links personality with video-game-related behaviors or game-design preferences, but does not directly measure creative personality in relation to engagement among teenagers. In particular, the game-design study reports associations between HEXACO traits and narrative, social, and reward preferences, which are preferences rather than direct measures of engagement. [https://openalex.org/W4247993605, https://openalex.org/W2896618584]\n\n### Evidence gaps\n\n- Within this retrieved sample, no abstract reports a study jointly measuring teenagers’ digital game engagement and creative personality traits. Consequently, the sample does not establish the requested association or how it varies by engagement form or intensity and by creative-personality dimension. [https://openalex.org/W3171966103, https://openalex.org/W3047293568, https://openalex.org/W2896618584, https://openalex.org/W4247993605]\n- The abstracts do not provide a directly comparable operationalization of both game engagement and creative personality for teenagers: the eSports study measures consumer engagement and HEXACO traits, while the student study measures creativity and personality without gaming. [https://openalex.org/W3047293568, https://openalex.org/W3171966103]\n\n### Evidence limitations\n\n- The eSports engagement findings come from 250 eSports users, with no teenager-specific results stated in the abstract; their applicability to teenagers is therefore uncertain. [https://openalex.org/W3047293568]\n- The student creativity findings are correlations among measured characteristics in Bavarian secondary-school students, not evidence about gaming engagement or causal effects. [https://openalex.org/W3171966103]\n- The game-design study uses gamer samples and measures design preferences alongside HEXACO traits; its reported associations should not be treated as associations with engagement or creative personality. [https://openalex.org/W2896618584]\n\n### Contradictions\n\nNone identified in the supplied evidence.\n\n### Future research recommendations\n\n- Future studies addressing this question should measure digital game engagement and creative personality traits in the same teenager sample, and report how both constructs are operationalized; this responds to the separation of gaming-engagement and creativity evidence in the retrieved abstracts. [https://openalex.org/W3047293568, https://openalex.org/W3171966103]\n- Future work could distinguish engagement forms or intensity and creative-personality dimensions, since the retrieved abstracts either examine consumer engagement without creativity or creativity without gaming. [https://openalex.org/W3047293568, https://openalex.org/W3171966103, https://openalex.org/W2896618584]\n\n### Evidence sufficiency\n\nInsufficient evidence for a qualified answer\n- This sample does not support a qualified direct answer to the research question: the abstracts provide separate evidence about gaming and personality, and about creativity and personality, but do not report the requested joint association among teenagers. The available findings are indirect and do not establish causation. [https://openalex.org/W3047293568, https://openalex.org/W3171966103, https://openalex.org/W2896618584, https://openalex.org/W4247993605]\n\n> Abstract-grounding is a model self-check; claim support and citation-to-abstract alignment require human review.\n\n## 5. Supporting Publications\n\n- **Personality and Video Games: The role of personality in normal and disordered videogaming, motives to play, and aggression** — Francisco Javier López-Fernández; 2020  \nOpenAlex ID: https://openalex.org/W4247993605 | DOI: https://doi.org/10.6035/14109.2020.428077\n- **Testing Creativity and Personality to Explore Creative Potentials in the Science Classroom** — Tamara Roth, Cathérine Conradty, Franz Xaver Bogner; 2021  \nOpenAlex ID: https://openalex.org/W3171966103 | DOI: https://doi.org/10.1007/s11165-021-10005-x\n- **Impact of HEXACO Personality Factors on Consumer Video Game Engagement: A Study on eSports** — Amir Zaib Abbasi, Saima Nisar, Umair Rehman, Ding Hooi Ting; 2020  \nOpenAlex ID: https://openalex.org/W3047293568 | DOI: https://doi.org/10.3389/fpsyg.2020.01831\n- **Personality & Game Design Preference: Towards Understanding Player Engagement and Behavior** — Kourtnie Hollie Kitten Andrus; 2018  \nOpenAlex ID: https://openalex.org/W2896618584\n\n- **DOIs with Crossref metadata; a reference check only:** 3 of 3 checked DOIs have a Crossref record; no Crossref record 0; lookup errors 0; cited publications without a DOI 1.\n\n> References and claim-to-source alignment have not been independently verified.\n",
+  "verification_results": null,
+  "final_report": null,
+  "human_review_path": "evidence/q1_demo_run/human_review_20261224_120053_603683.csv",
+  "execution": {
+    "iteration": 2,
+    "api_calls": 9,
+    "tokens_used": 13910,
+    "runtime_seconds": 35.84,
+    "unresolved_subquestion_ids": [
+      "subq2"
+    ],
+    "input_tokens": 10616,
+    "output_tokens": 3294,
+    "retrieval_calls": 4,
+    "usage_complete": true,
+    "call_log": [
+      {
+        "stage": "planner_initial",
+        "model": "gpt-6-luna",
+        "input_tokens": 1105,
+        "output_tokens": 373
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 2525,
+        "output_tokens": 771
+      },
+      {
+        "stage": "planner_requery",
+        "model": "gpt-6-luna",
+        "input_tokens": 1968,
+        "output_tokens": 416
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "openalex",
+        "model": null,
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      {
+        "stage": "screening",
+        "model": "gpt-6-luna",
+        "input_tokens": 2309,
+        "output_tokens": 707
+      },
+      {
+        "stage": "assessment",
+        "model": "gpt-6-luna",
+        "input_tokens": 2709,
+        "output_tokens": 1027
+      }
+    ],
+    "estimated_cost": {
+      "currency": "USD",
+      "kind": "estimate_from_user_supplied_rates",
+      "llm": 0.0027086000000000002,
+      "retrieval": 0.0,
+      "total": 0.0027086000000000002
+    },
+    "status": "iteration_limit_reached"
+  },
+  "mapping_assessed_ids": [],
+  "planner_prompt_version": "individual-v3",
+  "revision_log": [
+    {
+      "iteration": 1,
+      "target_subquestion_ids": [
+        "subq1",
+        "subq2"
+      ],
+      "gaps": {
+        "subq1": [
+          "The abstract does not identify creative personality traits or report their associations with game engagement.",
+          "It does not specify how engagement or personality traits were operationalized, or provide teenager-specific results."
+        ],
+        "subq2": [
+          "The study does not examine digital game engagement or compare forms or intensity of gaming.",
+          "Although it measures creativity and personality dimensions, it does not report how these dimensions relate to gaming engagement."
+        ]
+      },
+      "old_queries": {
+        "subq1": [
+          "\"video game\" OR videogame OR \"digital gaming\" adolescent creativity personality engagement"
+        ],
+        "subq2": [
+          "\"gaming frequency\" OR \"play time\" OR immersion adolescents \"openness to experience\" creativity personality"
+        ]
+      },
+      "new_queries": [
+        {
+          "query": "adolescent video game players creative personality scale psychometric measurement gaming engagement correlational study",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "teenagers digital gaming play duration genre gameplay motivation creative personality openness divergent thinking trait dimensions dose response",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "planner_queries": [
+        {
+          "query": "adolescent video game players creative personality scale psychometric measurement gaming engagement correlational study",
+          "subquestion_ids": [
+            "subq1"
+          ]
+        },
+        {
+          "query": "teenagers digital gaming play duration genre gameplay motivation creative personality openness divergent thinking trait dimensions dose response",
+          "subquestion_ids": [
+            "subq2"
+          ]
+        }
+      ],
+      "reason": "The prior subq1 search used broad gaming and creativity/personality terms; the new query shifts to measurement and study-design vocabulary. “Creative personality scale,” “psychometric measurement,” and “correlational study” are added to retrieve teenager-specific studies that operationalize both engagement and creative personality and report their association, including null or mixed results. The supplied gaps indicate that the earlier abstracts did not identify the traits, measures, associations, or teenager-specific findings, so these terms make those elements more explicit without changing scope. The prior subq2 search emphasized gaming frequency/play time, immersion, and openness. The new query uses an evidence-angle change toward engagement forms and intensity alongside personality dimensions: “game genre,” “gameplay motivation,” and “play duration” can retrieve variation in engagement, while “creative personality,” “openness,” and “divergent thinking” target dimensions or measures relevant to creative personality. The supplied gaps indicate that prior work did not specify gaming engagement or relate its forms/intensity to personality dimensions; the revised terms seek studies that examine those relationships among teenagers. “Divergent thinking” is included as a search term for creativity-related measurement, not as a replacement for creative personality."
+    }
+  ],
+  "doi_check": {
+    "total_checked": 3,
+    "found": 3,
+    "not_found": 0,
+    "errors": 0,
+    "without_doi": 1,
+    "results": [
+      {
+        "doi": "10.6035/14109.2020.428077",
+        "status": "found"
+      },
+      {
+        "doi": "10.1007/s11165-021-10005-x",
+        "status": "found"
+      },
+      {
+        "doi": "10.3389/fpsyg.2020.01831",
+        "status": "found"
+      }
+    ]
+  }
+}
