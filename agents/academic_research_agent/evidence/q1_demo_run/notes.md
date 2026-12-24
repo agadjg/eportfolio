@@ -13,7 +13,7 @@ This is the recorded demonstration run of the adaptive agent on Q1. It is a sepa
 
 ## Results
 - Stop status: iteration_limit_reached (2 of 2) with subq2 unresolved
-- 9 API calls and 4 retrieval calls
+- 9 API calls: (4 OpenAlex retrieval, 5 OpenAI)
 - Input tokens: 10,616, output tokens: 3,294 (13,910 in total; limit 30,000)
 - Estimated cost: $0.0027 (LLM only; retrieval $0)
 - Runtime: 35.8 s
@@ -21,16 +21,15 @@ This is the recorded demonstration run of the adaptive agent on Q1. It is a sepa
 - DOIs with a Crossref record: 3 of 3 checked; 1 cited publication has no DOI
 
 **Requery**: 
-After the first round both subquestions had fewer than 2 relevant papers, hence both were targets. The planner received two screening gaps for each subquestion, taken from their relevant papers:
-- subq1: The abstract did not identify creative personality traits or their association with game engagement, and did not say how engagement or traits were operationalised, and gave no teenager-specific results.
+After the first round both subquestions had fewer than 2 relevant papers, so both were sent back to the planner for new queries. The planner received two screening gaps for each subquestion, taken from their relevant papers:
+- subq1: The abstract did not identify creative personality traits or their association with game engagement, did not say how engagement or traits were operationalised, and gave no teenager-specific results.
 - subq2: The study did not examine game engagement or compare its forms or intensity, and did not relate the creativity and personality dimensions to gaming.
 
-The new queries added measurement and study-design terms for subq1 (creative personality scale, psychometric measurement, correlational study) and engagement terms for subq2 (play duration, genre, gameplay motivation, dose response). 
-- subq1 reached 3 relevant papers, while subq2 stayed at 1, below the threshold of 2.
+The new queries added measurement and study-design terms for subq1 (creative personality scale, psychometric measurement, correlational study) and engagement terms for subq2 (play duration, genre, gameplay motivation, dose response). subq1 reached 3 relevant papers, while subq2 stayed at 1, below the threshold of 2.
 
 ## Files
 - `research_state_20261224_120053_603683.json`: saved state, including `revision_log`
 - `human_review_20261224_120053_603683.csv`: human-review export
-- `literature_report_20261224_120051.txt`: literature report (the agent writes it to `reports/`; copied here)
+- `literature_report_20261224_120051.txt`: literature report (the agent saves it in `reports/`; copied into `evidence/q1_demo_run/`).
 
 The state's `human_review_path` was changed from the local absolute path to the repository-relative path; the files are otherwise unchanged. An earlier run of the same question was used to prepare the recording; it is not part of the evidence but is kept locally as a backup. 
