@@ -18,18 +18,19 @@ The academic research agent has a modular, single-agent design, organised around
 - **Support human review**: Each completed run also writes a CSV listing every statement in the report (claims, evidence gaps, limitations, recommendations and the overall assessment), with the cited papers' IDs and abstracts and empty columns for a reviewer's score, attribution check and notes. 
 
 ## 3. How the Agent Works 
-A run works through the following stages:
+Some stages below are deterministic: Python code with no model call, so the same inputs give the same result. The language-model steps (input parser, planner, screening, assessment) can vary between runs (see **Variation** in section 8).
 
+A run works through the following stages:
 1. **Input**: The research question, including optional minimum citation count and year range, is read either by an LLM input parser or, with `--structured-input`, exactly as given.
 2. **Plan**: The planner (`agent/planner.py`) splits the question into 2–4 subquestions (e.g. `subq1`, `subq2`) and writes and maps a search query for each subquestion.
 3. **Search**: Each query is sent to OpenAlex (`agent/openalex_retrieval.py`). Only publications with an abstract are kept for screening and assessment. Duplicates across queries and iterations are merged (by OpenAlex ID / DOI), so a paper is screened once and keeps all subquestions it was found for.
 4. **Screen**: The screening is done in batches of 4. An LLM judge (`agent/screening_judge.py`) scores each publication's relevance to the question (score 3 or higher counts as relevant). It also records key findings and, for each subquestion, what the retrieved publication does not cover. 
 5. **Count Check**: The deterministic `agent/controller.py` counts relevant publications per subquestion. A subquestion with fewer than 2 relevant publications is treated as under-covered.
-6. **Requery**: If some subquestions are under-covered and the iteration limit allows it, the planner writes new queries for those subquestions only, using their counts and the screening gaps from their relevant papers. Search and screening then repeat for the new queries. Each requery call is recorded in the revision log (gaps, previous queries, new queries, reason).
+6. **Requery**: If some subquestions are under-covered and the iteration limit allows it, the controller sends them back to the planner, which writes new queries for those subquestions only, using their counts and the screening gaps from their relevant papers. Search and screening then repeat for the new queries. Each requery call is recorded in the revision log (gaps, previous queries, new queries, reason).
 7. **Assess**: After the loop, the assessment judge (`agent/assessment_judge.py`) makes one LLM call that summarises the relevant evidence and decides whether it is sufficient.
 8. **Report**: The deterministic report writer (`agent/report_write.py`) writes a text report, including a cost estimate when rates are given, and a Crossref DOI line (with `--check-dois`). The run's state is saved as JSON alongside a CSV for the final human review.
 
-**Run Stop**: The run stops when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The following statuses are recorded: `coverage_met`, `no_new_queries`, `iteration_limit_reached`, `budget_exhausted`, `failed`. A failed run saves a partial state and report (see section 5.6).
+**Run Stop**: The controller stops the run when every subquestion is covered, when no new queries are produced, or when an iteration, API call or token limit is reached. The following statuses are recorded: `coverage_met`, `no_new_queries`, `iteration_limit_reached`, `budget_exhausted`, `failed`. A failed run saves a partial state and report (see section 5.6).
 
 **Budget**: API calls and tokens are checked before every call. OpenAlex requests retry twice on timeouts, connection errors, HTTP 429 and 5xx responses.
 
